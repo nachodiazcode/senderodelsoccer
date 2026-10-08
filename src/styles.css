@@ -3516,3 +3516,58 @@ footer.fc-footer::after {
   main { padding-bottom: 98px !important; }
   footer.fc-footer { padding-bottom: 102px !important; }
 }
+
+/* Soy DT: progress feedback and a touch-first club lineup board. */
+.custom-lineup-progress { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; align-items: center; gap: 16px; margin: 0 0 18px; padding: 13px 16px; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; background: linear-gradient(100deg, rgba(255,255,255,.075), rgba(255,255,255,.025)); box-shadow: 0 10px 24px rgba(2,8,20,.12); }
+.custom-progress-stat { display: grid; grid-template-columns: auto auto; align-items: baseline; column-gap: 8px; }
+.custom-progress-stat > span { grid-column: 1 / -1; color: rgba(238,243,250,.58); font-size: 8px; font-weight: 800; letter-spacing: .16em; }
+.custom-progress-stat strong { color: #fff; font-size: 24px; line-height: 1; letter-spacing: -.04em; }
+.custom-progress-stat strong small { color: rgba(238,243,250,.5); font-size: 13px; }
+.custom-progress-stat em { color: rgba(238,243,250,.64); font-size: 10px; font-style: normal; }
+.custom-progress-meter { height: 8px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.12); }
+.custom-progress-meter span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--club-primary) 72%, white), color-mix(in srgb, var(--club-accent) 78%, white)); box-shadow: 0 0 14px color-mix(in srgb, var(--club-primary) 65%, transparent); transition: width .25s ease; }
+.custom-progress-meta { display: grid; gap: 3px; min-width: 130px; text-align: right; }
+.custom-progress-meta b { color: rgba(255,255,255,.9); font-size: 10px; }
+.custom-progress-meta span { color: rgba(238,243,250,.5); font-size: 9px; }
+.custom-slot input { transition: border-color .2s, box-shadow .2s, background .2s; }
+.custom-slot input:focus { border-color: color-mix(in srgb, var(--club-primary) 70%, white); background: rgba(255,255,255,.13); box-shadow: 0 0 0 3px color-mix(in srgb, var(--club-primary) 24%, transparent); }
+
+@media (max-width:900px) {
+  .club-manager-page { padding-bottom: 108px; }
+  .club-manager-page .manager-heading { gap: 18px; padding-top: 25px; }
+  .club-manager-page .manager-heading-art { min-height: 168px; border-radius: 14px; }
+  .club-manager-page .manager-heading-art img { min-height: 168px; }
+  .club-manager-page .manager-heading-art span { right: 16px; bottom: 15px; font-size: 24px; }
+  .custom-lineup-progress { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; padding: 13px 14px; }
+  .custom-progress-meter { grid-column: 1 / -1; grid-row: 2; }
+  .custom-progress-meta { min-width: 0; grid-column: 2; grid-row: 1; }
+  .custom-progress-stat { grid-column: 1; grid-row: 1; }
+  .custom-progress-stat strong { font-size: 22px; }
+  .custom-progress-stat em { max-width: 125px; line-height: 1.25; }
+  .custom-lineup { grid-template-columns: 1fr; gap: 12px; }
+  .custom-lineup-pitch { min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(72px, auto); grid-auto-flow: row; gap: 9px; padding: 12px; }
+  .custom-lineup-pitch .custom-slot { grid-column: auto !important; grid-row: auto !important; min-height: 72px; padding: 9px; border-radius: 10px; }
+  .custom-lineup-pitch .custom-slot span { font-size: 8px; }
+  .custom-lineup-pitch .custom-slot input { min-height: 40px; padding: 9px 8px; font-size: 11px; }
+  .custom-lineup-side { padding: 19px; border-radius: 12px; }
+  .custom-lineup-crest { width: 66px; height: 66px; margin-bottom: 15px; }
+  .custom-lineup-side h3 { font-size: 20px; }
+}
+
+@media (max-width:420px) {
+  .club-manager-page .manager-heading-art { min-height: 145px; }
+  .club-manager-page .manager-heading-art img { min-height: 145px; }
+  .club-manager-page .manager-heading-art span { font-size: 20px; }
+  .custom-lineup-progress { margin-bottom: 14px; }
+  .custom-progress-meta span { max-width: 90px; margin-left: auto; line-height: 1.2; }
+  .custom-lineup-pitch { gap: 7px; padding: 9px; }
+  .custom-lineup-pitch .custom-slot { min-height: 82px; padding: 8px; }
+  .custom-lineup-pitch .custom-slot input { min-height: 38px; font-size: 10px; }
+}
+
+/* Fotografías del radar por club. */
+.source-news-photo { display:block; overflow:hidden; border-radius:14px; margin:14px 0; aspect-ratio:16/9; background:var(--club-navy); }
+.source-news-photo img { width:100%; height:100%; object-fit:cover; transition:transform .25s ease; }
+.source-news-photo:hover img { transform:scale(1.035); }
+
+.radar-photo-credit { position:absolute; bottom:8px; left:10px; right:10px; z-index:3; font-size:10px; color:#fff; text-shadow:0 1px 4px #000; }

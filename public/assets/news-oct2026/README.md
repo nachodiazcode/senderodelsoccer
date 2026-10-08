@@ -1,0 +1,11 @@
+# Imágenes de actualidad · 8 de octubre de 2026
+
+Fotografías publicadas en los canales editoriales indicados. La fuente y crédito se conservan en `src/club-media-update.js` y se muestran junto a las portadas. No se atribuyen licencias Creative Commons a estas fotos. Las imágenes ilustran el club y pueden ser de archivo; no implican que retraten el encuentro de cada titular.
+
+- everton: Foto: Comunicaciones Everton / Golazo FM. Fuente: https://golazofm.cl/everton-derroto-a-union-la-calera-en-partido-amistoso-de-entrenamiento/
+- audax: Foto: Audax Italiano. Fuente: https://audaxitaliano.cl/noticia/100/triunfazo-en-casa
+- u-de-chile: Foto: Universidad de Chile. Fuente: https://www.udechile.cl/noticias/ficha-tecnica-del-duelo-frente-a-deportes-antofagasta-por-la-ida-de-los-cuartos-de-final-de-la-copa-chile-2026
+- palestino: Foto: Club Deportivo Palestino. Fuente: https://palestino.cl/
+- la-serena: Foto: Club Deportes La Serena. Fuente: https://www.cdlaserena.cl/club-deportes-la-serena-supero-3-2-a-cobresal-en-amistoso-disputado-en-la-portada/
+- u-catolica: Foto: Cruzados. Fuente: https://cruzados.cl/news/detail/farias-lo-importantes-es-estar-dispuesto-a-lo-que-el-profe-quiere-y-sumar/
+- ohiggins: Foto: O’Higgins FC. Fuente: https://www.ohigginsfc.cl/noticias/noticia_detalle.php?id=4415

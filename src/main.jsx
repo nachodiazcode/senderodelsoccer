@@ -2,9 +2,10 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { articles } from './content';
 import { ascensoStandings2026, terceraAStandings2026 } from './leagues';
-import { feedUpdatedAt, newsFeed } from './news-feed';
+import { feedUpdatedAt, newsFeed, personalizeNewsItem } from './news-feed';
 import { auth, createUserWithEmailAndPassword, googleProvider, isFirebaseConfigured, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from './firebase';
 import './styles.css';
+import { updatedClubMedia } from './club-media-update';
 
 const navItems = [
   ['/', 'Inicio'],
@@ -103,6 +104,28 @@ const clubMedia = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     licenseLabel: 'CC BY-SA 4.0',
   },
+};
+
+Object.assign(clubMedia, updatedClubMedia);
+
+// Once de referencia por club para que Soy DT no arranque con la plantilla de la U.
+// Los nombres son editables en la pizarra y se pueden reemplazar por la lectura de cada hincha.
+const clubLineups = {
+  'colo-colo': ['Fernando de Paul', 'Alan Saldivia', 'Emiliano Amor', 'Mauricio Isla', 'Esteban Pavez', 'Arturo Vidal', 'Vicente Pizarro', 'Lucas Cepeda', 'Javier Correa', 'Marcos Bolados', 'Cristian Zavala'],
+  'u-catolica': ['Thomas Gillier', 'Gary Medel', 'Daniel González', 'Tomás Asta-Buruaga', 'Dylan Escobar', 'Alfred Canales', 'Jhojan Valencia', 'Eugenio Mena', 'Eduard Bello', 'Fernando Zampedri', 'Diego Valencia'],
+  cobresal: ['Leandro Requena', 'Sebastián Silva', 'Franco Bechtholdt', 'Francisco Alarcón', 'Guillermo Pacheco', 'Leonardo Valencia', 'Juan Carlos Gaete', 'Nelson Sepúlveda', 'Gastón Lezcano', 'César Munder', 'Diego Coelho'],
+  everton: ['Ignacio González', 'Sebastián Pereira', 'Diego Oyarzún', 'Joaquín Sosa', 'Kevin Méndez', 'Benjamín Berríos', 'Álvaro Madrid', 'Nicolás Baeza', 'Rodrigo Contreras', 'Juan Delgado', 'Matías Campos López'],
+  palestino: ['César Rigamonti', 'Iván Román', 'Fernando Meza', 'Antonio Ceza', 'Bryan Carrasco', 'Misael Dávila', 'Joe Abrigo', 'Ariel Martínez', 'Gonzalo Sosa', 'Jonathan Benítez', 'Junior Marabel'],
+  'deportes-limache': ['Ignacio González', 'Luis Cabrera', 'Daniel Castro', 'Mauricio Zenteno', 'Felipe Fritz', 'Nelson Espinoza', 'Gonzalo Jara', 'Francisco Romero', 'Gonzalo Bustos', 'Felipe Flores', 'Diego Valencia'],
+  nublense: ['Nicola Pérez', 'Bernardo Cerezo', 'Rafael Caroca', 'Lucas Abascia', 'Jovany Campusano', 'Lorenzo Reyes', 'Iván Rozas', 'Bayron Oyarzo', 'Patricio Rubio', 'Ismael Sosa', 'Gabriel Graciani'],
+  'deportes-concepcion': ['Joaquín Muñoz', 'Claudio Navarrete', 'Gonzalo Lauler', 'Nicolás Garrido', 'Brayan Véjar', 'Lautaro Palacios', 'Joaquín Verdugo', 'Ethan Espinoza', 'Ignacio Sepúlveda', 'Ariel Cáceres', 'Fabián Núñez'],
+  'la-serena': ['Zacarías López', 'Lucas Alarcón', 'Sebastián Díaz', 'Enzo Ferrario', 'Felipe Saavedra', 'Jorge Henríquez', 'Lionel Altamirano', 'Gonzalo Jara', 'Lionel Arriagada', 'Juan Sánchez Sotelo', 'Richard Paredes'],
+  coquimbo: ['Diego Sánchez', 'Salvador Sánchez', 'Bruno Cabrera', 'Nicolás Berardo', 'Juan Cornejo', 'Alejandro Camargo', 'Dylan Glaby', 'Cristopher Barrera', 'Andrés Chávez', 'Nicolás Johansen', 'Guillermo Pacheco'],
+  audax: ['Tomás Ahumada', 'Osvaldo Bosso', 'Germán Estigarribia', 'Fabián Torres', 'Roberto Cereceda', 'Marco Collao', 'Carlos Labrín', 'Nicolás Orellana', 'Gonzalo Álvarez', 'Ignacio Jeraldino', 'Luis Riveros'],
+  huachipato: ['Martín Parra', 'Benjamín Gazzolo', 'Antonio Castillo', 'Maximiliano Rodríguez', 'Leandro Díaz', 'Gonzalo Montes', 'Claudio Sepúlveda', 'Maximiliano Cerato', 'Carlo Villanueva', 'Julián Brea', 'Thiago Vecino'],
+  ohiggins: ['Ignacio González', 'Brian Torrealba', 'Diego González', 'Juan Fuentes', 'Moises González', 'Camilo Moya', 'Martín Sarrafiore', 'Claudio Sepúlveda', 'Octavio Bianchi', 'Carlos Auzqui', 'Bryan Rabello'],
+  'u-de-concepcion': ['Manuel García', 'Claudio Navarrete', 'Javier Saldías', 'Nicolás Garrido', 'Gustavo Guerreño', 'Matías Donoso', 'Luis Riveros', 'Joaquín Verdugo', 'Brayan Véjar', 'Fabián Núñez', 'Ignacio Ibáñez'],
+  'la-calera': ['Matías Ibáñez', 'Ezequiel Parnisari', 'Lucas Passerini', 'Nicolás Ferreyra', 'Esteban Valencia', 'Gonzalo Castellani', 'César Pérez', 'Fernando Saavedra', 'Maximiliano Cerato', 'Bruno Romo', 'Walter Mazzantti'],
 };
 
 // Identidad breve basada en referencias de los clubes y la ANFP; el resto del tono es copy editorial.
@@ -399,12 +422,12 @@ const leagueStandings2026 = [
   { id: 'la-serena', played: 23, wins: 7, draws: 9, losses: 7, goalDifference: -4, points: 30, city: 'La Serena' },
   { id: 'coquimbo', played: 23, wins: 8, draws: 5, losses: 10, goalDifference: -1, points: 29, city: 'Coquimbo' },
   { id: 'audax', played: 23, wins: 7, draws: 7, losses: 9, goalDifference: -5, points: 28, city: 'La Florida' },
-  { id: 'huachipato', played: 22, wins: 8, draws: 4, losses: 10, goalDifference: -9, points: 28, city: 'Talcahuano' },
+  { id: 'huachipato', played: 23, wins: 9, draws: 4, losses: 10, goalDifference: -7, points: 31, city: 'Talcahuano' },
   { id: 'ohiggins', played: 23, wins: 8, draws: 3, losses: 12, goalDifference: -8, points: 27, city: 'Rancagua' },
   { id: 'cobresal', played: 23, wins: 7, draws: 3, losses: 13, goalDifference: -10, points: 24, city: 'El Salvador' },
-  { id: 'u-de-concepcion', played: 22, wins: 6, draws: 4, losses: 12, goalDifference: -20, points: 22, city: 'Concepción' },
+  { id: 'u-de-concepcion', played: 23, wins: 6, draws: 4, losses: 13, goalDifference: -22, points: 22, city: 'Concepción' },
   { id: 'la-calera', played: 23, wins: 4, draws: 5, losses: 14, goalDifference: -21, points: 17, city: 'La Calera' },
-].map((club, index) => ({ ...club, position: index + 1 }));
+].sort((a, b) => b.points - a.points || b.goalDifference - a.goalDifference).map((club, index) => ({ ...club, position: index + 1 }));
 
 const clubSnapshots = Object.fromEntries(leagueStandings2026.map(({ id, position, points, played, city }) => [id, { position, points, played, city }]));
 
@@ -425,8 +448,13 @@ const copaChileFixtures = [
   { id: 'antofagasta-iquique-vuelta', tie: 'Iquique / Antofagasta', leg: 'VUELTA', date: '2026-09-27', time: '12:30', home: 'Deportes Antofagasta', away: 'Deportes Iquique', score: '4–1', status: 'final', detail: 'Global 5–2 · clasifica Antofagasta', venue: 'Regional Calvo y Bascuñán' },
   { id: 'concepcion-curico-vuelta', tie: 'Curicó Unido / Deportes Concepción', leg: 'VUELTA', date: '2026-09-27', time: '15:00', home: 'Deportes Concepción', away: 'Curicó Unido', score: '2–0', status: 'final', detail: 'Espinoza y Cáceres · global 6–0, clasifica Concepción', venue: 'Ester Roa Rebolledo' },
   { id: 'u-everton-vuelta', tie: 'Everton / Universidad de Chile', leg: 'VUELTA', date: '2026-09-27', time: '17:30', home: 'Universidad de Chile', away: 'Everton', score: '1–1', status: 'final', detail: 'Vargas 45+3′ y Montiel 56′ · global 2–1, clasifica la U', venue: 'Estadio Nacional Julio Martínez Prádanos' },
-  { id: 'santa-cruz-ohiggins-vuelta', tie: "O'Higgins / Santa Cruz", leg: 'VUELTA', date: '2026-09-27', time: '20:00', home: 'Deportes Santa Cruz', away: "O'Higgins", status: 'scheduled', detail: 'Aún no comenzaba al corte · O’Higgins llega 2–1', venue: 'Joaquín Muñoz' },
-  { id: 'coquimbo-cobreloa-vuelta', tie: 'Cobreloa / Coquimbo Unido', leg: 'VUELTA', date: '2026-10-07', time: '19:00', home: 'Coquimbo Unido', away: 'Cobreloa', status: 'scheduled', detail: 'Coquimbo llega 2–1 de la ida', venue: 'Municipal Francisco Sánchez Rumoroso' },
+  { id: 'santa-cruz-ohiggins-vuelta', tie: "O'Higgins / Santa Cruz", leg: 'VUELTA', date: '2026-09-27', time: '20:00', home: 'Deportes Santa Cruz', away: "O'Higgins", score: '1–3', status: 'final', detail: 'Global 5–2 · O’Higgins clasifica a cuartos', venue: 'Joaquín Muñoz' },
+  { id: 'coquimbo-cobreloa-vuelta', tie: 'Cobreloa / Coquimbo Unido', leg: 'VUELTA', date: '2026-10-07', time: '19:00', home: 'Coquimbo Unido', away: 'Cobreloa', score: '2–1', status: 'final', detail: 'Global 4–2 · Coquimbo clasifica a cuartos', venue: 'Municipal Francisco Sánchez Rumoroso' },
+  {"id":"antofagasta-u-cuartos-ida","tie":"Antofagasta / Universidad de Chile","leg":"CUARTOS · IDA","date":"2026-10-07","time":"19:00","home":"Deportes Antofagasta","away":"Universidad de Chile","score":"2–0","status":"final","detail":"Tapia y Bandez · revancha el 21 de octubre","venue":"Regional Calvo y Bascuñán"},
+  {"id":"puerto-montt-colo-cuartos-ida","tie":"Puerto Montt / Colo Colo","leg":"CUARTOS · IDA","date":"2026-09-29","time":"18:00","home":"Deportes Puerto Montt","away":"Colo Colo","score":"0–1","status":"final","detail":"Colo-Colo toma ventaja en la serie","venue":"Bicentenario Chinquihue"},
+  {"id":"colo-puerto-cuartos-vuelta","tie":"Puerto Montt / Colo Colo","leg":"CUARTOS · REANUDACIÓN","date":"2026-10-20","time":"18:00","home":"Colo Colo","away":"Deportes Puerto Montt","score":"1–0","status":"scheduled","detail":"Se reanuda el segundo tiempo · global parcial 2–0","venue":"Estadio Monumental David Arellano"},
+  {"id":"concepcion-ohiggins-cuartos-ida","tie":"Deportes Concepción / O’Higgins","leg":"CUARTOS · IDA","date":"2026-09-30","time":"20:00","home":"Deportes Concepción","away":"O'Higgins","score":"0–1","status":"final","detail":"Castillo en el descuento","venue":"Ester Roa Rebolledo"},
+  {"id":"ohiggins-concepcion-cuartos-vuelta","tie":"Deportes Concepción / O’Higgins","leg":"CUARTOS · VUELTA","date":"2026-10-04","time":"15:30","home":"O'Higgins","away":"Deportes Concepción","score":"2–0","status":"final","detail":"Global 3–0 · O’Higgins clasifica a semifinales","venue":"Codelco El Teniente"},
 ];
 
 function normalizeClubName(value) {
@@ -775,7 +803,7 @@ function useNewsFeed(limit = 6, clubId = '') {
       })
       .then((payload) => setFeed({ items: payload.items || [], updatedAt: payload.updatedAt, state: payload.state || 'curated' }))
       .catch((error) => {
-        if (error.name !== 'AbortError') setFeed({ items: newsFeed.filter((item) => !clubId || item.clubIds?.includes(clubId)).sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt)).slice(0, limit), updatedAt: feedUpdatedAt, state: 'cached' });
+        if (error.name !== 'AbortError') setFeed({ items: newsFeed.filter((item) => !clubId || item.clubIds?.includes(clubId)).sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt)).slice(0, limit).map((item) => personalizeNewsItem(item, clubId)), updatedAt: feedUpdatedAt, state: 'cached' });
       });
     return () => controller.abort();
   }, [limit, clubId]);
@@ -789,7 +817,7 @@ function SourceMark({ source }) {
 
 function MediaCredit({ media }) {
   if (!media?.credit) return null;
-  return <small className="media-attribution"><a href={media.creditUrl} target="_blank" rel="noreferrer">{media.credit}</a><span> · </span><a href={media.licenseUrl} target="_blank" rel="noreferrer">{media.licenseLabel || 'Licencia'}</a><span> · imagen adaptada</span></small>;
+  return <small className="media-attribution"><a href={media.creditUrl} target="_blank" rel="noreferrer">{media.credit}</a>{media.licenseUrl && <><span> · </span><a href={media.licenseUrl} target="_blank" rel="noreferrer">{media.licenseLabel || 'Licencia'}</a><span> · imagen adaptada</span></>}</small>;
 }
 
 function NewsRadar({ team }) {
@@ -812,7 +840,7 @@ function NewsRadar({ team }) {
       </div>
       <div className="radar-status fc-radar-status" role="status">
         <span className={state === 'loading' ? 'status-dot loading' : 'status-dot'} />
-        {state === 'loading' ? 'Actualizando radar…' : `Edición ${updateLabel} · CLT`}
+        {state === 'loading' ? 'Actualizando radar…' : `Edición ${updateLabel} · Chile`}
       </div>
     </div>
     {lead ? <div className={`radar-grid fc-radar-grid ${remaining.length ? '' : 'radar-grid-solo'}`}>
@@ -828,16 +856,16 @@ function NewsRadar({ team }) {
           <small><SourceMark source={lead.source} /> {lead.source} · {lead.publishedLabel} <b>↗</b></small>
         </div>
         <div className="radar-lead-art fc-lead-art" aria-hidden="true">
-          {leadImage && <img className="radar-lead-photo" src={leadImage} alt="" />}
+          {leadImage && <img className="radar-lead-photo" src={leadImage} alt="" />}{clubMedia[activeTeam.id]?.credit && <small className="radar-photo-credit">{clubMedia[activeTeam.id].credit}</small>}
           <span className="radar-art-kicker">FC26 HUB · CENTRAL</span>
-          <div>{lead.clubIds.slice(0, 3).map((clubId) => { const crestTeam = teamChoices.find((item) => item.id === clubId); return crestTeam ? <TeamCrest key={clubId} team={crestTeam} className="radar-art-crest" /> : null; })}</div>
+          <div>{[activeTeam.id, ...lead.clubIds.filter((clubId) => clubId !== activeTeam.id)].slice(0, 3).map((clubId) => { const crestTeam = teamChoices.find((item) => item.id === clubId); return crestTeam ? <TeamCrest key={clubId} team={crestTeam} className="radar-art-crest" /> : null; })}</div>
           <b>90<span>′</span></b>
         </div>
       </a>
       {remaining.length > 0 && <aside className="radar-stream fc-radar-stream" aria-label="Más titulares del radar">
         <div className="radar-stream-heading fc-stream-heading">
           <div>
-            <span>FEED EN TIEMPO REAL</span>
+            <span>ÚLTIMOS TITULARES</span>
             <b>Radar Táctico</b>
           </div>
           <strong>{remaining.length}<small> TITULARES</small></strong>
@@ -984,9 +1012,9 @@ function NewsCard({ article, saved, onSave, featured = false }) {
   );
 }
 
-function SourceNewsCard({ item }) {
-  const taggedTeam = teamChoices.find((team) => item.clubIds?.includes(team.id));
-  return <article className="source-news-card"><div className="source-news-top"><span>{item.topic}</span><time>{item.publishedLabel}</time></div><div className="source-news-main">{taggedTeam && <TeamCrest team={taggedTeam} className="source-news-crest" />}<div><h3>{item.headline}</h3><p>{item.summary}</p></div></div><div className="source-news-footer"><span><SourceMark source={item.source} /> Resumen editorial · {item.source}</span><a href={item.sourceUrl} target="_blank" rel="noreferrer">Leer la fuente ↗</a></div></article>;
+function SourceNewsCard({ item, team }) {
+  const taggedTeam = team && item.clubIds?.includes(team.id) ? team : teamChoices.find((candidate) => candidate.id === item.perspectiveClubId) || teamChoices.find((candidate) => item.clubIds?.includes(candidate.id));
+  return <article className="source-news-card"><div className="source-news-top"><span>{item.topic}</span><time>{item.publishedLabel}</time></div><a className="source-news-photo" href={item.sourceUrl} target="_blank" rel="noreferrer"><img src={item.image || clubMedia[taggedTeam?.id]?.image} alt={item.imageAlt || clubMedia[taggedTeam?.id]?.alt || item.headline} loading="lazy" /></a><MediaCredit media={clubMedia[taggedTeam?.id]} /><div className="source-news-main">{taggedTeam && <TeamCrest team={taggedTeam} className="source-news-crest" />}<div><h3>{item.headline}</h3><p>{item.summary}</p></div></div><div className="source-news-footer"><span><SourceMark source={item.source} /> Resumen editorial · {item.source}</span><a href={item.sourceUrl} target="_blank" rel="noreferrer">Leer la fuente ↗</a></div></article>;
 }
 
 function FixtureCard({ fixture, featured = false }) {
@@ -998,12 +1026,12 @@ function FixtureCard({ fixture, featured = false }) {
 function ClubCupBoard({ team }) {
   const fixtures = fixturesForTeam(team);
   if (!fixtures.length) return null;
-  return <section className="shell cup-home" aria-label={`Copa Chile de ${team.name}`}><SectionTitle eyebrow="COPA CHILE · OCTAVOS 2026" title={`La serie de ${team.name}.`}><RouteLink to="/datos" className="section-link">Ver todos los octavos →</RouteLink></SectionTitle><div className="schedule-days">{fixtures.map((fixture) => <FixtureCard key={fixture.id} fixture={fixture} featured={fixture.status === 'cutoff' || fixture.status === 'scheduled'} />)}</div></section>;
+  return <section className="shell cup-home" aria-label={`Copa Chile de ${team.name}`}><SectionTitle eyebrow="COPA CHILE · 2026" title={`La serie de ${team.name}.`}><RouteLink to="/datos" className="section-link">Ver Copa Chile →</RouteLink></SectionTitle><div className="schedule-days">{fixtures.map((fixture) => <FixtureCard key={fixture.id} fixture={fixture} featured={fixture.status === 'cutoff' || fixture.status === 'scheduled'} />)}</div></section>;
 }
 
 function HomePage({ saved, onSave, favoriteTeam }) {
   const activeTeam = favoriteTeam || teamChoices.find((item) => item.id === 'u-de-chile');
-  const clubArticles = useMemo(() => articles.filter((article) => article.clubIds?.includes(activeTeam.id)), [activeTeam.id]);
+  const clubArticles = useMemo(() => articles.filter((article) => article.clubIds?.includes(activeTeam.id) && (activeTeam.id === 'u-de-chile' || !article.clubIds.includes('u-de-chile'))), [activeTeam.id]);
   const sourceCount = newsFeed.filter((item) => item.clubIds?.includes(activeTeam.id)).length;
   const storyCount = sourceCount + clubArticles.length;
   const activeStanding = leagueStandings2026.find((club) => club.id === activeTeam.id);
@@ -1121,7 +1149,7 @@ function HomePage({ saved, onSave, favoriteTeam }) {
 function NewsPage({ saved, onSave, saveError, favoriteTeam, latestMode = false }) {
   const activeTeam = favoriteTeam || teamChoices.find((item) => item.id === 'u-de-chile');
   const { items: sourceItems, updatedAt, state } = useNewsFeed(latestMode ? 12 : 30, activeTeam.id);
-  const clubArticles = useMemo(() => articles.filter((article) => article.clubIds?.includes(activeTeam.id)), [activeTeam.id]);
+  const clubArticles = useMemo(() => articles.filter((article) => article.clubIds?.includes(activeTeam.id) && (activeTeam.id === 'u-de-chile' || !article.clubIds.includes('u-de-chile'))), [activeTeam.id]);
   const categories = useMemo(() => ['Todo', ...new Set([...sourceItems.map((item) => item.topic), ...clubArticles.map((article) => article.category)])], [sourceItems, clubArticles]);
   const [category, setCategory] = useState('Todo');
   const [query, setQuery] = useState('');
@@ -1131,7 +1159,7 @@ function NewsPage({ saved, onSave, saveError, favoriteTeam, latestMode = false }
   const filtered = useMemo(() => clubArticles.filter((article) => (category === 'Todo' || article.category === category) && normalize(`${article.title} ${article.excerpt}`).includes(normalize(query)) && (!onlySaved || saved.includes(article.id))), [clubArticles, category, query, onlySaved, saved]);
   const filteredSource = useMemo(() => sourceItems.filter((item) => (category === 'Todo' || item.topic === category) && normalize(`${item.headline} ${item.summary} ${item.source}`).includes(normalize(query))).sort((a, b) => new Date(b.publishedAt || '1970-01-01').getTime() - new Date(a.publishedAt || '1970-01-01').getTime()), [sourceItems, category, query]);
   const savedForTeam = saved.filter((id) => clubArticles.some((article) => article.id === id));
-  return <div className="page shell"><div className="page-heading editorial-heading"><span className="eyebrow">{latestMode ? `RADAR DE ÚLTIMO MINUTO · ${activeTeam.mark}` : `ACTUALIDAD DE ${activeTeam.mark}`}</span><h1>{latestMode ? <>Lo último<br />de {activeTeam.mark}.</> : <>Todo sobre<br />{activeTeam.name}.</>}</h1><p>{latestMode ? `El pulso reciente de ${activeTeam.name}: titulares filtrados por club, fecha visible y enlace a cada fuente. Este radar se actualiza editorialmente; no es una transmisión en vivo.` : `Actualidad deportiva y archivo editorial de tu club. Los datos externos se enlazan a su fuente; los textos de esta página son resúmenes originales.`}</p>{latestMode && <RouteLink to="/soy-dt" className="inline-link">Armar mi once para {activeTeam.mark} →</RouteLink>}</div><ClubNow team={activeTeam} /><div className="news-toolbar"><label className="search-box"><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} aria-label={`Buscar artículos de ${activeTeam.name}`} placeholder={`Buscar en ${activeTeam.name}…`} /></label><div className="category-filter" role="group" aria-label="Filtrar por categoría">{categories.map((item) => <button key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}</div>{!latestMode && <button className="saved-button" aria-pressed={onlySaved} onClick={() => setOnlySaved(!onlySaved)}>{onlySaved ? '♥' : '♡'} Mis guardados ({savedForTeam.length})</button>}</div>{!onlySaved && <section className="source-news-section"><div className="source-news-heading"><div><span className="eyebrow">{latestMode ? 'SELECCIÓN RECIENTE · CON FUENTE' : 'FUENTES VERIFICABLES'}</span><h2>{latestMode ? `Ahora en el radar de ${activeTeam.name}.` : `Lo más reciente para ${activeTeam.name}.`}</h2></div><small>{state === 'loading' ? 'Actualizando…' : `Corte editorial · ${updatedAt ? new Intl.DateTimeFormat('es-CL', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(updatedAt)).toUpperCase() : 'sin fecha'}`}</small></div>{state === 'loading' && sourceItems.length === 0 ? <NewsLoadingCards /> : filteredSource.length ? <div className="source-news-grid">{filteredSource.map((item) => <SourceNewsCard key={item.id} item={item} />)}</div> : <div className="empty-state"><h2>{sourceItems.length ? 'No hay titulares con esos filtros.' : `Todavía no hay resúmenes verificados para ${activeTeam.name}.`}</h2><p>No completamos esta sección con noticias de otros equipos.</p>{!sourceItems.length && <a href={getClubSearchUrl(activeTeam)} target="_blank" rel="noreferrer">Buscar actualidad ↗</a>}</div>}</section>}{!latestMode && (filtered.length > 0 || onlySaved) && <section className="club-archive"><div className="source-news-heading"><div><span className="eyebrow">ARCHIVO PROPIO</span><h2>Historias del Sendero.</h2></div><small>Reportajes y análisis originales</small></div>{filtered.length ? <div className="news-grid">{filtered.map((article, index) => <NewsCard key={article.id} article={article} featured={index === 0 && category === 'Todo' && !query && !onlySaved} saved={saved.includes(article.id)} onSave={onSave} />)}</div> : <div className="empty-state"><h2>No tienes historias guardadas de este equipo.</h2><p>Prueba con otra categoría o quita la búsqueda.</p><button onClick={() => setOnlySaved(false)}>Volver a actualidad</button></div>}</section>}{latestMode && <ClubConnections team={activeTeam} />}<p className="data-note">Los guardados viven solo en este navegador.{saveError ? ' No pudimos guardar el último cambio.' : ''}</p>{!latestMode && activeTeam.id === 'u-de-chile' && <BookBanner />}</div>;
+  return <div className="page shell"><div className="page-heading editorial-heading"><span className="eyebrow">{latestMode ? `RADAR DE ÚLTIMO MINUTO · ${activeTeam.mark}` : `ACTUALIDAD DE ${activeTeam.mark}`}</span><h1>{latestMode ? <>Lo último<br />de {activeTeam.mark}.</> : <>Todo sobre<br />{activeTeam.name}.</>}</h1><p>{latestMode ? `El pulso reciente de ${activeTeam.name}: titulares filtrados por club, fecha visible y enlace a cada fuente. Este radar se actualiza editorialmente; no es una transmisión en vivo.` : `Actualidad deportiva y archivo editorial de tu club. Los datos externos se enlazan a su fuente; los textos de esta página son resúmenes originales.`}</p>{latestMode && <RouteLink to="/soy-dt" className="inline-link">Armar mi once para {activeTeam.mark} →</RouteLink>}</div><ClubNow team={activeTeam} /><div className="news-toolbar"><label className="search-box"><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} aria-label={`Buscar artículos de ${activeTeam.name}`} placeholder={`Buscar en ${activeTeam.name}…`} /></label><div className="category-filter" role="group" aria-label="Filtrar por categoría">{categories.map((item) => <button key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}</div>{!latestMode && <button className="saved-button" aria-pressed={onlySaved} onClick={() => setOnlySaved(!onlySaved)}>{onlySaved ? '♥' : '♡'} Mis guardados ({savedForTeam.length})</button>}</div>{!onlySaved && <section className="source-news-section"><div className="source-news-heading"><div><span className="eyebrow">{latestMode ? 'SELECCIÓN RECIENTE · CON FUENTE' : 'FUENTES VERIFICABLES'}</span><h2>{latestMode ? `Ahora en el radar de ${activeTeam.name}.` : `Lo más reciente para ${activeTeam.name}.`}</h2></div><small>{state === 'loading' ? 'Actualizando…' : `Corte editorial · ${updatedAt ? new Intl.DateTimeFormat('es-CL', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(updatedAt)).toUpperCase() : 'sin fecha'}`}</small></div>{state === 'loading' && sourceItems.length === 0 ? <NewsLoadingCards /> : filteredSource.length ? <div className="source-news-grid">{filteredSource.map((item) => <SourceNewsCard key={item.id} item={item} team={activeTeam} />)}</div> : <div className="empty-state"><h2>{sourceItems.length ? 'No hay titulares con esos filtros.' : `Todavía no hay resúmenes verificados para ${activeTeam.name}.`}</h2><p>No completamos esta sección con noticias de otros equipos.</p>{!sourceItems.length && <a href={getClubSearchUrl(activeTeam)} target="_blank" rel="noreferrer">Buscar actualidad ↗</a>}</div>}</section>}{!latestMode && (filtered.length > 0 || onlySaved) && <section className="club-archive"><div className="source-news-heading"><div><span className="eyebrow">ARCHIVO PROPIO</span><h2>Historias del Sendero.</h2></div><small>Reportajes y análisis originales</small></div>{filtered.length ? <div className="news-grid">{filtered.map((article, index) => <NewsCard key={article.id} article={article} featured={index === 0 && category === 'Todo' && !query && !onlySaved} saved={saved.includes(article.id)} onSave={onSave} />)}</div> : <div className="empty-state"><h2>No tienes historias guardadas de este equipo.</h2><p>Prueba con otra categoría o quita la búsqueda.</p><button onClick={() => setOnlySaved(false)}>Volver a actualidad</button></div>}</section>}{latestMode && <ClubConnections team={activeTeam} />}<p className="data-note">Los guardados viven solo en este navegador.{saveError ? ' No pudimos guardar el último cambio.' : ''}</p>{!latestMode && activeTeam.id === 'u-de-chile' && <BookBanner />}</div>;
 }
 
 function CategoryTable({ rows, favoriteId }) {
@@ -1153,10 +1181,10 @@ function DataPage({ favoriteTeam }) {
     else groups.push({ tie: fixture.tie, matches: [fixture] });
     return groups;
   }, []);
-  return <div className="page shell data-page"><div className="page-heading data-heading"><span className="eyebrow">TRES CATEGORÍAS · CHILE</span><h1>De la Primera<br />a la Tercera A.</h1><p>La Primera ya estaba. Ahora también están el Ascenso y la Tercera A, el torneo donde juegan Lautaro de Buin y Rodelindo Román. {activeTeam.name} sigue marcado en la Primera.</p></div><section className="standings-panel"><div className="league-switch" role="tablist" aria-label="Elegir categoría"><button type="button" role="tab" aria-selected={league === 'primera'} onClick={() => setLeague('primera')}>Primera</button><button type="button" role="tab" aria-selected={league === 'ascenso'} onClick={() => setLeague('ascenso')}>Ascenso</button><button type="button" role="tab" aria-selected={league === 'tercera'} onClick={() => setLeague('tercera')}>Tercera A</button></div><div className="standings-heading"><div><span className="eyebrow">{league === 'primera' ? 'LIGA DE PRIMERA 2026' : league === 'ascenso' ? 'LIGA DE ASCENSO 2026' : 'TERCERA A · ANFA 2026'}</span><h2>{league === 'primera' ? 'La categoría grande.' : league === 'ascenso' ? 'La B profesional.' : 'Lautaro, Rodelindo y el resto.'}</h2></div><span className="standings-cut">{league === 'primera' ? 'CORTE · 23 SEP' : league === 'ascenso' ? 'CORTE · 26 SEP' : 'CORTE · 27 SEP'}</span></div><p className="league-blurb">{league === 'primera' ? 'Es la Liga de Primera, la que en la conversación todavía se llama Primera. Colo-Colo lidera con 54 puntos. La U y la UC tienen 42.' : league === 'ascenso' ? 'Esta es la categoría profesional de abajo, la Liga de Ascenso. Cobreloa quedó líder con 45 puntos después de ganarle a Santiago Wanderers. El último desciende a la Segunda División profesional.' : 'Lautaro de Buin va segundo, con 43 puntos y un partido menos que Malleco Unido. Rodelindo Román va décimo, con 24. El campeón de esta Tercera A sube a la Segunda División profesional. No es esa Segunda: es la categoría de más abajo, la que casi no aparece en la portada de los medios grandes.'}</p>{league === 'primera' ? <CategoryTable rows={leagueStandings2026} favoriteId={activeTeam.id} /> : league === 'ascenso' ? <CategoryTable rows={ascensoStandings2026} /> : <CategoryTable rows={terceraAStandings2026} />}<div className="standings-footer">{league === 'primera' ? <span>{activeTeam.name}: <b>{activeStanding?.position}°</b> · {activeStanding?.points} puntos · {activeStanding?.played} PJ</span> : <span>{league === 'ascenso' ? 'Cobreloa asciende directo. De Wanderers a Unión Española entran a la liguilla. Rangers desciende. Curicó figura con 24 puntos en la tabla oficial.' : 'Malleco Unido asciende directo. Lautaro de Buin pelea los playoffs desde el segundo lugar.'}</span>}{league === 'primera' ? <a href="https://www.campeonatochileno.cl/ligas/liga-de-primera-mercado-libre/" target="_blank" rel="noreferrer">Ver tabla en Campeonato Chileno ↗</a> : league === 'ascenso' ? <a href="https://www.campeonatochileno.cl/ligas/liga-de-ascenso-caixun" target="_blank" rel="noreferrer">Ver el Ascenso oficial ↗</a> : <a href="https://cf3.cl/torneo/tabla/tercera-a" target="_blank" rel="noreferrer">Ver la Tercera A en CF3 ↗</a>}</div></section><section className="cup-schedule"><div className="source-news-heading"><div><span className="eyebrow">COPA CHILE COCA-COLA ZERO AZÚCAR · 2026</span><h2>{teamCupSchedule.length ? `La llave de ${activeTeam.name}, dentro de los octavos.` : `${activeTeam.name} no está en estos octavos.`}</h2></div><a href="https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/" target="_blank" rel="noreferrer">Programación oficial ↗</a></div><div className="schedule-days">{ties.map((group) => {
+  return <div className="page shell data-page"><div className="page-heading data-heading"><span className="eyebrow">TRES CATEGORÍAS · CHILE</span><h1>De la Primera<br />a la Tercera A.</h1><p>La Primera ya estaba. Ahora también están el Ascenso y la Tercera A, el torneo donde juegan Lautaro de Buin y Rodelindo Román. {activeTeam.name} sigue marcado en la Primera.</p></div><section className="standings-panel"><div className="league-switch" role="tablist" aria-label="Elegir categoría"><button type="button" role="tab" aria-selected={league === 'primera'} onClick={() => setLeague('primera')}>Primera</button><button type="button" role="tab" aria-selected={league === 'ascenso'} onClick={() => setLeague('ascenso')}>Ascenso</button><button type="button" role="tab" aria-selected={league === 'tercera'} onClick={() => setLeague('tercera')}>Tercera A</button></div><div className="standings-heading"><div><span className="eyebrow">{league === 'primera' ? 'LIGA DE PRIMERA 2026' : league === 'ascenso' ? 'LIGA DE ASCENSO 2026' : 'TERCERA A · ANFA 2026'}</span><h2>{league === 'primera' ? 'La categoría grande.' : league === 'ascenso' ? 'La B profesional.' : 'Lautaro, Rodelindo y el resto.'}</h2></div><span className="standings-cut">{league === 'primera' ? 'CORTE · 03 OCT' : league === 'ascenso' ? 'CORTE · 26 SEP' : 'CORTE · 27 SEP'}</span></div><p className="league-blurb">{league === 'primera' ? 'Es la Liga de Primera, la que en la conversación todavía se llama Primera. Colo-Colo lidera con 54 puntos. La U y la UC tienen 42.' : league === 'ascenso' ? 'Esta es la categoría profesional de abajo, la Liga de Ascenso. Cobreloa quedó líder con 45 puntos después de ganarle a Santiago Wanderers. El último desciende a la Segunda División profesional.' : 'Lautaro de Buin va segundo, con 43 puntos y un partido menos que Malleco Unido. Rodelindo Román va décimo, con 24. El campeón de esta Tercera A sube a la Segunda División profesional. No es esa Segunda: es la categoría de más abajo, la que casi no aparece en la portada de los medios grandes.'}</p>{league === 'primera' ? <CategoryTable rows={leagueStandings2026} favoriteId={activeTeam.id} /> : league === 'ascenso' ? <CategoryTable rows={ascensoStandings2026} /> : <CategoryTable rows={terceraAStandings2026} />}<div className="standings-footer">{league === 'primera' ? <span>{activeTeam.name}: <b>{activeStanding?.position}°</b> · {activeStanding?.points} puntos · {activeStanding?.played} PJ</span> : <span>{league === 'ascenso' ? 'Cobreloa asciende directo. De Wanderers a Unión Española entran a la liguilla. Rangers desciende. Curicó figura con 24 puntos en la tabla oficial.' : 'Malleco Unido asciende directo. Lautaro de Buin pelea los playoffs desde el segundo lugar.'}</span>}{league === 'primera' ? <a href="https://www.campeonatochileno.cl/ligas/liga-de-primera-mercado-libre/" target="_blank" rel="noreferrer">Ver tabla en Campeonato Chileno ↗</a> : league === 'ascenso' ? <a href="https://www.campeonatochileno.cl/ligas/liga-de-ascenso-caixun" target="_blank" rel="noreferrer">Ver el Ascenso oficial ↗</a> : <a href="https://cf3.cl/torneo/tabla/tercera-a" target="_blank" rel="noreferrer">Ver la Tercera A en CF3 ↗</a>}</div></section><section className="cup-schedule"><div className="source-news-heading"><div><span className="eyebrow">COPA CHILE COCA-COLA ZERO AZÚCAR · 2026</span><h2>{teamCupSchedule.length ? `La llave de ${activeTeam.name}, en Copa Chile.` : `${activeTeam.name} no tiene cruces en este cuadro.`}</h2></div><a href="https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/" target="_blank" rel="noreferrer">Programación oficial ↗</a></div><div className="schedule-days">{ties.map((group) => {
     const featured = group.matches.some((fixture) => teamCupSchedule.some((item) => item.id === fixture.id));
     return <article key={group.tie} className={`schedule-day schedule-tie ${featured ? 'is-focus' : ''}`}><h3>{group.tie}<span>{featured ? 'TU LLAVE' : 'OCTAVOS'}</span></h3>{group.matches.map((fixture) => <div key={fixture.id} className="schedule-leg"><div className="schedule-match"><span>{fixture.leg}</span><b>{fixture.score || fixture.time}</b><span>{fixture.status === 'live' ? `${fixture.minute}′` : fixture.status === 'cutoff' ? 'AL CORTE' : fixture.status === 'scheduled' ? 'PROGRAMADO' : 'FINAL'}</span></div><small className="schedule-venue">{fixture.home} – {fixture.away} · {fixture.venue}{fixture.detail ? ` · ${fixture.detail}` : ''}</small></div>)}</article>;
-  })}</div><p className="data-note">La Liga de Primera no tuvo fecha entre el 23 y el 27 de septiembre: el corte del 23 sigue vigente. Huachipato y Universidad de Concepción tienen un partido pendiente. Universidad de Chile empató 1–1 la vuelta con Everton y avanzó por 2–1 en el global. En cuartos espera Deportes Antofagasta. Santa Cruz–O’Higgins, a las 20:00, no tenía marcador cerrado en este corte. La revancha Coquimbo Unido–Cobreloa es el 7 de octubre. Fuentes: Cooperativa, Emol y ESPN, más la programación de <a href="https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/" target="_blank" rel="noreferrer">Campeonato Chileno ↗</a>.</p></section></div>;
+  })}</div><p className="data-note">Tabla actualizada tras el 2–0 de Huachipato sobre la UdeC del 2 de octubre. Coquimbo cerró los octavos ante Cobreloa por 4–2 global. En cuartos, la U cayó 2–0 en Antofagasta y O’Higgins avanzó a semifinales. Colo-Colo–Puerto Montt sigue pendiente tras la suspensión por lluvia. Fuentes: Cooperativa, Emol y ESPN, más la programación de <a href="https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/" target="_blank" rel="noreferrer">Campeonato Chileno ↗</a>.</p></section></div>;
 }
 
 function ManagerPage({ favoriteTeam }) {
@@ -1166,26 +1194,63 @@ function ManagerPage({ favoriteTeam }) {
 
 function CupManagerContext({ team }) {
   const fixtures = fixturesForTeam(team);
-  return <section className="shell manager-cup-context"><div className="manager-cup-heading"><span className="eyebrow">COPA CHILE · OCTAVOS 2026</span><h2>La llave de {team.mark} también se juega en Soy DT.</h2><p>Prepara tu once con el contexto del cruce oficial de ida y vuelta, actualizado al corte del 27 de septiembre.</p></div>{fixtures.length ? <div className="manager-cup-fixtures">{fixtures.map((fixture) => <article key={fixture.id}><span>{fixture.leg} · {new Intl.DateTimeFormat('es-CL', { day: '2-digit', month: 'short' }).format(new Date(`${fixture.date}T12:00:00`))}</span><b>{fixture.home} <i>{fixture.score || fixture.time}</i> {fixture.away}</b><small>{fixture.detail || fixture.venue}</small></article>)}</div> : <p className="manager-cup-empty">No hay un cruce de estos octavos asociado a {team.name}. La pizarra sigue disponible para armar el once de la liga.</p>}<RouteLink to="/datos" className="manager-cup-link">Ver Copa Chile y datos del campeonato <span>↗</span></RouteLink></section>;
+  return <section className="shell manager-cup-context"><div className="manager-cup-heading"><span className="eyebrow">COPA CHILE · 2026</span><h2>La llave de {team.mark} también se juega en Soy DT.</h2><p>Prepara tu once con el contexto del cruce oficial de ida y vuelta, actualizado al 8 de octubre.</p></div>{fixtures.length ? <div className="manager-cup-fixtures">{fixtures.map((fixture) => <article key={fixture.id}><span>{fixture.leg} · {new Intl.DateTimeFormat('es-CL', { day: '2-digit', month: 'short' }).format(new Date(`${fixture.date}T12:00:00`))}</span><b>{fixture.home} <i>{fixture.score || fixture.time}</i> {fixture.away}</b><small>{fixture.detail || fixture.venue}</small></article>)}</div> : <p className="manager-cup-empty">No hay un cruce de estos octavos asociado a {team.name}. La pizarra sigue disponible para armar el once de la liga.</p>}<RouteLink to="/datos" className="manager-cup-link">Ver Copa Chile y datos del campeonato <span>↗</span></RouteLink></section>;
 }
 
 function ClubManagerPage({ team }) {
-  const [players, setPlayers, lineupError] = useStored(`sendero-lineup-${team.id}-v1`, Array(11).fill(''));
+  const teamLineup = clubLineups[team.id] || Array(11).fill('');
+  const [players, setPlayers, lineupError] = useStored(`sendero-lineup-${team.id}-v3`, teamLineup);
   const [formationId, setFormationId] = useStored(`sendero-lineup-formation-${team.id}-v2`, '3-4-3');
-  const [lineupsByFormation, setLineupsByFormation] = useStored(`sendero-lineups-${team.id}-v2`, {});
+  const [lineupsByFormation, setLineupsByFormation] = useStored(`sendero-lineups-${team.id}-v3`, {});
   const activeFormationId = dtFormations[formationId] ? formationId : '3-4-3';
   const activeFormation = dtFormations[activeFormationId];
   const media = clubMedia[team.id];
   const safePlayers = Array.isArray(lineupsByFormation?.[activeFormationId]) && lineupsByFormation[activeFormationId].length === 11
     ? lineupsByFormation[activeFormationId]
-    : activeFormationId === '3-4-3' && Array.isArray(players) && players.length === 11 ? players : Array(11).fill('');
+    : activeFormationId === '3-4-3' && Array.isArray(players) && players.length === 11 ? players : teamLineup;
   const updatePlayers = (next) => {
     setLineupsByFormation({ ...lineupsByFormation, [activeFormationId]: next });
     if (activeFormationId === '3-4-3') setPlayers(next);
   };
   const resetPlayers = () => updatePlayers(Array(11).fill(''));
   const roleName = (role) => ({ POR: 'ARQ', DFC: 'DEF', MED: 'VOL', DEL: 'DEL' })[role];
-  return <div className="page manager-page club-manager-page"><section className="shell manager-heading"><div><span className="eyebrow manager-version">TU PIZARRA · {team.mark} <b>VERSIÓN 2.0.0</b></span><h1>Arma tu once.<br /><em>Con tu club.</em></h1><p>Prueba distintos sistemas para {team.name}. Escribe los nombres que conoces; no inventamos planteles ni valoraciones.</p><div className="manager-auth"><TeamCrest team={team} className="header-crest" /><span><b>Tu formación se guarda aquí</b><small>Sólo en este dispositivo · {activeFormation.label}</small></span></div></div><div className="manager-heading-art">{media && <img src={media.image} alt={media.alt} />}<span>{team.name.toUpperCase()}<br />TU ONCE, TU LECTURA</span></div></section><section className="shell custom-lineup-section"><div className="custom-lineup-intro"><span className="eyebrow">ARMA TU ONCE · VERSIÓN 2.0.0</span><h2>¿A quién pondrías en cancha?</h2><p>Elige esquema y completa la pizarra. La propuesta es personal; no representa una alineación oficial.</p><label className="formation-control custom-formation-control"><span>ESQUEMA TÁCTICO</span><select aria-label="Elegir formación" value={activeFormationId} onChange={(event) => setFormationId(event.target.value)}><option value="3-4-3">3–4–3 · Ofensivo</option><option value="4-3-3">4–3–3 · Equilibrado</option><option value="4-4-2">4–4–2 · Clásico</option></select></label></div><div className="custom-lineup"><div className="custom-lineup-pitch" aria-label={`Pizarra para ${activeFormation.label}`}>{activeFormation.slots.map((slot, index) => { const role = roleName(slot.role); return <label key={slot.key} className="custom-slot" style={{ gridColumn: slot.gridColumn, gridRow: slot.gridRow }}><span>{role} · {String(index + 1).padStart(2, '0')}</span><input value={safePlayers[index]} maxLength="38" placeholder={role === 'ARQ' ? 'Arquero' : 'Nombre del jugador'} aria-label={`${role} posición ${index + 1}`} onChange={(event) => { const next = [...safePlayers]; next[index] = event.target.value; updatePlayers(next); }} /></label>; })}</div><aside className="custom-lineup-side"><TeamCrest team={team} className="custom-lineup-crest" /><span className="eyebrow">IDEA DE PARTIDO</span><h3>Elige desde lo que has visto.</h3><p>Completa esta propuesta personal y vuelve a editarla cuando quieras.</p><button className="text-button" onClick={resetPlayers}>Limpiar pizarra ↻</button>{lineupError && <small role="status">No se pudo guardar la pizarra en este dispositivo.</small>}</aside></div></section><section className="shell manager-footnote"><span>ESPACIO PERSONAL</span><p>El Sendero no publica estos nombres ni los presenta como convocatoria oficial. Tus esquemas se guardan localmente por equipo.</p></section></div>;
+  const filledCount = safePlayers.filter((value) => String(value || '').trim()).length;
+  const progressPercent = Math.round((filledCount / 11) * 100);
+  const progressMessage = filledCount === 11 ? 'Once listo para analizar' : filledCount ? `${11 - filledCount} puestos por completar` : 'Empieza por el arquero';
+  return <div className="page manager-page club-manager-page">
+    <section className="shell manager-heading">
+      <div>
+        <span className="eyebrow manager-version">TU PIZARRA · {team.mark} <b>VERSIÓN 2.0.0</b></span>
+        <h1>Arma tu once.<br /><em>Con tu club.</em></h1>
+        <p>Prueba distintos sistemas para {team.name}. Partimos con un once de referencia del club para que puedas editarlo desde el primer toque.</p>
+        <div className="manager-auth"><TeamCrest team={team} className="header-crest" /><span><b>Plantel de {team.mark} listo</b><small>Editable y guardado en este dispositivo · {activeFormation.label}</small></span></div>
+      </div>
+      <div className="manager-heading-art">{media && <img src={media.image} alt={media.alt} />}<span>{team.name.toUpperCase()}<br />TU ONCE, TU LECTURA</span></div>
+    </section>
+    <section className="shell custom-lineup-section">
+      <div className="custom-lineup-intro">
+        <span className="eyebrow">ARMA TU ONCE · VERSIÓN 2.0.0</span>
+        <h2>¿A quién pondrías en cancha?</h2>
+        <p>Elige esquema y ajusta la pizarra. La propuesta parte de jugadores del club, pero la lectura final siempre es tuya.</p>
+        <label className="formation-control custom-formation-control"><span>ESQUEMA TÁCTICO</span><select aria-label="Elegir formación" value={activeFormationId} onChange={(event) => setFormationId(event.target.value)}><option value="3-4-3">3–4–3 · Ofensivo</option><option value="4-3-3">4–3–3 · Equilibrado</option><option value="4-4-2">4–4–2 · Clásico</option></select></label>
+      </div>
+      <div className="custom-lineup-progress" role="status" aria-live="polite">
+        <div className="custom-progress-stat"><span>TU ONCE</span><strong>{filledCount}<small>/11</small></strong><em>{progressMessage}</em></div>
+        <div className="custom-progress-meter" role="progressbar" aria-label="Progreso de la alineación" aria-valuemin="0" aria-valuemax="11" aria-valuenow={filledCount}><span style={{ width: `${progressPercent}%` }} /></div>
+        <div className="custom-progress-meta"><b>{activeFormation.label}</b><span>Guardado en este dispositivo</span></div>
+      </div>
+      <div className="custom-lineup">
+        <div className="custom-lineup-pitch" aria-label={`Pizarra para ${activeFormation.label}`}>
+          {activeFormation.slots.map((slot, index) => {
+            const role = roleName(slot.role);
+            return <label key={slot.key} className="custom-slot" style={{ gridColumn: slot.gridColumn, gridRow: slot.gridRow }}><span>{role} · {String(index + 1).padStart(2, '0')}</span><input value={safePlayers[index]} maxLength="38" inputMode="text" autoComplete="off" placeholder={role === 'ARQ' ? 'Arquero' : 'Nombre del jugador'} aria-label={`${role} posición ${index + 1}`} onChange={(event) => { const next = [...safePlayers]; next[index] = event.target.value; updatePlayers(next); }} /></label>;
+          })}
+        </div>
+        <aside className="custom-lineup-side"><TeamCrest team={team} className="custom-lineup-crest" /><span className="eyebrow">IDEA DE PARTIDO</span><h3>Elige desde lo que has visto.</h3><p>Completa esta propuesta personal y vuelve a editarla cuando quieras.</p><button className="text-button" onClick={resetPlayers}>Limpiar pizarra ↻</button>{lineupError && <small role="status">No se pudo guardar la pizarra en este dispositivo.</small>}</aside>
+      </div>
+    </section>
+    <section className="shell manager-footnote"><span>ESPACIO PERSONAL</span><p>El Sendero no publica estos nombres ni los presenta como convocatoria oficial. Tus esquemas se guardan localmente por equipo.</p></section>
+  </div>;
 }
 
 function UniversityManagerPage() {
@@ -1400,7 +1465,7 @@ function ClubGallery({ team }) {
 function ClubNow({ team }) {
   const standing = leagueStandings2026.find((club) => club.id === team.id);
   const focus = focusFixture(team);
-  return <section className="club-now" aria-label={`Momento actual de ${team.name}`}><article><span className="eyebrow">AHORA · PRIMERA</span><strong>{standing ? `${standing.position}°` : '—'}</strong><p>{standing ? `${standing.points} pts · ${standing.played} PJ · corte del 23 de septiembre` : 'Sin posición publicada en esta tabla.'}</p></article><article><span className="eyebrow">{focus ? `COPA CHILE · ${focus.status === 'final' ? 'CERRADO' : focus.leg}` : 'COPA CHILE'}</span><strong>{focus ? (focus.score || focus.time) : '—'}</strong><p>{focus ? `${focus.home} – ${focus.away}. ${focus.detail || focus.venue}` : `${team.name} no está en estos octavos.`}</p></article><RouteLink to="/soy-dt" className="club-now-link">Armar el once <span>↗</span></RouteLink></section>;
+  return <section className="club-now" aria-label={`Momento actual de ${team.name}`}><article><span className="eyebrow">AHORA · PRIMERA</span><strong>{standing ? `${standing.position}°` : '—'}</strong><p>{standing ? `${standing.points} pts · ${standing.played} PJ · corte del 3 de octubre` : 'Sin posición publicada en esta tabla.'}</p></article><article><span className="eyebrow">{focus ? `COPA CHILE · ${focus.status === 'final' ? 'CERRADO' : focus.leg}` : 'COPA CHILE'}</span><strong>{focus ? (focus.score || focus.time) : '—'}</strong><p>{focus ? `${focus.home} – ${focus.away}. ${focus.detail || focus.venue}` : `${team.name} no tiene cruces en este cuadro.`}</p></article><RouteLink to="/soy-dt" className="club-now-link">Armar el once <span>↗</span></RouteLink></section>;
 }
 
 function MemoryPage({ saved, onSave, favoriteTeam }) {

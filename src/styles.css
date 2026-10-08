@@ -3411,7 +3411,7 @@ footer.fc-footer::after {
 
 @media (max-width: 860px) {
   .fc-footer-main {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 36px !important;
   }
 }
@@ -3571,3 +3571,27 @@ footer.fc-footer::after {
 .source-news-photo:hover img { transform:scale(1.035); }
 
 .radar-photo-credit { position:absolute; bottom:8px; left:10px; right:10px; z-index:3; font-size:10px; color:#fff; text-shadow:0 1px 4px #000; }
+
+/* Planteles de temporada y banca de Soy DT. */
+.roster-source { font-size: 11px !important; line-height: 1.7; }
+.roster-source a { text-decoration: underline; text-underline-offset: 3px; }
+.bench-tools { display: flex; gap: 8px; margin: 16px 0; }
+.bench-tools input, .bench-tools select, .club-roster-toolbar input { min-width: 0; border: 1px solid color-mix(in srgb, var(--club-primary) 28%, #ccd3dd); border-radius: 10px; padding: 11px 12px; background: #fff; color: #162333; font: inherit; font-size: 12px; }
+.bench-tools input { flex: 1; width: 100%; }
+.bench-panel .bench-list { max-height: 650px; overflow-y: auto; overscroll-behavior: contain; }
+.club-roster-section { padding-top: 45px; padding-bottom: 45px; }
+.club-roster-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin: 18px 0 24px; }
+.club-roster-toolbar p { color: var(--muted); font-size: 12px; }
+.club-roster-toolbar input { width: 250px; }
+.club-roster-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.club-roster-grid article { border: 1px solid #dce2e9; border-radius: 16px; padding: 20px 16px; background: #fff; }
+.club-roster-grid h3 { display: flex; justify-content: space-between; align-items: center; font-size: 17px; margin: 0 0 16px; color: #162333; }
+.club-roster-grid h3 span { font-size: 11px; color: var(--muted); }
+.club-roster-grid ul { list-style: none; margin: 0; padding: 0; }
+.club-roster-grid li { display: flex; gap: 10px; align-items: center; border-top: 1px solid #edf0f5; padding: 12px 0; font-size: 12px; }
+.club-roster-grid li > b { width: 25px; flex-shrink: 0; color: var(--club-primary); }
+.club-roster-grid li a { flex: 1; display: flex; gap: 8px; justify-content: space-between; color: #162333; }
+.club-roster-grid li a:hover { text-decoration: underline; }
+@media (max-width: 900px) { .club-roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .club-roster-toolbar { align-items: stretch; flex-direction: column; gap: 8px; } .club-roster-toolbar input { width: 100%; } .club-roster-grid { grid-template-columns: 1fr; } .bench-panel .bench-list { max-height: 430px; } }
+.manager-auth > .header-crest { display: block; width: 36px; height: 36px; flex: 0 0 36px; object-fit: contain; }

@@ -13,8 +13,8 @@ Sitio editorial de fútbol chileno con personalización por club, noticias, dato
 - Buscador en vivo y filtros por categoría.
 - Ticker de noticias y módulo del próximo partido.
 - Tabla de posiciones de demostración.
-- Soy DT 2.0: pizarra táctica con esquemas 3–4–3, 4–3–3 y 4–4–2.
-- Secciones de videos, historia e identidad del club.
+- Soy DT 2.1 para todos los clubes: cartas de jugadores, banca con búsqueda y filtros, esquemas 3–4–3, 4–3–3 y 4–4–2, y once guardado por equipo.
+- Secciones de videos, historia e identidad del club, con plantel de temporada por posición.
 - Bloque visual de newsletter y recursos gráficos locales.
 
 ## Desarrollo local
@@ -63,6 +63,7 @@ La compilación genera el directorio `dist/`, listo para un hosting estático. `
 public/assets/   Imágenes y recursos gráficos
 src/main.jsx     Componentes, contenido y filtros
 src/news-feed.js Catálogo y filtros del radar informativo
+src/club-rosters.js Planteles 2026 y selección de once por formación
 src/firebase.js  Inicio de Firebase Authentication
 src/styles.css   Estilos y diseño responsive
 netlify/functions/news.js  Endpoint de noticias para producción
@@ -73,6 +74,14 @@ vite.config.js   Configuración de Vite
 ## Alcance
 
 Los artículos, resultados, posiciones y fixture de Copa Chile son datos editoriales versionados, con sus fuentes y fecha de corte señaladas en la interfaz. La API incluida entrega el catálogo versionado: no extrae contenido automáticamente de Google ni de los medios. Para actualizaciones automáticas se requiere conectar un proveedor autorizado o un CMS.
+
+## Planteles de Soy DT
+
+Los 16 catálogos de temporada de `src/club-rosters.js` se consultaron en ESPN el 8 de octubre de 2026. Incluyen juveniles y no equivalen a una convocatoria oficial. Los 15 clubes distintos de la U usan su catálogo completo en el juego de cartas; la U conserva sus cartas y alineaciones anteriores. Cada ficha de El Club muestra nombres, dorsales, posiciones y enlaces a la fuente. Las valoraciones de los nuevos catálogos son parámetros uniformes del juego, no estadísticas reales.
+
+Las alineaciones se guardan por club. Las preferencias de la pizarra anterior se recuperan cuando sus jugadores siguen en el catálogo. Los cambios de formación mantienen selecciones compatibles y completan posiciones desde la banca, sin duplicar jugadores ni mezclar clubes.
+
+Ejecuta `npm test` para validar los 16 catálogos, las tres formaciones y la recuperación de alineaciones inválidas.
 
 ## Despliegue en Netlify
 

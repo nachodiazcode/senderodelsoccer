@@ -6,6 +6,7 @@ import { feedUpdatedAt, newsFeed, personalizeNewsItem } from './news-feed';
 import { auth, createUserWithEmailAndPassword, googleProvider, isFirebaseConfigured, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from './firebase';
 import './styles.css';
 import { updatedClubMedia } from './club-media-update';
+import { clubRosters, fitRosterLineup } from './club-rosters';
 
 const navItems = [
   ['/', 'Inicio'],
@@ -107,26 +108,6 @@ const clubMedia = {
 };
 
 Object.assign(clubMedia, updatedClubMedia);
-
-// Once de referencia por club para que Soy DT no arranque con la plantilla de la U.
-// Los nombres son editables en la pizarra y se pueden reemplazar por la lectura de cada hincha.
-const clubLineups = {
-  'colo-colo': ['Fernando de Paul', 'Alan Saldivia', 'Emiliano Amor', 'Mauricio Isla', 'Esteban Pavez', 'Arturo Vidal', 'Vicente Pizarro', 'Lucas Cepeda', 'Javier Correa', 'Marcos Bolados', 'Cristian Zavala'],
-  'u-catolica': ['Thomas Gillier', 'Gary Medel', 'Daniel González', 'Tomás Asta-Buruaga', 'Dylan Escobar', 'Alfred Canales', 'Jhojan Valencia', 'Eugenio Mena', 'Eduard Bello', 'Fernando Zampedri', 'Diego Valencia'],
-  cobresal: ['Leandro Requena', 'Sebastián Silva', 'Franco Bechtholdt', 'Francisco Alarcón', 'Guillermo Pacheco', 'Leonardo Valencia', 'Juan Carlos Gaete', 'Nelson Sepúlveda', 'Gastón Lezcano', 'César Munder', 'Diego Coelho'],
-  everton: ['Ignacio González', 'Sebastián Pereira', 'Diego Oyarzún', 'Joaquín Sosa', 'Kevin Méndez', 'Benjamín Berríos', 'Álvaro Madrid', 'Nicolás Baeza', 'Rodrigo Contreras', 'Juan Delgado', 'Matías Campos López'],
-  palestino: ['César Rigamonti', 'Iván Román', 'Fernando Meza', 'Antonio Ceza', 'Bryan Carrasco', 'Misael Dávila', 'Joe Abrigo', 'Ariel Martínez', 'Gonzalo Sosa', 'Jonathan Benítez', 'Junior Marabel'],
-  'deportes-limache': ['Ignacio González', 'Luis Cabrera', 'Daniel Castro', 'Mauricio Zenteno', 'Felipe Fritz', 'Nelson Espinoza', 'Gonzalo Jara', 'Francisco Romero', 'Gonzalo Bustos', 'Felipe Flores', 'Diego Valencia'],
-  nublense: ['Nicola Pérez', 'Bernardo Cerezo', 'Rafael Caroca', 'Lucas Abascia', 'Jovany Campusano', 'Lorenzo Reyes', 'Iván Rozas', 'Bayron Oyarzo', 'Patricio Rubio', 'Ismael Sosa', 'Gabriel Graciani'],
-  'deportes-concepcion': ['Joaquín Muñoz', 'Claudio Navarrete', 'Gonzalo Lauler', 'Nicolás Garrido', 'Brayan Véjar', 'Lautaro Palacios', 'Joaquín Verdugo', 'Ethan Espinoza', 'Ignacio Sepúlveda', 'Ariel Cáceres', 'Fabián Núñez'],
-  'la-serena': ['Zacarías López', 'Lucas Alarcón', 'Sebastián Díaz', 'Enzo Ferrario', 'Felipe Saavedra', 'Jorge Henríquez', 'Lionel Altamirano', 'Gonzalo Jara', 'Lionel Arriagada', 'Juan Sánchez Sotelo', 'Richard Paredes'],
-  coquimbo: ['Diego Sánchez', 'Salvador Sánchez', 'Bruno Cabrera', 'Nicolás Berardo', 'Juan Cornejo', 'Alejandro Camargo', 'Dylan Glaby', 'Cristopher Barrera', 'Andrés Chávez', 'Nicolás Johansen', 'Guillermo Pacheco'],
-  audax: ['Tomás Ahumada', 'Osvaldo Bosso', 'Germán Estigarribia', 'Fabián Torres', 'Roberto Cereceda', 'Marco Collao', 'Carlos Labrín', 'Nicolás Orellana', 'Gonzalo Álvarez', 'Ignacio Jeraldino', 'Luis Riveros'],
-  huachipato: ['Martín Parra', 'Benjamín Gazzolo', 'Antonio Castillo', 'Maximiliano Rodríguez', 'Leandro Díaz', 'Gonzalo Montes', 'Claudio Sepúlveda', 'Maximiliano Cerato', 'Carlo Villanueva', 'Julián Brea', 'Thiago Vecino'],
-  ohiggins: ['Ignacio González', 'Brian Torrealba', 'Diego González', 'Juan Fuentes', 'Moises González', 'Camilo Moya', 'Martín Sarrafiore', 'Claudio Sepúlveda', 'Octavio Bianchi', 'Carlos Auzqui', 'Bryan Rabello'],
-  'u-de-concepcion': ['Manuel García', 'Claudio Navarrete', 'Javier Saldías', 'Nicolás Garrido', 'Gustavo Guerreño', 'Matías Donoso', 'Luis Riveros', 'Joaquín Verdugo', 'Brayan Véjar', 'Fabián Núñez', 'Ignacio Ibáñez'],
-  'la-calera': ['Matías Ibáñez', 'Ezequiel Parnisari', 'Lucas Passerini', 'Nicolás Ferreyra', 'Esteban Valencia', 'Gonzalo Castellani', 'César Pérez', 'Fernando Saavedra', 'Maximiliano Cerato', 'Bruno Romo', 'Walter Mazzantti'],
-};
 
 // Identidad breve basada en referencias de los clubes y la ANFP; el resto del tono es copy editorial.
 const clubProfiles = {
@@ -588,17 +569,8 @@ const dtFormations = {
 
 const initialLineup = ['castellon', 'ramirez', 'zaldivia', 'tamayo', 'hormazabal', 'poblete', 'reinhart', 'guerrero', 'reyna', 'vargas', 'arce'];
 
-function fitLineupToFormation(lineup, nextSlots) {
-  const currentPlayers = lineup.map((id) => dtPlayers.find((player) => player.id === id)).filter(Boolean);
-  const available = [...currentPlayers, ...dtPlayers.filter((player) => !currentPlayers.some((selected) => selected.id === player.id))];
-  const used = new Set();
-  return nextSlots.map((slot) => {
-    const player = available.find((candidate) => !used.has(candidate.id) && candidate.role === slot.role)
-      || available.find((candidate) => !used.has(candidate.id));
-    if (!player) return '';
-    used.add(player.id);
-    return player.id;
-  });
+function fitLineupToFormation(lineup, nextSlots, players = dtPlayers) {
+  return fitRosterLineup(lineup, nextSlots, players);
 }
 
 const getRoute = () => {
@@ -1189,7 +1161,7 @@ function DataPage({ favoriteTeam }) {
 
 function ManagerPage({ favoriteTeam }) {
   const team = favoriteTeam || teamChoices[0];
-  return <><CupManagerContext team={team} />{team.id === 'u-de-chile' ? <UniversityManagerPage /> : <ClubManagerPage team={team} />}</>;
+  return <><CupManagerContext team={team} /><TeamManagerPage key={team.id} team={team} /></>;
 }
 
 function CupManagerContext({ team }) {
@@ -1197,65 +1169,30 @@ function CupManagerContext({ team }) {
   return <section className="shell manager-cup-context"><div className="manager-cup-heading"><span className="eyebrow">COPA CHILE · 2026</span><h2>La llave de {team.mark} también se juega en Soy DT.</h2><p>Prepara tu once con el contexto del cruce oficial de ida y vuelta, actualizado al 8 de octubre.</p></div>{fixtures.length ? <div className="manager-cup-fixtures">{fixtures.map((fixture) => <article key={fixture.id}><span>{fixture.leg} · {new Intl.DateTimeFormat('es-CL', { day: '2-digit', month: 'short' }).format(new Date(`${fixture.date}T12:00:00`))}</span><b>{fixture.home} <i>{fixture.score || fixture.time}</i> {fixture.away}</b><small>{fixture.detail || fixture.venue}</small></article>)}</div> : <p className="manager-cup-empty">No hay un cruce de estos octavos asociado a {team.name}. La pizarra sigue disponible para armar el once de la liga.</p>}<RouteLink to="/datos" className="manager-cup-link">Ver Copa Chile y datos del campeonato <span>↗</span></RouteLink></section>;
 }
 
-function ClubManagerPage({ team }) {
-  const teamLineup = clubLineups[team.id] || Array(11).fill('');
-  const [players, setPlayers, lineupError] = useStored(`sendero-lineup-${team.id}-v3`, teamLineup);
-  const [formationId, setFormationId] = useStored(`sendero-lineup-formation-${team.id}-v2`, '3-4-3');
-  const [lineupsByFormation, setLineupsByFormation] = useStored(`sendero-lineups-${team.id}-v3`, {});
-  const activeFormationId = dtFormations[formationId] ? formationId : '3-4-3';
-  const activeFormation = dtFormations[activeFormationId];
-  const media = clubMedia[team.id];
-  const safePlayers = Array.isArray(lineupsByFormation?.[activeFormationId]) && lineupsByFormation[activeFormationId].length === 11
-    ? lineupsByFormation[activeFormationId]
-    : activeFormationId === '3-4-3' && Array.isArray(players) && players.length === 11 ? players : teamLineup;
-  const updatePlayers = (next) => {
-    setLineupsByFormation({ ...lineupsByFormation, [activeFormationId]: next });
-    if (activeFormationId === '3-4-3') setPlayers(next);
-  };
-  const resetPlayers = () => updatePlayers(Array(11).fill(''));
-  const roleName = (role) => ({ POR: 'ARQ', DFC: 'DEF', MED: 'VOL', DEL: 'DEL' })[role];
-  const filledCount = safePlayers.filter((value) => String(value || '').trim()).length;
-  const progressPercent = Math.round((filledCount / 11) * 100);
-  const progressMessage = filledCount === 11 ? 'Once listo para analizar' : filledCount ? `${11 - filledCount} puestos por completar` : 'Empieza por el arquero';
-  return <div className="page manager-page club-manager-page">
-    <section className="shell manager-heading">
-      <div>
-        <span className="eyebrow manager-version">TU PIZARRA · {team.mark} <b>VERSIÓN 2.0.0</b></span>
-        <h1>Arma tu once.<br /><em>Con tu club.</em></h1>
-        <p>Prueba distintos sistemas para {team.name}. Partimos con un once de referencia del club para que puedas editarlo desde el primer toque.</p>
-        <div className="manager-auth"><TeamCrest team={team} className="header-crest" /><span><b>Plantel de {team.mark} listo</b><small>Editable y guardado en este dispositivo · {activeFormation.label}</small></span></div>
-      </div>
-      <div className="manager-heading-art">{media && <img src={media.image} alt={media.alt} />}<span>{team.name.toUpperCase()}<br />TU ONCE, TU LECTURA</span></div>
-    </section>
-    <section className="shell custom-lineup-section">
-      <div className="custom-lineup-intro">
-        <span className="eyebrow">ARMA TU ONCE · VERSIÓN 2.0.0</span>
-        <h2>¿A quién pondrías en cancha?</h2>
-        <p>Elige esquema y ajusta la pizarra. La propuesta parte de jugadores del club, pero la lectura final siempre es tuya.</p>
-        <label className="formation-control custom-formation-control"><span>ESQUEMA TÁCTICO</span><select aria-label="Elegir formación" value={activeFormationId} onChange={(event) => setFormationId(event.target.value)}><option value="3-4-3">3–4–3 · Ofensivo</option><option value="4-3-3">4–3–3 · Equilibrado</option><option value="4-4-2">4–4–2 · Clásico</option></select></label>
-      </div>
-      <div className="custom-lineup-progress" role="status" aria-live="polite">
-        <div className="custom-progress-stat"><span>TU ONCE</span><strong>{filledCount}<small>/11</small></strong><em>{progressMessage}</em></div>
-        <div className="custom-progress-meter" role="progressbar" aria-label="Progreso de la alineación" aria-valuemin="0" aria-valuemax="11" aria-valuenow={filledCount}><span style={{ width: `${progressPercent}%` }} /></div>
-        <div className="custom-progress-meta"><b>{activeFormation.label}</b><span>Guardado en este dispositivo</span></div>
-      </div>
-      <div className="custom-lineup">
-        <div className="custom-lineup-pitch" aria-label={`Pizarra para ${activeFormation.label}`}>
-          {activeFormation.slots.map((slot, index) => {
-            const role = roleName(slot.role);
-            return <label key={slot.key} className="custom-slot" style={{ gridColumn: slot.gridColumn, gridRow: slot.gridRow }}><span>{role} · {String(index + 1).padStart(2, '0')}</span><input value={safePlayers[index]} maxLength="38" inputMode="text" autoComplete="off" placeholder={role === 'ARQ' ? 'Arquero' : 'Nombre del jugador'} aria-label={`${role} posición ${index + 1}`} onChange={(event) => { const next = [...safePlayers]; next[index] = event.target.value; updatePlayers(next); }} /></label>;
-          })}
-        </div>
-        <aside className="custom-lineup-side"><TeamCrest team={team} className="custom-lineup-crest" /><span className="eyebrow">IDEA DE PARTIDO</span><h3>Elige desde lo que has visto.</h3><p>Completa esta propuesta personal y vuelve a editarla cuando quieras.</p><button className="text-button" onClick={resetPlayers}>Limpiar pizarra ↻</button>{lineupError && <small role="status">No se pudo guardar la pizarra en este dispositivo.</small>}</aside>
-      </div>
-    </section>
-    <section className="shell manager-footnote"><span>ESPACIO PERSONAL</span><p>El Sendero no publica estos nombres ni los presenta como convocatoria oficial. Tus esquemas se guardan localmente por equipo.</p></section>
-  </div>;
+function legacyClubManagerDraft(clubId, players) {
+  try {
+    const formation = JSON.parse(localStorage.getItem(`sendero-lineup-formation-${clubId}-v2`)) || '3-4-3';
+    const formationId = dtFormations[formation] ? formation : '3-4-3';
+    const drafts = JSON.parse(localStorage.getItem(`sendero-lineups-${clubId}-v3`));
+    const names = drafts?.[formationId] || JSON.parse(localStorage.getItem(`sendero-lineup-${clubId}-v3`));
+    const ids = Array.isArray(names) ? names.map(name => players.find(player => normalizeClubName(player.name) === normalizeClubName(name))?.id).filter(Boolean) : [];
+    return { formationId, lineup: fitRosterLineup(ids, dtFormations[formationId].slots, players) };
+  } catch {
+    return { formationId: '3-4-3', lineup: fitRosterLineup([], dtFormations['3-4-3'].slots, players) };
+  }
 }
 
-function UniversityManagerPage() {
-  const [lineup, setLineup, lineupError] = useStored('sendero-dt-lineup-v1', initialLineup);
-  const [formationId, setFormationId] = useStored('sendero-dt-formation-v2', '3-4-3');
+function TeamManagerPage({ team }) {
+  const isUniversity = team.id === 'u-de-chile';
+  const roster = clubRosters[team.id];
+  const players = isUniversity ? dtPlayers : roster.players;
+  const defaultLineup = isUniversity ? initialLineup : fitRosterLineup([], dtFormations['3-4-3'].slots, players);
+  const legacyDraft = useMemo(() => isUniversity ? null : legacyClubManagerDraft(team.id, players), [isUniversity, team.id, players]);
+  const media = clubMedia[team.id];
+  const [benchQuery, setBenchQuery] = useState('');
+  const [benchRole, setBenchRole] = useState('Todo');
+  const [lineup, setLineup, lineupError] = useStored(isUniversity ? 'sendero-dt-lineup-v1' : `sendero-dt-${team.id}-lineup-v4`, legacyDraft?.lineup || defaultLineup);
+  const [formationId, setFormationId] = useStored(isUniversity ? 'sendero-dt-formation-v2' : `sendero-dt-${team.id}-formation-v4`, legacyDraft?.formationId || '3-4-3');
   const [authMode, setAuthMode] = useState('register');
   const [authForm, setAuthForm] = useState({ name: '', email: '', password: '' });
   const [authOpen, setAuthOpen] = useState(false);
@@ -1265,19 +1202,20 @@ function UniversityManagerPage() {
   const [user, setUser] = useState(null);
   const [authBusy, setAuthBusy] = useState(false);
   const [authMessage, setAuthMessage] = useState('');
-  const playerById = useMemo(() => Object.fromEntries(dtPlayers.map((player) => [player.id, player])), []);
+  const playerById = useMemo(() => Object.fromEntries(players.map((player) => [player.id, player])), [players]);
   const activeFormationId = dtFormations[formationId] ? formationId : '3-4-3';
   const activeFormation = dtFormations[activeFormationId];
   const dtSlots = activeFormation.slots;
-  const activeLineup = Array.isArray(lineup) && lineup.length === dtSlots.length ? lineup : initialLineup;
-  const bench = dtPlayers.filter((player) => !activeLineup.includes(player.id));
-  const selectedPlayer = selected?.startsWith('bench:') ? playerById[selected.slice(6)] : selected?.startsWith('lineup:') ? playerById[activeLineup[Number(selected.slice(7))]] : playerById[activeLineup[10]];
+  const activeLineup = Array.isArray(lineup) && lineup.length === dtSlots.length && lineup.every(id => !id || playerById[id]) ? lineup : fitRosterLineup(defaultLineup, dtSlots, players);
+  const bench = players.filter((player) => !activeLineup.includes(player.id));
+  const selectedPlayer = selected?.startsWith('bench:') ? playerById[selected.slice(6)] : selected?.startsWith('lineup:') ? playerById[activeLineup[Number(selected.slice(7))]] || players[0] : playerById[activeLineup[10]] || players[0];
   const roleFit = activeLineup.reduce((sum, playerId, index) => {
     const player = playerById[playerId];
     return sum + (player?.role === dtSlots[index].role ? 1 : 0);
   }, 0);
   const totalPoints = activeLineup.reduce((sum, playerId) => sum + (playerById[playerId]?.points || 0), 0) + roleFit * 2;
   const rivalPoints = 846;
+  const filteredBench = bench.filter(player => (benchRole === 'Todo' || player.role === benchRole) && normalizeClubName(player.name).includes(normalizeClubName(benchQuery)));
 
   useEffect(() => {
     if (!auth) return undefined;
@@ -1379,15 +1317,16 @@ function UniversityManagerPage() {
   }
 
   function resetLineup() {
-    setLineup(fitLineupToFormation(initialLineup, dtSlots));
+    setLineup(fitLineupToFormation(defaultLineup, dtSlots, players));
     setSelected(null);
     setDuel(null);
   }
 
-  const playerPortrait = (player, className = '') => player.portrait ? <span className={`dt-player-photo ${className}`} style={{ backgroundImage: `url('${player.portrait}')` }} aria-hidden="true" /> : <span className={`dt-initials ${className}`} aria-hidden="true">{player.short.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, '').slice(0, 2).toUpperCase()}</span>;
+  const playerPortrait = (player, className = '') => player?.portrait ? <span className={`dt-player-photo ${className}`} style={{ backgroundImage: `url('${player.portrait}')` }} aria-hidden="true" /> : <span className={`dt-initials ${className}`} aria-hidden="true">{player.short.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, '').slice(0, 2).toUpperCase()}</span>;
   const playerCard = (player, origin, index, slotRole) => {
+    if (!player) return <span className="empty-slot">+</span>;
     const outOfRole = Boolean(slotRole && player.role !== slotRole);
-    return <div className={`dt-player ${selected === `${origin}:${index}` ? 'selected' : ''} ${outOfRole ? 'out-of-role' : ''}`} draggable onDragStart={() => setDragging(`${origin}:${index}`)} onDragEnd={() => setDragging(null)} onClick={(event) => { event.stopPropagation(); setSelected(`${origin}:${index}`); }} role="button" tabIndex="0" onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelected(`${origin}:${index}`); } }}><div className="dt-card-top"><span className="dt-rating">{player.rating}</span><span className="dt-role">{player.role}</span></div>{outOfRole && <span className="dt-out">Fuera</span>}{playerPortrait(player)}<span className="dt-player-name">{player.short}</span><div className="dt-card-stats"><span><b>{player.rating}</b>VAL</span><span><b>{player.points}</b>FOR</span><span><b>{player.role}</b>POS</span></div></div>;
+    return <div className={`dt-player ${selected === `${origin}:${index}` ? 'selected' : ''} ${outOfRole ? 'out-of-role' : ''}`} draggable onDragStart={() => setDragging(`${origin}:${index}`)} onDragEnd={() => setDragging(null)} onClick={(event) => { event.stopPropagation(); setSelected(`${origin}:${index}`); }} role="button" tabIndex="0" onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelected(`${origin}:${index}`); } }}><div className="dt-card-top"><span className="dt-rating">{player.rating}</span><span className="dt-role">{player.number ? `#${player.number} · ` : ''}{player.role}</span></div>{outOfRole && <span className="dt-out">Fuera</span>}{playerPortrait(player)}<span className="dt-player-name">{player.short}</span><div className="dt-card-stats"><span><b>{player.rating}</b>VAL</span><span><b>{player.points}</b>FOR</span><span><b>{player.role}</b>POS</span></div></div>;
   };
 
   const activeUser = user;
@@ -1400,11 +1339,11 @@ function UniversityManagerPage() {
   return <div className="page manager-page">
     <section className="shell manager-heading">
       <div>
-        <span className="eyebrow manager-version">SOY DT · COPA CHILE <b>VERSIÓN 2.0.0</b></span>
-        <h1>Arma el once<br /><em>para los cuartos.</em></h1>
-        <p>La U empató 1–1 con Everton y avanzó por 2–1. El siguiente rival es Deportes Antofagasta. Mueve las cartas y deja tu lectura en este dispositivo.</p>
+        <span className="eyebrow manager-version">SOY DT · {team.mark} <b>VERSIÓN 2.1.0</b></span>
+        <h1>Arma el once.<br /><em>Con {team.mark}.</em></h1>
+        <p>Elige titulares y banca de {team.name}. Prueba tres formaciones, mueve las cartas y juega un duelo con tu once.</p><p className="roster-source">Plantel 2026 · revisado el 8 de octubre · <a href={roster.sourceUrl} target="_blank" rel="noreferrer">Ver fuente del plantel ↗</a></p>
         <div className="manager-auth">
-          {activeUser ? <><span className="auth-avatar">{(activeUser.displayName || activeUser.email || 'U').slice(0, 1).toUpperCase()}</span><span><b>{activeUser.displayName || 'Hincha azul'}</b><small>{activeUser.email || 'Sesión iniciada con Google'}</small></span><button className="auth-link" onClick={handleLogout}>Salir</button></> : <><span className="google-mark">U</span><span><b>Tu pizarra, a tu manera</b><small>Acceso gratuito con Google o email</small></span><button className="auth-button" onClick={openRegister}>Crear cuenta</button><button className="auth-link" onClick={openLogin}>Entrar</button>{!isFirebaseConfigured && !authMessage && <small className="auth-note" role="status">Falta conectar Firebase para activar las cuentas.</small>}{authMessage && !authOpen && <small className="auth-message" role="status">{authMessage}</small>}</>}
+          {activeUser ? <><span className="auth-avatar">{(activeUser.displayName || activeUser.email || 'U').slice(0, 1).toUpperCase()}</span><span><b>{activeUser.displayName || `Hincha de ${team.mark}`}</b><small>{activeUser.email || 'Sesión iniciada con Google'}</small></span><button className="auth-link" onClick={handleLogout}>Salir</button></> : <><TeamCrest team={team} className="header-crest" /><span><b>Tu pizarra, a tu manera</b><small>Acceso gratuito con Google o email</small></span><button className="auth-button" onClick={openRegister}>Crear cuenta</button><button className="auth-link" onClick={openLogin}>Entrar</button>{!isFirebaseConfigured && !authMessage && <small className="auth-note" role="status">Falta conectar Firebase para activar las cuentas.</small>}{authMessage && !authOpen && <small className="auth-message" role="status">{authMessage}</small>}</>}
         </div>
         {authOpen && <form className="auth-form" onSubmit={handleEmailAuthSubmit}>
           <div className="auth-tabs"><button type="button" className={authMode === 'register' ? 'active' : ''} onClick={() => { setAuthMode('register'); setAuthMessage(''); }}>Crear cuenta</button><button type="button" className={authMode === 'login' ? 'active' : ''} onClick={() => { setAuthMode('login'); setAuthMessage(''); }}>Entrar</button></div>
@@ -1418,19 +1357,19 @@ function UniversityManagerPage() {
           <div className="auth-form-actions"><small>Firebase protege la sesión y renueva el JWT.</small><button className="auth-button" disabled={authBusy || !isFirebaseConfigured}>{authBusy ? 'Un momento…' : authMode === 'register' ? 'Crear mi cuenta' : 'Iniciar sesión'}</button></div>
         </form>}
       </div>
-      <div className="manager-heading-art"><img src="/assets/tifo.png" alt="Mosaico azul de la hinchada de Universidad de Chile" /><span>LA PIZARRA<br />ES TUYA</span></div>
+      <div className="manager-heading-art"><img src={media.image} alt={media.alt} /><span>LA PIZARRA<br />ES TUYA</span></div>
     </section>
     <section className="shell manager-layout"><div className="manager-main">
-      <div className="manager-toolbar"><div><span className="eyebrow">TU PIZARRA · SOY DT 2.0</span><h2>Once titular · {activeFormation.label}</h2></div><div className="manager-toolbar-controls"><label className="formation-control"><span>ESQUEMA</span><select aria-label="Elegir formación" value={activeFormationId} onChange={(event) => { const nextId = event.target.value; setLineup(fitLineupToFormation(activeLineup, dtFormations[nextId].slots)); setFormationId(nextId); setSelected(null); setDuel(null); }}><option value="3-4-3">3–4–3 · Ofensivo</option><option value="4-3-3">4–3–3 · Equilibrado</option><option value="4-4-2">4–4–2 · Clásico</option></select></label><div className="manager-score"><small>VALORACIÓN</small><strong>{totalPoints}</strong><span>{roleFit}/11 en posición</span></div></div></div>
-      <p className="manager-help">Elige una formación. Arrastra una carta o selecciónala y toca otra posición para cambiarla. Las valoraciones son parte del juego de demostración, no estadísticas oficiales. La foto aparece solo si el dorsal de la imagen del plantel identifica a ese jugador. El resto queda con iniciales, sin una cara prestada.</p>
+      <div className="manager-toolbar"><div><span className="eyebrow">TU PIZARRA · SOY DT 2.1</span><h2>Once titular · {activeFormation.label}</h2></div><div className="manager-toolbar-controls"><label className="formation-control"><span>ESQUEMA</span><select aria-label="Elegir formación" value={activeFormationId} onChange={(event) => { const nextId = event.target.value; setLineup(fitLineupToFormation(activeLineup, dtFormations[nextId].slots, players)); setFormationId(nextId); setSelected(null); setDuel(null); }}><option value="3-4-3">3–4–3 · Ofensivo</option><option value="4-3-3">4–3–3 · Equilibrado</option><option value="4-4-2">4–4–2 · Clásico</option></select></label><div className="manager-score"><small>VALORACIÓN</small><strong>{totalPoints}</strong><span>{roleFit}/11 en posición</span></div></div></div>
+      <p className="manager-help">Elige una formación. Arrastra una carta o selecciónala y toca otra posición para cambiarla. Las valoraciones son parámetros del juego. El catálogo incluye juveniles y no representa una convocatoria. Los jugadores sin retrato aparecen con iniciales.</p>
       <div className={`football-pitch formation-${activeFormationId}`} aria-label={`Campo para armar la formación ${activeFormation.label}`}><div className="pitch-markings" aria-hidden="true"><span className="pitch-box pitch-box-top" /><span className="pitch-circle" /><span className="pitch-spot" /><span className="pitch-box pitch-box-bottom" /></div>{dtSlots.map((slot, index) => <div key={slot.key} className={`pitch-slot ${selected === `lineup:${index}` ? 'targeted' : ''}`} style={{ gridColumn: slot.gridColumn, gridRow: slot.gridRow }} onDragOver={(event) => event.preventDefault()} onDrop={() => handleDrop(index)} onClick={() => handleSlotClick(index)}><span className="slot-label">{slot.label}</span>{activeLineup[index] ? playerCard(playerById[activeLineup[index]], 'lineup', index, slot.role) : <span className="empty-slot">+</span>}</div>)}</div>
       <div className="manager-actions"><button className="button" onClick={playDuel}>Jugar el duelo ↗</button><button className="text-button" onClick={resetLineup}>Restablecer once</button>{lineupError && <small>No pudimos guardar tu once en este dispositivo.</small>}</div>
     </div><aside className="manager-sidebar">
-      <div className="bench-panel"><div className="bench-head"><div><span className="eyebrow">BANCA</span><h3>Opciones para cambiar el partido</h3></div><span>{bench.length} jugadores</span></div><div className="bench-list">{bench.map((player) => <div key={player.id} draggable onDragStart={() => setDragging(`bench:${player.id}`)} onDragEnd={() => setDragging(null)} onClick={() => setSelected(`bench:${player.id}`)} className={`bench-player ${selected === `bench:${player.id}` ? 'selected' : ''}`} role="button" tabIndex="0">{player.portrait ? playerPortrait(player, 'bench-photo') : <span className="bench-number">{player.role}</span>}<span><b>{player.name}</b><small>{player.role} · {player.note}</small></span><strong>{player.points}</strong></div>)}</div><p className="bench-tip">Consejo: un jugador fuera de su posición pierde parte del bonus táctico.</p></div>
+      <div className="bench-panel"><div className="bench-head"><div><span className="eyebrow">BANCA</span><h3>Opciones para cambiar el partido</h3></div><span>{bench.length} jugadores</span></div><div className="bench-tools"><input aria-label="Buscar jugador en la banca" placeholder="Buscar jugador…" value={benchQuery} onChange={event => setBenchQuery(event.target.value)} /><select aria-label="Filtrar banca por posición" value={benchRole} onChange={event => setBenchRole(event.target.value)}>{['Todo', 'POR', 'DFC', 'MED', 'DEL'].map(role => <option key={role}>{role}</option>)}</select></div><div className="bench-list">{filteredBench.map((player) => <div key={player.id} draggable onDragStart={() => setDragging(`bench:${player.id}`)} onDragEnd={() => setDragging(null)} onClick={() => setSelected(`bench:${player.id}`)} className={`bench-player ${selected === `bench:${player.id}` ? 'selected' : ''}`} role="button" tabIndex="0" onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelected(`bench:${player.id}`); } }}>{player.portrait ? playerPortrait(player, 'bench-photo') : <span className="bench-number">{player.role}</span>}<span><b>{player.name}</b><small>{player.number ? `#${player.number} · ` : ''}{player.role} · {player.note}</small></span><strong>{player.points}</strong></div>)}</div><p className="bench-tip">Consejo: un jugador fuera de su posición pierde parte del bonus táctico.</p></div>
       <div className="dt-detail"><div className="dt-detail-head">{playerPortrait(selectedPlayer, 'dt-avatar-photo') || <span className="dt-avatar">{selectedPlayer.short.slice(0, 2).toUpperCase()}</span>}<div><span className="eyebrow">FICHA DE JUGADOR</span><h3>{selectedPlayer.name}</h3></div><strong>{selectedPlayer.rating}</strong></div><div className="dt-attributes"><span><small>POSICIÓN</small><b>{selectedPlayer.role}</b></span><span><small>FORMA</small><b>{selectedPlayer.points}</b></span><span><small>APORTE</small><b>{selectedPlayer.note}</b></span></div><p>Seleccionado para tu pizarra. Arrástralo para probar otra sociedad.</p></div>
-      <div className="duel-panel"><span className="eyebrow">RANKING DE LA FECHA</span><h3>¿Tu lectura supera a la de otro azul?</h3><p>Enfrenta tu valoración contra <b>El Bulla 1902</b>, un rival generado para esta fecha.</p>{duel ? <div className="duel-result"><div><small>TU ONCE</small><strong>{duel.user}</strong></div><span>vs</span><div><small>EL BULLA 1902</small><strong>{duel.rival}</strong></div><b className={duel.user >= duel.rival ? 'win' : 'loss'}>{duel.user >= duel.rival ? '¡Ganaste el duelo! 🔵' : 'El rival se impuso. Ajusta tu pizarra.'}</b></div> : <div className="duel-empty">Juega el duelo cuando sientas que tu once está listo.</div>}</div>
+      <div className="duel-panel"><span className="eyebrow">RANKING DE LA FECHA</span><h3>¿Tu lectura supera a la de otro hincha?</h3><p>Enfrenta tu valoración contra <b>DT rival · {team.mark}</b>, un rival generado para esta fecha.</p>{duel ? <div className="duel-result"><div><small>TU ONCE</small><strong>{duel.user}</strong></div><span>vs</span><div><small>DT RIVAL · {team.mark}</small><strong>{duel.rival}</strong></div><b className={duel.user >= duel.rival ? 'win' : 'loss'}>{duel.user >= duel.rival ? '¡Ganaste el duelo!' : 'El rival se impuso. Ajusta tu pizarra.'}</b></div> : <div className="duel-empty">Juega el duelo cuando sientas que tu once está listo.</div>}</div>
     </aside></section>
-    <section className="shell manager-footnote"><span>PROTOTIPO JUGABLE</span><p>Tu once y tu resultado se guardan en este navegador. El ranking entre usuarios queda listo para conectar a una base de datos cuando quieras convertirlo en competencia real.</p></section>
+    <section className="shell manager-footnote"><span>PROTOTIPO JUGABLE</span><p>Tu once se guarda por club en este navegador. El duelo simula un rival con una valoración fija; el resultado se muestra durante esta sesión.</p></section>
   </div>;
 }
 
@@ -1462,6 +1401,14 @@ function ClubGallery({ team }) {
   return <section className="shell club-gallery"><div className="club-gallery-heading"><div><span className="eyebrow">GALERÍA · {team.mark}</span><h2>El club, en imágenes.</h2><p>{photos.length > 1 ? 'Una selección del archivo visual del proyecto, más acceso a otras galerías del club.' : 'La foto disponible en el archivo del proyecto y un acceso para encontrar más material del club.'}</p></div><a href={officialSiteSearch(team, 'galería fotos hinchada plantel')} target="_blank" rel="noreferrer">Buscar más fotos ↗</a></div><div className={`club-gallery-grid ${photos.length > 1 ? 'multi' : ''}`}>{photos.map((photo) => <figure key={photo.image}><img src={photo.image} alt={photo.alt} loading="lazy" /><figcaption><span>{photo.label}</span><TeamCrest team={team} className="gallery-mini-crest" /></figcaption></figure>)}<a className="club-gallery-more" href={officialSiteSearch(team, 'galería fotos hinchada plantel')} target="_blank" rel="noreferrer"><TeamCrest team={team} className="gallery-more-crest" /><span>Álbum abierto</span><strong>Encuentra más momentos de {team.name}.</strong><small>Buscar galerías publicadas por el club ↗</small></a></div></section>;
 }
 
+function ClubRosterSection({ team }) {
+  const roster = clubRosters[team.id];
+  const [query, setQuery] = useState('');
+  const filtered = roster.players.filter(player => normalizeClubName(player.name).includes(normalizeClubName(query)));
+  const labels = { POR: 'Arqueros', DFC: 'Defensores', MED: 'Volantes', DEL: 'Delanteros' };
+  return <section className="shell club-roster-section"><SectionTitle eyebrow={`PLANTEL 2026 · ${team.mark}`} title={`Los jugadores de ${team.name}.`}><RouteLink to="/soy-dt" className="section-link">Armar mi once →</RouteLink></SectionTitle><div className="club-roster-toolbar"><p>{roster.players.length} jugadores en el catálogo · revisado el 8 de octubre de 2026.</p><input value={query} onChange={event => setQuery(event.target.value)} aria-label="Buscar en el plantel" placeholder="Buscar jugador…" /></div><div className="club-roster-grid">{Object.entries(labels).map(([role, label]) => <article key={role}><h3>{label}<span>{filtered.filter(player => player.role === role).length}</span></h3><ul>{filtered.filter(player => player.role === role).map(player => <li key={player.id}><b>{player.number || '—'}</b><a href={player.sourceUrl || roster.sourceUrl} target="_blank" rel="noreferrer">{player.name}<span>↗</span></a></li>)}</ul></article>)}</div><p className="data-note">Plantel de temporada publicado por <a href={roster.sourceUrl} target="_blank" rel="noreferrer">ESPN ↗</a>. Incluye juveniles y puede variar con nuevas inscripciones. Consulta el club para conocer la convocatoria de cada partido.</p></section>;
+}
+
 function ClubNow({ team }) {
   const standing = leagueStandings2026.find((club) => club.id === team.id);
   const focus = focusFixture(team);
@@ -1473,7 +1420,7 @@ function MemoryPage({ saved, onSave, favoriteTeam }) {
   const profile = clubProfiles[team.id];
   const media = clubMedia[team.id];
   const memoryArticles = articles.filter((article) => ['Historia', 'Cultura azul'].includes(article.category) && article.clubIds?.includes(team.id));
-  return <div className="page"><section className="memory-hero shell"><div className="memory-art-wrap"><div className="memory-image"><img src={media?.image} alt={media?.alt || `Imagen de ${team.name}`} /><span>{profile.identity.split(' · ')[0]}<br />EN LA PIEL</span></div><MediaCredit media={media} /></div><div className="memory-intro"><span className="eyebrow">HISTORIA · {team.name.toUpperCase()}</span><h1>{profile.historyTitle}</h1><p>{profile.historyLead}</p><a className="inline-link" href={profile.sourceUrl} target="_blank" rel="noreferrer">{profile.sourceLabel} ↗</a></div></section><div className="shell"><ClubNow team={team} /></div><ClubGallery team={team} /><section className="shell timeline-section"><SectionTitle eyebrow={`HISTORIA DE ${team.mark}`} title="Hitos que le dieron forma." /><div className="history-timeline">{profile.facts.map(([year, title, description]) => <article key={`${year}-${title}`}><b>{year}</b><span>{title}</span><p>{description}</p></article>)}</div><p className="data-note">Reseña breve preparada por El Sendero. Consulta la <a href={profile.sourceUrl} target="_blank" rel="noreferrer">fuente institucional o histórica: {profile.sourceLabel} ↗</a>.</p></section><section className="shell memory-reading"><SectionTitle eyebrow={`ARCHIVO DE ${team.mark}`} title={`Leer más de ${team.name}.`} />{memoryArticles.length ? <div className="news-grid memory-grid">{memoryArticles.map((article) => <NewsCard key={article.id} article={article} saved={saved.includes(article.id)} onSave={onSave} />)}</div> : <div className="club-history-teaser"><TeamCrest team={team} className="empty-crest" /><div><span className="eyebrow">DEL ARCHIVO DEL CLUB</span><h3>{profile.historyTitle}</h3><p>{profile.historyLead}</p><a href={profile.sourceUrl} target="_blank" rel="noreferrer">Seguir leyendo en {profile.sourceLabel} ↗</a></div></div>}</section><ClubConnections team={team} />{team.id === 'u-de-chile' && <div className="shell"><BookBanner /></div>}</div>;
+  return <div className="page"><section className="memory-hero shell"><div className="memory-art-wrap"><div className="memory-image"><img src={media?.image} alt={media?.alt || `Imagen de ${team.name}`} /><span>{profile.identity.split(' · ')[0]}<br />EN LA PIEL</span></div><MediaCredit media={media} /></div><div className="memory-intro"><span className="eyebrow">HISTORIA · {team.name.toUpperCase()}</span><h1>{profile.historyTitle}</h1><p>{profile.historyLead}</p><a className="inline-link" href={profile.sourceUrl} target="_blank" rel="noreferrer">{profile.sourceLabel} ↗</a></div></section><div className="shell"><ClubNow team={team} /></div><ClubGallery team={team} /><ClubRosterSection team={team} /><section className="shell timeline-section"><SectionTitle eyebrow={`HISTORIA DE ${team.mark}`} title="Hitos que le dieron forma." /><div className="history-timeline">{profile.facts.map(([year, title, description]) => <article key={`${year}-${title}`}><b>{year}</b><span>{title}</span><p>{description}</p></article>)}</div><p className="data-note">Reseña breve preparada por El Sendero. Consulta la <a href={profile.sourceUrl} target="_blank" rel="noreferrer">fuente institucional o histórica: {profile.sourceLabel} ↗</a>.</p></section><section className="shell memory-reading"><SectionTitle eyebrow={`ARCHIVO DE ${team.mark}`} title={`Leer más de ${team.name}.`} />{memoryArticles.length ? <div className="news-grid memory-grid">{memoryArticles.map((article) => <NewsCard key={article.id} article={article} saved={saved.includes(article.id)} onSave={onSave} />)}</div> : <div className="club-history-teaser"><TeamCrest team={team} className="empty-crest" /><div><span className="eyebrow">DEL ARCHIVO DEL CLUB</span><h3>{profile.historyTitle}</h3><p>{profile.historyLead}</p><a href={profile.sourceUrl} target="_blank" rel="noreferrer">Seguir leyendo en {profile.sourceLabel} ↗</a></div></div>}</section><ClubConnections team={team} />{team.id === 'u-de-chile' && <div className="shell"><BookBanner /></div>}</div>;
 }
 
 function CommunityPage({ favoriteTeam }) {

@@ -6,7 +6,9 @@ Los cuadros `coq-cc-*-oct11.jpg` salen de la transmisión TNT Sports del 5–2 d
 
 Los cuadros `lim-pal-*-oct11.jpg` salen de la transmisión TNT Sports del 2–2 entre Deportes Limache y Palestino en el Lucio Fariña (11/10/2026): el cierre del partido, el área, una pelota parada, un ataque y el gráfico del remate de Sebastián Gallegos (23,5 metros, 78 km/h).
 
-`la-serena-formacion-oct11.jpg` es el gráfico TNT del 3–4–3 de Felipe Gutiérrez ante Everton en Sausalito (11/10/2026). `la-serena-once-oct11.jpg` es la foto del mismo once, con la camiseta granate y el arquero 31, y es la portada del club. El gráfico sigue en la crónica y en Soy DT.
+`la-serena-formacion-oct11.jpg` es el gráfico TNT del 3–4–3 de Felipe Gutiérrez ante Everton en Sausalito (11/10/2026). `la-serena-once-oct11.jpg` es la foto del mismo once, con la camiseta granate y el arquero 31, y es la portada del club. El gráfico sigue en la crónica del esquema y en Soy DT.
+
+`la-serena-0-1-area-oct11.jpg` es el replay TNT de la llegada al arco, con el tablero todavía en 0–0. `la-serena-0-1-festejo-oct11.jpg` es la celebración, ya con 0–1. Los cuadros no muestran un dorsal. Cooperativa atribuye ese gol a Felipe Chamorro, a los 10.
 
 `everton-formacion-oct11.jpg` es el gráfico TNT del 4–5–1 de Walter Ribonetto en ese mismo partido. `everton-once-oct11.jpg` es la foto del once con la camiseta rosada que el club estrenó ese domingo en Sausalito, y es la portada del club. El archivo del amistoso sigue en everton.jpg.
 

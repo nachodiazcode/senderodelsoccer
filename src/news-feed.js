@@ -1,6 +1,7 @@
 const primeraClubs = ['colo-colo', 'u-de-chile', 'u-catolica', 'everton', 'palestino', 'deportes-limache', 'huachipato', 'coquimbo', 'deportes-concepcion', 'nublense', 'la-serena', 'audax', 'ohiggins', 'cobresal', 'u-de-concepcion', 'la-calera'];
 
 export const newsFeed = [
+  {"id":"la-serena-0-1-sausalito-oct13","headline":"La Serena abrió Sausalito: la celebración del 0–1","summary":"El replay muestra la llegada al arco con el tablero todavía en 0–0. En el festejo ya dice 0–1. Cooperativa atribuye ese gol a Felipe Chamorro, a los 10. El partido terminó 2–3.","source":"TNT Sports / Cooperativa","sourceUrl":"https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/los-resultados-de-la-fecha-24-de-la-liga-de-primera-2026/2026-10-10/130440.html","publishedAt":"2026-10-13T22:00:00-03:00","publishedLabel":"13 OCT 2026 · EL 0–1","topic":"Liga de Primera","clubIds":["la-serena","everton"],"image":"/assets/news-oct2026/la-serena-0-1-festejo-oct11.jpg","imageAlt":"Jugador de Deportes La Serena con la camiseta granate celebra mirando al cielo. El tablero de TNT Sports marca Everton 0, La Serena 1","imageClubIds":["la-serena"]},
   {"id":"everton-4-5-1-sausalito-oct13","headline":"Ribonetto paró un 4–5–1 y Everton dio vuelta el partido en Sausalito","summary":"González; Baeza, Oyarzún, Vidal y Soto; Ramos, Moya, Medina, Berríos y Alfaro; Palacios. El gráfico de TNT Sports fija el once. Alfaro empató al 28, Martínez marcó de penal al 78 y Medina cerró al 88.","source":"TNT Sports / TyC Sports / Cooperativa","sourceUrl":"https://www.tycsports.com/chile/futbol-de-chile/chile-primera-division-2026-everton-vs-d-la-serena-fecha-24-id765146.html","publishedAt":"2026-10-13T21:20:00-03:00","publishedLabel":"13 OCT 2026 · EL 4–5–1","topic":"Táctica y Análisis","clubIds":["everton","la-serena"],"image":"/assets/news-oct2026/everton-once-oct11.jpg","imageAlt":"Once de Everton con la camiseta rosada, formado en el pasto de Sausalito antes del partido ante La Serena","imageClubIds":["everton"]},
   {"id":"la-serena-3-4-3-sausalito-oct13","headline":"Gutiérrez paró un 3–4–3 y La Serena igual cayó 2–3 en Sausalito","summary":"Tapia; Delgado, Alarcón y Rasso; Dinamarca, Mac Allister, Chamorro y Bruno Gutiérrez; Vargas, Figueroa y Marín. Chamorro abrió al 10 y Marín puso el 2–1 al 56. Alfaro y dos penales dieron vuelta el partido.","source":"TNT Sports / Cooperativa","sourceUrl":"https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/los-resultados-de-la-fecha-24-de-la-liga-de-primera-2026/2026-10-10/130440.html","publishedAt":"2026-10-13T20:10:00-03:00","publishedLabel":"13 OCT 2026 · EL 3–4–3","topic":"Táctica y Análisis","clubIds":["la-serena","everton"],"image":"/assets/news-oct2026/la-serena-formacion-oct11.jpg","imageAlt":"Gráfico de TNT Sports con el 3-4-3 de Deportes La Serena ante Everton: Tapia, la línea de tres, cuatro volantes y Vargas, Figueroa y Marín","imageClubIds":["la-serena"]},
   {"id":"limache-palestino-sosa-gallegos-oct13","headline":"Sosa hizo dos y Pérez le negó el triplete: Limache y Palestino empataron 2–2","summary":"Cooperativa anota el doblete de Sosa al 45+2 y al 55. Gallegos igualó al 53 con un remate al ángulo y Ronnie Fernández, tras una asistencia de Jonathan Benítez, puso el 2–2 al 73. En el descuento, Zanahoria Pérez atajó un cabezazo de Sosa.","source":"TNT Sports / Cooperativa / En Cancha","sourceUrl":"https://www.encancha.cl/futbol-chileno/primera/2026/10/11/en-vivo-limache-vs-palestino-por-liga-de-primera-minuto-a-minuto-321495.html","publishedAt":"2026-10-13T19:40:00-03:00","publishedLabel":"13 OCT 2026 · EL 2–2","topic":"Liga de Primera","clubIds":["deportes-limache","palestino"],"image":"/assets/news-oct2026/lim-pal-final-oct11.jpg","imageAlt":"Cancha del Lucio Fariña con el marcador final de TNT Sports: Limache 2, Palestino 2","imageClubIds":["deportes-limache","palestino"]},
@@ -324,12 +325,18 @@ export const newsFeed = [
   },
 ];
 
-export const feedUpdatedAt = '2026-10-13T21:30:00-03:00';
+export const feedUpdatedAt = '2026-10-13T22:10:00-03:00';
 
 // Cuando una nota cubre un partido entre dos clubes, la portada la cuenta desde
 // el equipo elegido. Así el radar no termina mostrando titulares escritos para la U
 // dentro de la experiencia de Colo-Colo, Everton u otro club.
 const teamNewsVariants = {
+  'la-serena-0-1-sausalito-oct13': {
+    everton: {
+      headline: 'La Serena abrió el marcador en Sausalito y Everton lo dio vuelta',
+      summary: 'El 0–1 es el gol que Cooperativa anota a nombre de Chamorro, a los 10. Alfaro empató al 28. Martínez, de penal, y Medina, también de penal, cerraron el 3–2.',
+    },
+  },
   'everton-4-5-1-sausalito-oct13': {
     'la-serena': {
       headline: 'Everton opuso un 4–5–1 al 3–4–3 de La Serena',

@@ -2,6 +2,8 @@
 
 Las cinco fotos `u-nublense-*-oct12.jpg` fueron aportadas a la redacción para la cobertura del 6–0 de Universidad de Chile a Ñublense en El Teniente (12/10/2026). No se les atribuye una agencia. Ilustran ese partido: festejo, formación, abrazo, Eduardo Vargas y el grupo.
 
+Los cuadros `coq-cc-*-oct11.jpg` salen de la transmisión TNT Sports del 5–2 de Coquimbo Unido a Colo-Colo (11/10/2026): presión, festejo, plano general y la jugada de Guido Vadalá.
+
 # Imágenes de actualidad · 8 de octubre de 2026
 
 Fotografías publicadas en los canales editoriales indicados. La fuente y crédito se conservan en `src/club-media-update.js` y se muestran junto a las portadas. No se atribuyen licencias Creative Commons a estas fotos. Las imágenes ilustran el club y pueden ser de archivo; no implican que retraten el encuentro de cada titular.

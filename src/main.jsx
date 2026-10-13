@@ -1116,8 +1116,8 @@ function HomePage({ saved, onSave, favoriteTeam }) {
           </div>
         </div>
         <div className="fecha24-banner-media">
-          <img src={activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense' ? '/assets/news-oct2026/u-nublense-festejo-oct12.jpg' : '/assets/coquimbo-formacion-fecha24.png'} alt={activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense' ? 'Universidad de Chile celebra el 6-0 ante Ñublense en El Teniente' : 'Formación 4-3-3 de Coquimbo Unido transmitida por TNT Sports'} />
-          <span className="fecha24-media-caption">{activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense' ? 'Foto aportada a El Sendero · El Teniente, 12/10/2026' : 'Alineación oficial transmitida por TNT Sports Replay'}</span>
+          <img src={activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense' ? '/assets/news-oct2026/u-nublense-festejo-oct12.jpg' : '/assets/news-oct2026/coq-cc-festejo-oct11.jpg'} alt={activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense' ? 'Universidad de Chile celebra el 6-0 ante Ñublense en El Teniente' : 'Coquimbo Unido celebra un gol en el 5-2 ante Colo-Colo'} />
+          <span className="fecha24-media-caption">{activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense' ? 'Foto aportada a El Sendero · El Teniente, 12/10/2026' : 'Cuadro de la transmisión TNT Sports · 11/10/2026'}</span>
         </div>
       </div>
     </section>

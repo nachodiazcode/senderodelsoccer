@@ -57,12 +57,12 @@ export const updatedClubMedia = {
     "sourceImageUrl": "https://www.ohigginsfc.cl/upfiles/noticias/large/6ac3e6ed9c212_16-9_CLASIFICADOS_COPA_CHILE.jpg.jpeg"
   },
   "coquimbo": {
-    "image": "/assets/coquimbo-formacion-fecha24.png",
-    "alt": "Alineación 4-3-3 de Coquimbo Unido bajo la dirección técnica de Hernán Caputto en la goleada 5-2 sobre Colo-Colo por la fecha 24",
-    "caption": "FECHA 24 · GOLEADA 5-2 HISTÓRICA",
-    "credit": "Gráfica oficial: TNT Sports Chile",
+    "image": "/assets/news-oct2026/coq-cc-festejo-oct11.jpg",
+    "alt": "Coquimbo Unido celebra un gol en la goleada 5-2 sobre Colo-Colo en el Sánchez Rumoroso",
+    "caption": "FECHA 24 · 5–2 A COLO-COLO",
+    "credit": "Cuadro aportado de la transmisión TNT Sports · 11/10/2026",
     "creditUrl": "https://tntsports.cl/",
-    "sourceImageUrl": "/assets/coquimbo-formacion-fecha24.png"
+    "sourceImageUrl": "/assets/news-oct2026/coq-cc-festejo-oct11.jpg"
   },
   "colo-colo": {
     "image": "/assets/news-oct2026/vidal-de-central.webp",

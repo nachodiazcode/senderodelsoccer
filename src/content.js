@@ -28,9 +28,9 @@ export const articles = [
     "clubIds": ["coquimbo", "colo-colo"],
     "category": "Liga de Primera",
     "title": "Fiesta pirata en el puerto: Coquimbo golea 5–2 a Colo-Colo y sacude el torneo",
-    "excerpt": "Con doblete de Johansen y tantos de Vadalá, Chandía y Pratto, Coquimbo frenó el invicto del líder en una tarde histórica en el Sánchez Rumoroso.",
-    "image": "/assets/coquimbo-formacion-fecha24.png",
-    "credit": "Alineación oficial transmitida por TNT Sports Replay · Coquimbo Unido vs Colo-Colo · Fecha 24",
+    "excerpt": "Johansen hizo dos, Vadalá marcó y asistió el quinto, Chandía amplió y Pratto, desde el banco, cerró el 5–2. Correa y Vidal descontaron.",
+    "image": "/assets/news-oct2026/coq-cc-presion-oct11.jpg",
+    "credit": "Cuadro aportado de la transmisión TNT Sports · presión de Coquimbo en el 5–2 a Colo-Colo · 11/10/2026",
     "creditUrl": "https://tntsports.cl/",
     "date": "11 OCT 2026",
     "type": "Crónica de la Fecha",
@@ -39,10 +39,10 @@ export const articles = [
       "url": "https://tntsports.cl/"
     },
     "body": [
-      "El puerto de Coquimbo vivió una de las jornadas más electrizantes de la temporada 2026. En el Estadio Francisco Sánchez Rumoroso y ante un marco imponente, Coquimbo Unido se impuso por un categórico 5–2 sobre el líder exclusivo del torneo, Colo-Colo, por la fecha 24 de la Liga de Primera.",
-      "El equipo dirigido por Hernán Caputto saltó a la cancha con un 4–3–3 de enorme intensidad y eficacia. En ofensiva, la sociedad entre Cristián Zavala, Nicolás Johansen y Benjamín Chandía causó estragos en el fondo albo. Johansen se alzó como la gran figura con un doblete implacable, mientras que Guido Vadalá manejó los tiempos en el mediocampo y aportó con un golazo.",
-      "Por su parte, Fernando Ortiz sorprendió en el banco de Colo-Colo alineando un inédito 3–4–3 con Arturo Vidal jugando como líbero entre Joaquín Sosa y Jonathan Villagra. Pese al esfuerzo del King —quien además anotó de cabeza para descontar junto a Joaquín Correa—, las transiciones rápidas de Coquimbo castigaron las espaldas de la zaga visitante.",
-      "En el tramo final del partido, el ingreso del experimentado Lucas Pratto selló la goleada con el quinto tanto aurinegro, desatando el delirio de la hinchada pirata. La victoria cortó una racha invicta de más de cinco meses para los albos en el torneo local.",
+      "El puerto de Coquimbo vivió una de las jornadas más electrizantes de la temporada 2026. En el Estadio Francisco Sánchez Rumoroso, Coquimbo Unido se impuso por 5–2 sobre el líder Colo-Colo, por la fecha 24 de la Liga de Primera. Cooperativa consigna los goles en este orden: Nicolás Johansen a los 2 y a los 24, Javier Correa a los 22, Guido Vadalá a los 28, Arturo Vidal a los 47, Benjamín Chandía a los 58 y Lucas Pratto a los 81. Al descanso el marcador iba 3–1.",
+      "El planteamiento de Hernán Caputto fue una presión alta y constante sobre la salida alba. En el compacto de TNT Sports el relato describe un pressing en tres cuartos de cancha: Coquimbo recuperaba cerca del área rival y, apenas tenía la pelota, salía en vertical, usando la velocidad por las bandas y asociaciones cortas para dejar atrás a la defensa de Colo-Colo. El primer gol de Johansen nace de esa presión. El segundo, un remate de derecha.",
+      "En el ataque pirata se repartieron los cinco tantos. Johansen abrió y amplió. Vadalá hizo el tercero y, más tarde, asistió el quinto. Chandía, incansable mientras estuvo en cancha, puso el cuarto. Pratto entró desde el banco y cerró la goleada con un control y una definición de zurda. Ese quinto gol es el de Pratto.",
+      "Fernando Ortiz paró a Colo-Colo con un 3–4–3 y con Arturo Vidal de líbero, entre Joaquín Sosa y Jonathan Villagra. El Cacique empató por medio de Correa todavía en el primer tiempo. Vidal descontó con un golazo apenas empezado el segundo. Coquimbo no soltó la intensidad: Chandía y Pratto liquidaron el 5–2. La victoria cortó una racha invicta de más de cinco meses para los albos en el torneo local.",
       "Pese al traspié, Colo-Colo se mantiene en la cima con 54 puntos. Universidad de Chile, que el lunes goleó 6–0 a Ñublense, quedó con 45 y recortó la diferencia a nueve. Universidad Católica sigue con 42 y el partido ante Audax todavía suspendido."
     ]
   },

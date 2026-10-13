@@ -3,21 +3,22 @@ export const articles = [
     "id": "apertura-serena-0-1-sausalito",
     "clubIds": ["la-serena", "everton"],
     "category": "Liga de Primera",
-    "title": "El tablero pasa a 0–1: la apertura de La Serena en Sausalito",
-    "excerpt": "El replay todavía muestra 0–0 cuando la visita llega al arco de Everton. En la celebración el marcador ya es 0–1. Cooperativa atribuye ese gol a Felipe Chamorro, a los 10.",
+    "title": "Cinco goles en Sausalito: del rebote de González a los dos penales",
+    "excerpt": "Cooperativa atribuye el 0–1 a Felipe Chamorro, a los 10, tras un remate de Jeisson Vargas y el rechace de Ignacio González. Julián Alfaro empató al 28. Marín y dos penales cerraron el 3–2.",
     "image": "/assets/news-oct2026/la-serena-0-1-area-oct11.jpg",
     "credit": "Cuadro aportado de la transmisión TNT Sports · la jugada del 0–1 de La Serena · Sausalito, 11/10/2026",
     "creditUrl": "https://tntsports.cl/",
     "date": "13 OCT 2026",
     "type": "Crónica de la Fecha",
     "source": {
-      "label": "TNT Sports y Cooperativa · fecha 24, 11/10/2026",
+      "label": "Cooperativa, Diario El Día, ADN y TNT Sports · fecha 24, 11/10/2026",
       "url": "https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/los-resultados-de-la-fecha-24-de-la-liga-de-primera-2026/2026-10-10/130440.html"
     },
     "body": [
       "El replay de TNT Sports del Everton–La Serena, jugado el domingo 11 de octubre en el Estadio Sausalito, muestra la apertura con el marcador todavía en 0–0. Un jugador de granate llega al arco y el arquero de Everton queda en el suelo. El plano siguiente es la celebración: la camiseta granate, el dedo hacia arriba y el tablero ya en 0–1 para la visita.",
-      "Los cuadros no alcanzan para leer un dorsal. Cooperativa atribuye ese 0–1 a Felipe Chamorro, a los 10 minutos. Chamorro era titular del 3–4–3 de Felipe Gutiérrez. TyC Sports también abre el marcador con su nombre, en el minuto 10 del primer tiempo.",
-      "La Serena volvió a ponerse arriba más tarde, con Matías Marín a los 56. Everton dio vuelta el partido: Julián Alfaro a los 28, Braian Martínez de penal a los 78 y Alan Medina de penal a los 88, según los minutos de Cooperativa. Terminó 2–3. Esos relojes no salen de estos dos cuadros."
+      "Los cuadros no alcanzan para leer un dorsal. Cooperativa atribuye ese 0–1 a Felipe Chamorro, a los 10. Diario El Día y el relato de En Cancha lo escriben a los 11. El Día, ADN y Puranoticia coinciden en el origen: Jeisson Vargas remata, Ignacio González rechaza y Chamorro aprovecha el rebote. El Día lo sitúa dentro del área. ADN agrega que definió sin marca, desde la entrada del área chica. Chamorro era titular del 3–4–3 de Felipe Gutiérrez.",
+      "Julián Alfaro empató. Cooperativa lo anota a los 28. Diario El Día lo describe como una volea desde el corazón del área. ADN lo cuenta como un derechazo cerca del punto penal, tras un pivoteo de Benjamín Berríos. La Nación también le apunta esa asistencia a Berríos. Puranoticia agrega el centro de Cristian Palacios y corre el gol al 27. En el segundo tiempo Matías Marín puso el 2–1. Cooperativa lo fija a los 56. El Día lo describe como un zurdazo cruzado y rasante que superó a González. ADN habla de un remate cruzado dentro del área. En Cancha señala que González no estuvo del todo presto, y su minuto a minuto corre ese gol al 55. La Nación anota la asistencia de Gonzalo Figueroa. El compacto de la transmisión describe el remate como una pelota que se cuela por debajo del arquero.",
+      "La vuelta fue de penal. Diario El Día, ADN y Montevideo coinciden en que el árbitro recurrió al VAR por una mano de Gonzalo Escalante y en que Braian Martínez empató desde los doce pasos. Cooperativa fija ese 2–2 a los 78. AS sitúa la revisión en el minuto 75 y el gol en el 77. Escalante y Martínez aparecen en el banco de los gráficos, no en el once inicial. El 3–2 lo convirtió Alan Medina, también de penal, a los 88 según Cooperativa. ADN, La Nación y Puranoticia lo corren al 89. El Día y Montevideo atribuyen esa falta a Alexander Oroz. Puranoticia precisa que fue sobre Josué Ovalle y la ubica en el 87. Oroz y Ovalle también salen del banco en los gráficos. Terminó 3–2. Everton quedó cuarto, con 39 puntos. La Serena sigue undécima, con 30."
     ]
   },
   {
@@ -25,7 +26,7 @@ export const articles = [
     "clubIds": ["everton", "la-serena"],
     "category": "Análisis Táctico",
     "title": "Ribonetto pobló el medio: el 4–5–1 que dio vuelta el partido en Sausalito",
-    "excerpt": "El gráfico de TNT Sports para Everton es un 4–5–1, con Palacios como único delantero. Alfaro empató y dos penales cerraron el 3–2. La foto del once los muestra con la camiseta rosada.",
+    "excerpt": "El gráfico de TNT Sports para Everton es un 4–5–1, con Palacios como único delantero. Alfaro empató al 28. Martínez y Medina cerraron el 3–2 desde los doce pasos. La foto del once los muestra con la camiseta rosada.",
     "image": "/assets/news-oct2026/everton-formacion-oct11.jpg",
     "credit": "Gráfico aportado de la transmisión TNT Sports · formación 4–5–1 de Everton · Sausalito, 11/10/2026",
     "creditUrl": "https://tntsports.cl/",
@@ -40,7 +41,7 @@ export const articles = [
       "Bajo los tres palos estuvo Ignacio González, el 1. La línea de cuatro, en el orden en que la imprime el gráfico, fue Nicolás Baeza (14), Diego Oyarzún (24), Valentín Vidal (37) y Lucas Soto (8). La franja de cinco fue Emiliano Ramos (11), Joaquín Moya (7), Alan Medina (10), Benjamín Berríos (21) y Julián Alfaro (9). Arriba quedó un solo delantero: Cristian Palacios (30).",
       "El banco que mostró la transmisión fue Esteban Kirkman, Óscar Opazo, Hugo Magallanes, Ramiro González, Gustavo Charrupí, Vicente Fernández, Josué Ovalle, Amaro León y Braian Martínez.",
       "La foto del once que emitió TNT Sports los muestra con una camiseta rosada, short blanco y al arquero de negro y dorado. El club contó, en su cuenta oficial, que ese domingo estrenó esa camiseta en Sausalito, dentro de la jornada de concientización del cáncer de mama que compartió con Corporación Yo Mujer.",
-      "Cooperativa consigna los goles así: Felipe Chamorro a los 10, Julián Alfaro a los 28, Matías Marín a los 56, Braian Martínez de penal a los 78 y Alan Medina de penal a los 88. Alfaro y Medina aparecen en la franja de cinco del gráfico. Martínez aparece en el banco. La Serena se puso en ventaja dos veces, con Chamorro y con Marín, los dos de su 3–4–3 inicial. En el replay de la apertura el tablero sigue en 0–0 mientras un granate llega al arco; en la celebración ya dice 0–1. Everton dio vuelta el marcador.",
+      "Cooperativa consigna los goles así: Felipe Chamorro a los 10, Julián Alfaro a los 28, Matías Marín a los 56, Braian Martínez de penal a los 78 y Alan Medina de penal a los 88. Alfaro y Medina aparecen en la franja de cinco del gráfico. Martínez aparece en el banco. El 0–1, en el relato de El Día, ADN y Puranoticia, nace de un remate de Jeisson Vargas, un rechace de Ignacio González y la definición de Chamorro. En el replay el tablero sigue en 0–0 mientras un granate llega al arco; en la celebración ya dice 0–1, y el plano no alcanza para leer un dorsal. El Día describe el empate de Alfaro como una volea desde el área. ADN lo cuenta como un derechazo tras un pivoteo de Benjamín Berríos. El 2–1 de Marín es, para El Día, un zurdazo cruzado y rasante. En Cancha señala que González no estuvo del todo presto. El 2–2 salió de una mano de Gonzalo Escalante que el VAR convirtió en penal, según El Día, ADN y Montevideo. El Día y Montevideo atribuyen el penal del 3–2 a una falta de Alexander Oroz. Puranoticia precisa que fue sobre Josué Ovalle, a quien el gráfico deja en el banco. ADN y La Nación corren ese último penal al 89.",
       "TyC Sports consigna a Reinerio Alvarado González como árbitro. Everton quedó cuarto, con 39 puntos. La Serena sigue undécima, con 30."
     ]
   },
@@ -49,7 +50,7 @@ export const articles = [
     "clubIds": ["la-serena", "everton"],
     "category": "Análisis Táctico",
     "title": "Línea de tres en Sausalito: el 3–4–3 de Felipe Gutiérrez no alcanzó",
-    "excerpt": "La Serena salió con Tapia; Delgado, Alarcón y Rasso; Dinamarca, Mac Allister, Chamorro y Bruno Gutiérrez; Vargas, Figueroa y Marín. Chamorro y Marín marcaron, y Everton dio vuelta el partido con dos penales.",
+    "excerpt": "La Serena salió con Tapia; Delgado, Alarcón y Rasso; Dinamarca, Mac Allister, Chamorro y Bruno Gutiérrez; Vargas, Figueroa y Marín. Chamorro abrió tras el rechace de González y Marín puso el 2–1. Everton dio vuelta el partido con dos penales.",
     "image": "/assets/news-oct2026/la-serena-formacion-oct11.jpg",
     "credit": "Gráfico aportado de la transmisión TNT Sports · formación 3–4–3 de Deportes La Serena · Sausalito, 11/10/2026",
     "creditUrl": "https://tntsports.cl/",
@@ -64,7 +65,7 @@ export const articles = [
       "Bajo los tres palos estuvo José Ignacio Tapia, el 31. La línea de tres fue Rafael Delgado (33), Lucas Alarcón (5) e Ian Rasso (34). En la franja de cuatro jugaron Fernando Dinamarca (26), Francis Mac Allister (4), Felipe Chamorro (14) y Bruno Gutiérrez (21). Arriba, Jeisson Vargas (10), Gonzalo Figueroa (2) y Matías Marín (23).",
       "El banco que mostró la transmisión fue Federico Lanzillotta, Sebastián Díaz, Alexander Oroz, Gonzalo Escalante, Ángelo Henríquez, Diego Rubio, Joaquín Gutiérrez, Joan Orellana y Matías Pinto.",
       "Enfrente, Walter Ribonetto paró un 4–5–1. El gráfico de TNT Sports, en el orden en que está impreso, muestra a Ignacio González; Nicolás Baeza, Diego Oyarzún, Valentín Vidal y Lucas Soto; Emiliano Ramos, Joaquín Moya, Alan Medina, Benjamín Berríos y Julián Alfaro; y a Cristian Palacios como único delantero. TyC Sports nombra ese mismo once y ese mismo esquema.",
-      "Cooperativa consigna los goles así: Chamorro a los 10, Julián Alfaro a los 28, Marín a los 56, Braian Martínez de penal a los 78 y Alan Medina de penal a los 88. La Serena se puso en ventaja dos veces. Los dos tantos granates los hicieron jugadores de ese once inicial. El replay de TNT Sports deja el 0–0 en pantalla en la llegada al arco y pasa a 0–1 en la celebración. Everton dio vuelta el marcador con Alfaro y con dos penales.",
+      "Cooperativa consigna los goles así: Chamorro a los 10, Julián Alfaro a los 28, Marín a los 56, Braian Martínez de penal a los 78 y Alan Medina de penal a los 88. El Día y En Cancha escriben el 0–1 al 11. El Día, ADN y Puranoticia coinciden en el origen: Jeisson Vargas remata, Ignacio González rechaza y Chamorro aprovecha el rebote. El replay de TNT Sports deja el 0–0 en pantalla en la llegada al arco y pasa a 0–1 en la celebración, sin un dorsal legible. El Día describe el empate de Alfaro como una volea desde el área, y ADN le suma un pivoteo de Benjamín Berríos. El 2–1 de Marín es, para El Día, un zurdazo cruzado y rasante. La Nación anota la asistencia de Gonzalo Figueroa. El Día, ADN y Montevideo coinciden en que el VAR cobró una mano de Gonzalo Escalante, que el gráfico deja en el banco, y en que Braian Martínez empató de penal. El Día y Montevideo atribuyen el penal del 3–2 a una falta de Alexander Oroz. Everton dio vuelta el marcador.",
       "Después del pitazo, Gutiérrez dijo a Diario El Día que perder duele y que se queda con el compromiso del equipo durante los 90 minutos. Everton quedó cuarto, con 39 puntos. La Serena sigue undécima, con 30."
     ]
   },

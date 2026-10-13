@@ -1058,7 +1058,7 @@ function HomePage({ saved, onSave, favoriteTeam }) {
     : activeTeam.id === 'la-serena'
       ? {
           title: 'La pizarra de Sausalito: La Serena salió 3–4–3 y cayó 2–3',
-          copy: 'Felipe Gutiérrez paró a Tapia; Delgado, Alarcón y Rasso; Dinamarca, Mac Allister, Chamorro y Bruno Gutiérrez; Vargas, Figueroa y Marín. Chamorro y Marín marcaron. Everton dio vuelta el partido con dos penales.',
+          copy: 'Felipe Gutiérrez paró a Tapia; Delgado, Alarcón y Rasso; Dinamarca, Mac Allister, Chamorro y Bruno Gutiérrez; Vargas, Figueroa y Marín. Chamorro abrió tras el rechace de González y Marín puso el 2–1. Everton dio vuelta el partido con dos penales.',
           to: '/articulo/pizarra-serena-3-4-3-sausalito',
           cta: 'Ver el 3–4–3 granate',
           image: '/assets/news-oct2026/la-serena-formacion-oct11.jpg',
@@ -1068,7 +1068,7 @@ function HomePage({ saved, onSave, favoriteTeam }) {
     : activeTeam.id === 'everton'
       ? {
           title: 'La pizarra de Sausalito: Ribonetto salió 4–5–1 y ganó 3–2',
-          copy: 'González; Baeza, Oyarzún, Vidal y Soto; Ramos, Moya, Medina, Berríos y Alfaro; Palacios. Alfaro empató al 28. Martínez, que el gráfico deja en el banco, marcó de penal al 78 y Medina cerró al 88.',
+          copy: 'González; Baeza, Oyarzún, Vidal y Soto; Ramos, Moya, Medina, Berríos y Alfaro; Palacios. Alfaro empató al 28. Martínez, que el gráfico deja en el banco, marcó de penal al 78 tras una mano de Escalante, y Medina cerró al 88 por una falta de Oroz.',
           to: '/articulo/pizarra-everton-4-5-1-sausalito',
           cta: 'Ver el 4–5–1 ruletero',
           image: '/assets/news-oct2026/everton-once-oct11.jpg',

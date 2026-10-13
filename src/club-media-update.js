@@ -1,4 +1,4 @@
-// Portadas de club al 13 de octubre de 2026. La U es del 6–0 en El Teniente. Coquimbo, Colo-Colo, Limache, Palestino, Everton y La Serena usan cuadros de la fecha 24. El resto conserva la foto de archivo del 8 de octubre, con su fuente.
+// Portadas de club al 13 de octubre de 2026. La U es del 6–0 en El Teniente. Coquimbo, Colo-Colo, Limache, Palestino, Everton, La Serena, Deportes Concepción y Unión La Calera usan cuadros de la fecha 24. El resto conserva la foto de archivo del 8 de octubre, con su fuente.
 export const updatedClubMedia = {
   "everton": {
     "image": "/assets/news-oct2026/everton-once-oct11.jpg",
@@ -79,5 +79,21 @@ export const updatedClubMedia = {
     "credit": "Foto: DaleAlbo / TNT Sports",
     "creditUrl": "https://tntsports.cl/",
     "sourceImageUrl": "/assets/news-oct2026/vidal-de-central.webp"
+  },
+  "deportes-concepcion": {
+    "image": "/assets/news-oct2026/concepcion-hinchada-oct11.jpg",
+    "alt": "Hinchada de Deportes Concepción en el Ester Roa, de lila, durante el 1-1 con Unión La Calera",
+    "caption": "FECHA 24 · LA HINCHADA EN EL ESTER ROA",
+    "credit": "Cuadro aportado de la transmisión TNT Sports · 11/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "sourceImageUrl": "/assets/news-oct2026/concepcion-hinchada-oct11.jpg"
+  },
+  "la-calera": {
+    "image": "/assets/news-oct2026/calera-once-oct11.jpg",
+    "alt": "Once de Unión La Calera con camiseta gris y granate y el arquero de celeste, formado en el pasto antes del 1-1 en el Ester Roa",
+    "caption": "FECHA 24 · EL ONCE EN EL ESTER ROA",
+    "credit": "Cuadro aportado de la transmisión TNT Sports · 11/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "sourceImageUrl": "/assets/news-oct2026/calera-once-oct11.jpg"
   }
 };

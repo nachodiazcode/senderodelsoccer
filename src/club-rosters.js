@@ -5191,7 +5191,8 @@ export const clubRosters = {
   },
   "deportes-concepcion": {
     "season": 2026,
-    "reviewedAt": "2026-10-08",
+    "reviewedAt": "2026-10-13",
+    "manager": "Fernando Díaz",
     "source": "ESPN · plantel temporada 2026",
     "sourceUrl": "https://www.espn.cl/futbol/equipo/plantel/_/id/8110",
     "players": [
@@ -5265,11 +5266,11 @@ export const clubRosters = {
         "id": "deportes-concepcion-297126",
         "name": "Cristian Riquelme",
         "short": "C. Riquelme",
-        "role": "DFC",
+        "role": "MED",
         "number": "23",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 11/10/2026 lo ubica en la franja de cinco del 4–5–1",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/297126/cristian-riquelme"
       },
       {
@@ -5989,7 +5990,8 @@ export const clubRosters = {
   },
   "la-calera": {
     "season": 2026,
-    "reviewedAt": "2026-10-08",
+    "reviewedAt": "2026-10-13",
+    "manager": "John Armijo",
     "source": "ESPN · plantel temporada 2026",
     "sourceUrl": "https://www.espn.cl/futbol/equipo/plantel/_/id/10144",
     "players": [
@@ -6306,7 +6308,7 @@ export const clubRosters = {
         "id": "la-calera-174701",
         "name": "Sebastián Sáez",
         "short": "S. Sáez",
-        "role": "DEL",
+        "role": "MED",
         "number": "11",
         "rating": 75,
         "points": 75,
@@ -6348,13 +6350,13 @@ export const clubRosters = {
       },
       {
         "id": "la-calera-310726",
-        "name": "Brian Nicolas Ferreyra",
-        "short": "B. Ferreyra",
+        "name": "Nicolás Ferreyra",
+        "short": "N. Ferreyra",
         "role": "DEL",
         "number": "32",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 11/10/2026 lo imprime Nicolás Ferreyra. ESPN lo lista como Brian Nicolás Ferreyra",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/310726/brian-nicolas-ferreyra"
       },
       {
@@ -6372,7 +6374,7 @@ export const clubRosters = {
         "id": "la-calera-380532",
         "name": "Martín Hiriart",
         "short": "M. Hiriart",
-        "role": "DEL",
+        "role": "MED",
         "number": "17",
         "rating": 75,
         "points": 75,

@@ -12,6 +12,8 @@ Los cuadros `lim-pal-*-oct11.jpg` salen de la transmisión TNT Sports del 2–2 
 
 `everton-formacion-oct11.jpg` es el gráfico TNT del 4–5–1 de Walter Ribonetto en ese mismo partido. `everton-once-oct11.jpg` es la foto del once con la camiseta rosada que el club estrenó ese domingo en Sausalito, y es la portada del club. El archivo del amistoso sigue en everton.jpg.
 
+`concepcion-formacion-oct11.jpg` es el gráfico TNT del 4–5–1 de Fernando Díaz ante Unión La Calera en el Ester Roa (11/10/2026). `calera-formacion-oct11.jpg` es el 4–5–1 de John Armijo en ese mismo partido. `concepcion-hinchada-oct11.jpg` es la tribuna lila y es la portada de Concepción. `calera-once-oct11.jpg` es la foto del once cementero, camiseta gris y granate, arquero celeste, y es la portada de La Calera. `concepcion-yo-mujer-oct11.jpg` es el grupo en el césped con el paño en el que se lee Yo mujer y la barra de Don Oscar Market. Un plano de tribuna con una bandera superpuesta quedó fuera: el efecto está quemado en el cuadro.
+
 # Imágenes de actualidad · 8 de octubre de 2026
 
 Fotografías publicadas en los canales editoriales indicados. La fuente y crédito se conservan en `src/club-media-update.js` y se muestran junto a las portadas. No se atribuyen licencias Creative Commons a estas fotos. Las imágenes ilustran el club y pueden ser de archivo; no implican que retraten el encuentro de cada titular.

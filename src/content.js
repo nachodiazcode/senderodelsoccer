@@ -1,5 +1,74 @@
 export const articles = [
   {
+    "id": "pizarra-concepcion-4-5-1-ester-roa",
+    "clubIds": ["deportes-concepcion", "la-calera"],
+    "category": "Análisis Táctico",
+    "title": "Díaz paró un 4–5–1 y el Ester Roa se quedó en 1–1",
+    "excerpt": "Fernando Díaz salió con Larrivey arriba y cinco volantes detrás. Ethan Espinoza abrió al 49. Cristopher Díaz empató al 90+6.",
+    "image": "/assets/news-oct2026/concepcion-formacion-oct11.jpg",
+    "credit": "Gráfico aportado de la transmisión TNT Sports · formación 4–5–1 de Deportes Concepción · Ester Roa, 11/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "date": "13 OCT 2026",
+    "type": "Análisis",
+    "source": {
+      "label": "TNT Sports, Cooperativa, En Cancha, Observador y La Nación · fecha 24, 11/10/2026",
+      "url": "https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/los-resultados-de-la-fecha-24-de-la-liga-de-primera-2026/2026-10-10/130440.html"
+    },
+    "body": [
+      "Deportes Concepción recibió a Unión La Calera el domingo 11 de octubre, a las 17:30, en el Estadio Municipal Alcaldesa Ester Roa Rebolledo. Fernando Díaz paró un 4–5–1. El gráfico de la transmisión de TNT Sports es la fuente del once y del esquema. El partido terminó 1–1.",
+      "Bajo los tres palos estuvo Nicolás Araya, el 25. La línea de cuatro, en el orden en que la imprime el gráfico, fue Dilan Varas (29), Fausto Grillo (37), Norman Rodríguez (21) y Ariel Cáceres (4). La franja de cinco fue Cristián Riquelme (23), Mario Sandoval (16), Jorge Henríquez (20), Yonatan Rodríguez (18) y Ethan Espinoza (30). Arriba quedó un solo delantero: Joaquín Larrivey (32). El gráfico escribe Dilan, Yonatan, Cristián y Joaquín. El plantel de ESPN lista a Cristian Riquelme, Joaquin Larrivey y Nicolas Araya.",
+      "El banco que mostró la transmisión fue Nery Veloso, Diego Carrasco, Fernando Romero, Carlos Escobar, Aldrix Jara, Misael Dávila, Matías Cavalleri, Diego Acosta y Franco Cáceres.",
+      "Enfrente, John Armijo también paró un 4–5–1. Ese gráfico deja a Nicolás Ferreyra como único delantero y a Nicolás Avellaneda bajo los tres palos. El plantel de La Calera lista a Ferreyra como Brian Nicolás Ferreyra.",
+      "El minuto de esta redacción sigue a Cooperativa: Ethan Espinoza a los 49 y Cristopher Díaz al 90+6. Mientras el partido iba 1–0, la página de Cooperativa ya anotaba a Ethan Espinoza a los 49. El cierre de ESPN escribe a Espinoza al 50 y a Cristopher Díaz al 90+6. AS lista el primero al 49 y el empate al 95. En Cancha deja el 1–0 al 49, al segundo palo, tras un centro de Cristian Riquelme, y el empate en el quinto minuto de descuento, con Díaz superando a Nicolás Araya. Observador corre el gol de Espinoza al 50, de primera, tras un pase de Cristián Riquelme, y dice que venció a Avellaneda. El mismo medio describe el empate como una volea al 90+6, tras un centro de Bayron Oyarzo. La Nación anota a Espinoza al 50, con asistencia de Cristián Riquelme, y a Christopher Díaz al 97, con asistencia de Bayron Oyarzo. El relato de AS da otra versión del 1–0: un centro de Ariel Cáceres y una definición al segundo palo, a los 50. Esa asistencia no coincide con la de Riquelme que traen En Cancha y Observador. Oyarzo aparece en el banco del gráfico de La Calera, no en el once. El árbitro fue Héctor Jona, según La Nación, AS y Observador. En Cancha sitúa en el 71, y Observador en el 78, un penal para Concepción que el VAR convirtió en tiro de esquina.",
+      "Concepción quedó noveno, con 32 puntos y diferencia de −1. La Calera sigue última, con 18 y diferencia de −21. En la tabla de esta redacción, un triunfo lila sumaba 35 y los dejaba por encima de Limache y Huachipato, ambos con 34, y todavía detrás de Palestino, que tiene 37."
+    ]
+  },
+  {
+    "id": "pizarra-calera-4-5-1-ester-roa",
+    "clubIds": ["la-calera", "deportes-concepcion"],
+    "category": "Análisis Táctico",
+    "title": "Armijo opuso otro 4–5–1 y Díaz empató en el descuento",
+    "excerpt": "John Armijo salió con Nicolás Ferreyra arriba. La franja de cinco no va a una sola altura. Cristopher Díaz igualó al 90+6.",
+    "image": "/assets/news-oct2026/calera-formacion-oct11.jpg",
+    "credit": "Gráfico aportado de la transmisión TNT Sports · formación 4–5–1 de Unión La Calera · Ester Roa, 11/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "date": "13 OCT 2026",
+    "type": "Análisis",
+    "source": {
+      "label": "TNT Sports, Cooperativa, Observador, La Nación y El Rancagüino · fecha 24, 11/10/2026",
+      "url": "https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/los-resultados-de-la-fecha-24-de-la-liga-de-primera-2026/2026-10-10/130440.html"
+    },
+    "body": [
+      "Unión La Calera visitó a Deportes Concepción el domingo 11 de octubre, a las 17:30, en el Estadio Municipal Alcaldesa Ester Roa Rebolledo. John Armijo paró un 4–5–1. El gráfico de TNT Sports es la fuente del once y del esquema. El Rancagüino confirma ese 4–5–1 y nombra a Ferreyra arriba, en un orden interno distinto: aquí manda el gráfico. El partido terminó 1–1.",
+      "Bajo los tres palos estuvo Nicolás Avellaneda, el 1. La línea de cuatro, en el orden impreso, fue Cristián Gutiérrez (4), Daniel Gutiérrez (27), Juan Pablo Salomoni (15) y Christopher Díaz (25). El gráfico escribe Christopher y Juan Pablo Salomoni. El plantel y la línea de gol de Cooperativa usan Cristopher Díaz, y el plantel abrevia a Juan Salomoni. La franja de cinco no sale en una sola altura: Joan Cruz (20) y Martín Hiriart (17) van más arriba, Camilo Moya (5) y Rodrigo Pérez (23) más abajo, y Sebastián Sáez (11) al centro. Arriba quedó Nicolás Ferreyra (32). El plantel lo lista como Brian Nicolás Ferreyra.",
+      "El banco que mostró la transmisión fue Nelson Espinoza, Nicolás Palma, Vicente Lavín, Bayron Oyarzo, Yerko Leiva, Matías Campos, Valentino Torrente, Joaquín Soto y Maximiliano Fernández. El plantel suma López al nombre de Matías Campos. Oyarzo sale en ese banco. Observador le atribuye el centro del empate.",
+      "La foto del once que emitió TNT Sports los muestra con camiseta gris y granate, short blanco y al arquero de celeste. En una de las camisetas se alcanza a leer un 25. El plano no alcanza para asignar ese dorsal a un nombre.",
+      "El minuto de esta redacción sigue a Cooperativa: Ethan Espinoza, de Concepción, a los 49, y Cristopher Díaz al 90+6. ESPN cierra el primero al 50 y mantiene el empate en el 90+6. AS lista 49 y 95. La Nación escribe 50 y 97, con asistencias de Cristián Riquelme y Bayron Oyarzo. En Cancha y Observador también le apuntan el 1–0 a un centro o un pase de Riquelme. El relato de AS, en cambio, habla de un centro de Ariel Cáceres. Observador describe el empate como una volea que venció a Nicolás Araya. En Cancha sitúa en el 71, y Observador en el 78, un penal para Concepción que el VAR convirtió en tiro de esquina. El árbitro fue Héctor Jona.",
+      "La Calera sigue última, con 18 puntos y diferencia de −21. Concepción quedó noveno, con 32 y diferencia de −1. Faltan seis fechas."
+    ]
+  },
+  {
+    "id": "ester-roa-tribuna-yo-mujer-oct11",
+    "clubIds": ["deportes-concepcion"],
+    "category": "Liga de Primera",
+    "title": "En el Ester Roa se vio el paño de Yo mujer y la tribuna lila",
+    "excerpt": "La hinchada aplaudió con bufandas de Deportes Concepción. En el césped, un grupo sostuvo un paño rosado en el que se lee Yo mujer, delante de la barra de Don Oscar Market.",
+    "image": "/assets/news-oct2026/concepcion-hinchada-oct11.jpg",
+    "credit": "Cuadro aportado de la transmisión TNT Sports · hinchada de Deportes Concepción · Ester Roa, 11/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "date": "13 OCT 2026",
+    "type": "Crónica de la Fecha",
+    "source": {
+      "label": "TNT Sports · fecha 24, 11/10/2026",
+      "url": "https://tntsports.cl/"
+    },
+    "body": [
+      "El replay de TNT Sports del 1–1 entre Deportes Concepción y Unión La Calera, jugado el domingo 11 de octubre en el Estadio Municipal Alcaldesa Ester Roa Rebolledo, deja dos planos de la tarde aparte de las pizarras.",
+      "En la tribuna, la hinchada lila aplaude. En las bufandas se lee Deportes Concepción. El plano es de la localía de esa fecha, no una foto de archivo del Collao.",
+      "En el césped, un grupo con la camiseta lila —jugadores y mujeres— sostiene un paño rosado en el que se lee Yo mujer, con un lazo, delante de una barra violeta de Don Oscar Market que también dice Deportes Concepción y 60 años. No es la foto del once inicial. El cuadro no alcanza para describir un acuerdo más allá de lo que se ve en el paño y en la barra."
+    ]
+  },
+  {
     "id": "apertura-serena-0-1-sausalito",
     "clubIds": ["la-serena", "everton"],
     "category": "Liga de Primera",

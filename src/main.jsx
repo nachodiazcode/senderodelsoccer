@@ -423,7 +423,7 @@ const primeraFecha24Fixtures = [
   { id: 'f24-coquimbo-colo', home: 'Coquimbo Unido', away: 'Colo Colo', score: '5–2', status: 'final', detail: 'Johansen 2′ y 24′, Vadalá 28′, Chandía 58′, Pratto 81′; Correa 22′ y Vidal 47′', venue: 'Estadio Francisco Sánchez Rumoroso', date: '2026-10-11', time: '15:00', round: 'FECHA 24', highlight: 'Goleada histórica en el puerto · Corta racha invicta' },
   { id: 'f24-everton-serena', home: 'Everton', away: 'Deportes La Serena', score: '3–2', status: 'final', detail: 'Chamorro 10′, Alfaro 28′, Marín 56′, Martínez (p) 78′, Medina (p) 88′ · Everton 4° con 39', venue: 'Estadio Sausalito', date: '2026-10-11', time: '12:30', round: 'FECHA 24' },
   { id: 'f24-limache-palestino', home: 'Deportes Limache', away: 'Palestino', score: '2–2', status: 'final', detail: 'Sosa 45+2′ y 55′; Gallegos 53′ y Ronnie Fernández 73′ · Gilabert · Limache 34, Palestino 37', venue: 'Estadio Lucio Fariña Fernández', date: '2026-10-11', time: '20:00', round: 'FECHA 24' },
-  { id: 'f24-concepcion-calera', home: 'Deportes Concepción', away: 'Unión La Calera', score: '1–1', status: 'final', detail: 'Espinoza 49′ y Cristopher Díaz 90+6′ · Conce 32 pts, Calera 18', venue: 'Estadio Ester Roa Rebolledo', date: '2026-10-11', time: '17:30', round: 'FECHA 24' },
+  { id: 'f24-concepcion-calera', home: 'Deportes Concepción', away: 'Unión La Calera', score: '1–1', status: 'final', detail: 'Ethan Espinoza 49′ y Cristopher Díaz 90+6′ · Conce 32 pts, Calera 18', venue: 'Estadio Ester Roa Rebolledo', date: '2026-10-11', time: '17:30', round: 'FECHA 24' },
   { id: 'f24-huachipato-ohiggins', home: 'Huachipato', away: "O'Higgins", score: '2–0', status: 'final', detail: 'Rodríguez 45+2′ y Sepúlveda 65′ · Huachipato 34 pts, O’Higgins 27', venue: 'Estadio Huachipato-CAP Acero', date: '2026-10-10', time: '17:30', round: 'FECHA 24' },
   { id: 'f24-cobresal-udec', home: 'Cobresal', away: 'Universidad de Concepción', score: '1–1', status: 'final', detail: 'Rojas 88′ y Pacheco 90+3′ · Cobresal 25, UdeC 23', venue: 'Estadio El Cobre', date: '2026-10-10', time: '15:00', round: 'FECHA 24' },
   { id: 'f24-catolica-audax', home: 'Universidad Católica', away: 'Audax Italiano', score: 'SUSP', status: 'suspended', detail: 'Sigue postergado por aluvión y rodados en Las Condes · UC 42 pts, Audax 28', venue: 'Claro Arena', date: '2026-10-10', time: '20:00', round: 'FECHA 24' },
@@ -1085,6 +1085,26 @@ function HomePage({ saved, onSave, favoriteTeam }) {
           alt: activeTeam.id === 'palestino' ? 'Gráfico de TNT Sports del remate de Sebastián Gallegos: 23,5 metros y 78 km/h' : 'Cancha del Lucio Fariña con el marcador final Limache 2, Palestino 2',
           caption: 'Cuadro de la transmisión TNT Sports · 11/10/2026',
         }
+    : activeTeam.id === 'deportes-concepcion'
+      ? {
+          title: 'La pizarra del Ester Roa: Díaz salió 4–5–1 y se quedó en 1–1',
+          copy: 'Araya; Varas, Grillo, Norman Rodríguez y Ariel Cáceres; Riquelme, Sandoval, Henríquez, Yonatan Rodríguez y Ethan Espinoza; Larrivey. Espinoza abrió al 49 y Cristopher Díaz empató al 90+6.',
+          to: '/articulo/pizarra-concepcion-4-5-1-ester-roa',
+          cta: 'Ver el 4–5–1 lila',
+          image: '/assets/news-oct2026/concepcion-hinchada-oct11.jpg',
+          alt: 'Hinchada de Deportes Concepción en el Ester Roa durante la fecha 24',
+          caption: 'Cuadro de la transmisión TNT Sports · 11/10/2026',
+        }
+    : activeTeam.id === 'la-calera'
+      ? {
+          title: 'La pizarra del Ester Roa: Armijo opuso otro 4–5–1',
+          copy: 'Avellaneda; Cristián Gutiérrez, Daniel Gutiérrez, Salomoni y Christopher Díaz; Cruz, Moya, Sáez, Pérez y Hiriart; Nicolás Ferreyra. Cristopher Díaz empató al 90+6 el gol de Ethan Espinoza.',
+          to: '/articulo/pizarra-calera-4-5-1-ester-roa',
+          cta: 'Ver el 4–5–1 de La Calera',
+          image: '/assets/news-oct2026/calera-once-oct11.jpg',
+          alt: 'Once de Unión La Calera con camiseta gris y granate, formado en el pasto',
+          caption: 'Cuadro de la transmisión TNT Sports · 11/10/2026',
+        }
       : {
           title: 'El golpe del campeonato: Coquimbo 5 – 2 Colo-Colo',
           copy: 'Coquimbo goleó 5–2 al líder en el puerto y la U cerró el lunes con un 6–0 a Ñublense. Colo-Colo sigue primero con 54 puntos, ahora a nueve de los azules. La UC–Audax sigue suspendido.',
@@ -1310,6 +1330,44 @@ function legacyClubManagerDraft(clubId, players) {
 }
 
 const clubDefaultSetups = {
+  'deportes-concepcion': {
+    formationId: '4-5-1',
+    manager: 'Fernando Díaz',
+    badge: 'Once oficial Fecha 24 · TNT Sports',
+    broadcastImg: '/assets/news-oct2026/concepcion-formacion-oct11.jpg',
+    playerIds: [
+      'deportes-concepcion-209622',
+      'deportes-concepcion-383046',
+      'deportes-concepcion-204071',
+      'deportes-concepcion-401955',
+      'deportes-concepcion-274876',
+      'deportes-concepcion-297126',
+      'deportes-concepcion-222007',
+      'deportes-concepcion-213401',
+      'deportes-concepcion-338467',
+      'deportes-concepcion-289077',
+      'deportes-concepcion-104321',
+    ],
+  },
+  'la-calera': {
+    formationId: '4-5-1',
+    manager: 'John Armijo',
+    badge: 'Once oficial Fecha 24 · TNT Sports',
+    broadcastImg: '/assets/news-oct2026/calera-formacion-oct11.jpg',
+    playerIds: [
+      'la-calera-195665',
+      'la-calera-232367',
+      'la-calera-297125',
+      'la-calera-358505',
+      'la-calera-186784',
+      'la-calera-297771',
+      'la-calera-228443',
+      'la-calera-174701',
+      'la-calera-359919',
+      'la-calera-380532',
+      'la-calera-310726',
+    ],
+  },
   everton: {
     formationId: '4-5-1',
     manager: 'Walter Ribonetto',

@@ -1,5 +1,30 @@
 export const articles = [
   {
+    "id": "empate-limache-palestino-fecha24",
+    "clubIds": ["deportes-limache", "palestino"],
+    "category": "Liga de Primera",
+    "title": "Sosa hizo dos y no alcanzó: Limache y Palestino empatan 2–2 en Quillota",
+    "excerpt": "Gallegos igualó al ángulo y Ronnie Fernández, con asistencia de Jonathan Benítez, puso el 2–2. En el descuento, Zanahoria Pérez le negó el triplete a Sosa.",
+    "image": "/assets/news-oct2026/lim-pal-gallegos-oct11.jpg",
+    "credit": "Cuadro aportado de la transmisión TNT Sports · remate de Sebastián Gallegos, 23,5 metros y 78 km/h · Lucio Fariña, 11/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "date": "13 OCT 2026",
+    "type": "Crónica de la Fecha",
+    "source": {
+      "label": "Cooperativa, En Cancha y TNT Sports · fecha 24, 11/10/2026",
+      "url": "https://www.encancha.cl/futbol-chileno/primera/2026/10/11/en-vivo-limache-vs-palestino-por-liga-de-primera-minuto-a-minuto-321495.html"
+    },
+    "body": [
+      "Deportes Limache y Palestino cerraron la fecha 24 con un 2–2 en el Estadio Bicentenario Lucio Fariña Fernández de Quillota. El partido se jugó el domingo 11 de octubre a las 20:00, con Francisco Gilabert en el silbato. Fueron cuatro goles. Limache sigue sexto, con 34 puntos. Palestino sigue quinto, con 37.",
+      "Cooperativa consigna los tantos así: Gonzalo Sosa a los 45+2 y a los 55, Sebastián Gallegos a los 53 y Ronnie Fernández a los 73. El minuto a minuto de En Cancha corre esos mismos cuatro goles al 47, al 52, al 54 y al 72. Los autores no cambian.",
+      "El primer tiempo fue de estudio. El compacto de TNT Sports cuenta el 1–0 como un rebote de un tiro de esquina, justo antes del descanso. En Cancha lo relata de otra forma: Jean Meneses saca el córner y Sosa se anticipa de cabeza. Las dos versiones coinciden en el origen, una pelota parada, y en el autor.",
+      "El complemento se abrió enseguida. Gallegos empató con un remate al ángulo. El gráfico de la transmisión mide ese tiro en 23,5 metros y 78 km/h. En Cancha agrega de dónde salió la jugada: Gonzalo Tapia llega por la izquierda, Gallegos elude a la zaga y define de derecha ante Claudio González.",
+      "Dos minutos después Sosa recuperó la ventaja con un cabezazo. El compacto de TNT lo atribuye a un centro de Leonardo Valencia. En Cancha describe ese envío como un tiro libre desde la derecha. Valencia había ingresado en el entretiempo por Vicente Álvarez. El doblete de Limache es de Gonzalo Sosa.",
+      "El 2–2 lo firmó Ronnie Fernández, que aprovechó una asistencia de Jonathan Benítez. En Cancha lo cuenta como un cabezazo tras el centro de Benítez, quien había entrado por Marcelo Eggel. Para Palestino anotaron Gallegos y Ronnie Fernández.",
+      "En el descuento, Sosa conectó otro cabezazo que pudo ser su triplete y el 3–2. Sebastián Pérez, el arquero de Palestino a quien el relato llama Zanahoria, lo atajó. En Cancha ubica esa mano en el minuto 92. El partido terminó 2–2. Huachipato también tiene 34 puntos, con peor diferencia de gol, así que Limache conserva el sexto lugar."
+    ]
+  },
+  {
     "id": "goleada-u-nublense-fecha24",
     "clubIds": ["u-de-chile", "nublense"],
     "category": "Liga de Primera",

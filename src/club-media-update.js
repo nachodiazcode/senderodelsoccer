@@ -1,4 +1,4 @@
-// Portadas de club al 13 de octubre de 2026. La de la U es del 6–0 en El Teniente. El resto conserva la foto de archivo del 8 de octubre, con su fuente.
+// Portadas de club al 13 de octubre de 2026. La U es del 6–0 en El Teniente. Coquimbo, Colo-Colo, Limache y Palestino usan cuadros de la fecha 24. El resto conserva la foto de archivo del 8 de octubre, con su fuente.
 export const updatedClubMedia = {
   "everton": {
     "image": "/assets/news-oct2026/everton.jpg",
@@ -25,12 +25,20 @@ export const updatedClubMedia = {
     "sourceImageUrl": "/assets/news-oct2026/u-nublense-formacion-oct12.jpg"
   },
   "palestino": {
-    "image": "/assets/news-oct2026/palestino.jpg",
-    "alt": "Palestino en el partido de septiembre frente a Universidad Católica",
-    "caption": "ACTUALIDAD · 2026",
-    "credit": "Foto: Club Deportivo Palestino",
-    "creditUrl": "https://palestino.cl/",
-    "sourceImageUrl": "https://palestino.cl/wp-content/uploads/2026/09/Palestino-vs-Universidad-Catolica-134-330x220.jpg"
+    "image": "/assets/news-oct2026/lim-pal-gallegos-oct11.jpg",
+    "alt": "Gráfico de TNT Sports del remate de Sebastián Gallegos ante Deportes Limache: 23,5 metros y 78 km/h",
+    "caption": "FECHA 24 · EL GOL DE GALLEGOS",
+    "credit": "Cuadro aportado de la transmisión TNT Sports · 11/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "sourceImageUrl": "/assets/news-oct2026/lim-pal-gallegos-oct11.jpg"
+  },
+  "deportes-limache": {
+    "image": "/assets/news-oct2026/lim-pal-final-oct11.jpg",
+    "alt": "Cancha del Lucio Fariña al cierre del 2-2 entre Deportes Limache y Palestino",
+    "caption": "FECHA 24 · 2–2 CON PALESTINO",
+    "credit": "Cuadro aportado de la transmisión TNT Sports · 11/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "sourceImageUrl": "/assets/news-oct2026/lim-pal-final-oct11.jpg"
   },
   "la-serena": {
     "image": "/assets/news-oct2026/la-serena.jpg",

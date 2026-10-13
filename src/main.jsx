@@ -422,7 +422,7 @@ const primeraFecha24Fixtures = [
   { id: 'f24-u-nublense', home: 'Universidad de Chile', away: 'Ñublense', score: '6–0', status: 'final', detail: 'Guerrero 12′ y 37′, Arce 57′, Reyna 73′, Vargas 75′, Hormazábal 86′ · roja a Calderón', venue: 'Estadio El Teniente (Rancagua)', date: '2026-10-12', time: '17:00', round: 'FECHA 24', highlight: 'La U queda a 9 puntos · Ribera deja Ñublense' },
   { id: 'f24-coquimbo-colo', home: 'Coquimbo Unido', away: 'Colo Colo', score: '5–2', status: 'final', detail: 'Johansen 2′ y 24′, Vadalá 28′, Chandía 58′, Pratto 81′; Correa 22′ y Vidal 47′', venue: 'Estadio Francisco Sánchez Rumoroso', date: '2026-10-11', time: '15:00', round: 'FECHA 24', highlight: 'Goleada histórica en el puerto · Corta racha invicta' },
   { id: 'f24-everton-serena', home: 'Everton', away: 'Deportes La Serena', score: '3–2', status: 'final', detail: 'Chamorro 10′, Alfaro 28′, Marín 56′, Martínez (p) 78′, Medina (p) 88′ · Everton 4° con 39', venue: 'Estadio Sausalito', date: '2026-10-11', time: '12:30', round: 'FECHA 24' },
-  { id: 'f24-limache-palestino', home: 'Deportes Limache', away: 'Palestino', score: '2–2', status: 'final', detail: 'Sosa 45+2′ y 55′; Gallegos 53′ y Ronnie Fernández 73′ · Limache 34, Palestino 37', venue: 'Estadio Lucio Fariña', date: '2026-10-11', time: '20:00', round: 'FECHA 24' },
+  { id: 'f24-limache-palestino', home: 'Deportes Limache', away: 'Palestino', score: '2–2', status: 'final', detail: 'Sosa 45+2′ y 55′; Gallegos 53′ y Ronnie Fernández 73′ · Gilabert · Limache 34, Palestino 37', venue: 'Estadio Lucio Fariña Fernández', date: '2026-10-11', time: '20:00', round: 'FECHA 24' },
   { id: 'f24-concepcion-calera', home: 'Deportes Concepción', away: 'Unión La Calera', score: '1–1', status: 'final', detail: 'Espinoza 49′ y Cristopher Díaz 90+6′ · Conce 32 pts, Calera 18', venue: 'Estadio Ester Roa Rebolledo', date: '2026-10-11', time: '17:30', round: 'FECHA 24' },
   { id: 'f24-huachipato-ohiggins', home: 'Huachipato', away: "O'Higgins", score: '2–0', status: 'final', detail: 'Rodríguez 45+2′ y Sepúlveda 65′ · Huachipato 34 pts, O’Higgins 27', venue: 'Estadio Huachipato-CAP Acero', date: '2026-10-10', time: '17:30', round: 'FECHA 24' },
   { id: 'f24-cobresal-udec', home: 'Cobresal', away: 'Universidad de Concepción', score: '1–1', status: 'final', detail: 'Rojas 88′ y Pacheco 90+3′ · Cobresal 25, UdeC 23', venue: 'Estadio El Cobre', date: '2026-10-10', time: '15:00', round: 'FECHA 24' },
@@ -899,7 +899,7 @@ function Credit({ article }) {
 }
 
 function ScorePanel({ compact = false }) {
-  return <div className={compact ? 'score-panel compact' : 'score-panel'}><div className="score-kicker"><span>FINALIZADO</span> FECHA 23 · LA PORTADA</div><div className="score-board"><div><small>LOCAL</small><b>LA SERENA</b></div><strong>0 <i>—</i> 3</strong><div><small>VISITA</small><b>LA U</b></div></div><div className="scorers">47′ Arce <span>•</span> 54′ Hormazábal <span>•</span> 90+4′ Lichnovsky</div><ArticleLink article={articles[0]} className="inline-link">Leer la crónica completa →</ArticleLink></div>;
+  return <div className={compact ? 'score-panel compact' : 'score-panel'}><div className="score-kicker"><span>FINALIZADO</span> FECHA 23 · LA PORTADA</div><div className="score-board"><div><small>LOCAL</small><b>LA SERENA</b></div><strong>0 <i>—</i> 3</strong><div><small>VISITA</small><b>LA U</b></div></div><div className="scorers">47′ Arce <span>•</span> 54′ Hormazábal <span>•</span> 90+4′ Lichnovsky</div><ArticleLink article={articles.find((item) => item.id === 'goleada-en-la-portada')} className="inline-link">Leer la crónica completa →</ArticleLink></div>;
 }
 
 function ClubHero({ team, storyCount }) {
@@ -1034,6 +1034,37 @@ function HomePage({ saved, onSave, favoriteTeam }) {
   const sourceCount = newsFeed.filter((item) => item.clubIds?.includes(activeTeam.id)).length;
   const storyCount = sourceCount + clubArticles.length;
   const activeStanding = leagueStandings2026.find((club) => club.id === activeTeam.id);
+  const fecha24Lead = activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense'
+    ? {
+        title: 'Cierre de la fecha 24: Universidad de Chile 6 – 0 Ñublense',
+        copy: activeTeam.id === 'nublense'
+          ? 'El 0–6 en Rancagua fue la quinta derrota seguida. El directorio desvinculó a Juan José Ribera y a su cuerpo técnico. Ñublense quedó décimo, con 32 puntos.'
+          : 'Guerrero, Arce, Reyna, Vargas y Hormazábal liquidaron la fecha en El Teniente. La U llegó a 45 puntos y quedó a nueve de Colo-Colo. Ñublense desvinculó a Juan José Ribera después del partido.',
+        to: '/articulo/goleada-u-nublense-fecha24',
+        cta: 'Leer la crónica del 6–0',
+        image: '/assets/news-oct2026/u-nublense-festejo-oct12.jpg',
+        alt: 'Universidad de Chile celebra el 6-0 ante Ñublense en El Teniente',
+        caption: 'Foto aportada a El Sendero · El Teniente, 12/10/2026',
+      }
+    : activeTeam.id === 'deportes-limache' || activeTeam.id === 'palestino'
+      ? {
+          title: 'En Quillota se repartieron los puntos: Limache 2 – 2 Palestino',
+          copy: 'Sosa hizo dos. Gallegos empató al ángulo y Ronnie Fernández, con asistencia de Benítez, puso el 2–2. En el descuento, Zanahoria Pérez le negó el triplete a Sosa.',
+          to: '/articulo/empate-limache-palestino-fecha24',
+          cta: 'Leer la crónica del 2–2',
+          image: activeTeam.id === 'palestino' ? '/assets/news-oct2026/lim-pal-gallegos-oct11.jpg' : '/assets/news-oct2026/lim-pal-final-oct11.jpg',
+          alt: activeTeam.id === 'palestino' ? 'Gráfico de TNT Sports del remate de Sebastián Gallegos: 23,5 metros y 78 km/h' : 'Cancha del Lucio Fariña con el marcador final Limache 2, Palestino 2',
+          caption: 'Cuadro de la transmisión TNT Sports · 11/10/2026',
+        }
+      : {
+          title: 'El golpe del campeonato: Coquimbo 5 – 2 Colo-Colo',
+          copy: 'Coquimbo goleó 5–2 al líder en el puerto y la U cerró el lunes con un 6–0 a Ñublense. Colo-Colo sigue primero con 54 puntos, ahora a nueve de los azules. La UC–Audax sigue suspendido.',
+          to: '/articulo/goleada-coquimbo-colo-colo-fecha24',
+          cta: 'Leer crónica del 5–2',
+          image: '/assets/news-oct2026/coq-cc-festejo-oct11.jpg',
+          alt: 'Coquimbo Unido celebra un gol en el 5-2 ante Colo-Colo',
+          caption: 'Cuadro de la transmisión TNT Sports · 11/10/2026',
+        };
 
   return <>
     <div className="home-scroll-indicator"><span>↓</span></div>
@@ -1095,17 +1126,11 @@ function HomePage({ saved, onSave, favoriteTeam }) {
             <span className="fc-badge-pill">LIGA DE PRIMERA · FECHA 24</span>
             <span className="fecha24-status-tag">OCTUBRE 2026</span>
           </div>
-          <h2>{activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense' ? 'Cierre de la fecha 24: Universidad de Chile 6 – 0 Ñublense' : 'El golpe del campeonato: Coquimbo 5 – 2 Colo-Colo'}</h2>
-          <p>
-            {activeTeam.id === 'u-de-chile'
-              ? 'Guerrero, Arce, Reyna, Vargas y Hormazábal liquidaron la fecha en El Teniente. La U llegó a 45 puntos y quedó a nueve de Colo-Colo. Ñublense desvinculó a Juan José Ribera después del partido.'
-              : activeTeam.id === 'nublense'
-                ? 'El 0–6 en Rancagua fue la quinta derrota seguida. El directorio desvinculó a Juan José Ribera y a su cuerpo técnico. Ñublense quedó décimo, con 32 puntos.'
-                : 'Coquimbo goleó 5–2 al líder en el puerto y la U cerró el lunes con un 6–0 a Ñublense. Colo-Colo sigue primero con 54 puntos, ahora a nueve de los azules. La UC–Audax sigue suspendido.'}
-          </p>
+          <h2>{fecha24Lead.title}</h2>
+          <p>{fecha24Lead.copy}</p>
           <div className="fecha24-banner-actions">
-            <RouteLink to={activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense' ? '/articulo/goleada-u-nublense-fecha24' : '/articulo/goleada-coquimbo-colo-colo-fecha24'} className="fc-cta-link primary">
-              {activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense' ? 'Leer la crónica del 6–0' : 'Leer crónica del 5–2'} <span>→</span>
+            <RouteLink to={fecha24Lead.to} className="fc-cta-link primary">
+              {fecha24Lead.cta} <span>→</span>
             </RouteLink>
             <RouteLink to="/datos" className="fc-cta-link secondary">
               Ver fecha 24 completa <span>↗</span>
@@ -1116,8 +1141,8 @@ function HomePage({ saved, onSave, favoriteTeam }) {
           </div>
         </div>
         <div className="fecha24-banner-media">
-          <img src={activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense' ? '/assets/news-oct2026/u-nublense-festejo-oct12.jpg' : '/assets/news-oct2026/coq-cc-festejo-oct11.jpg'} alt={activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense' ? 'Universidad de Chile celebra el 6-0 ante Ñublense en El Teniente' : 'Coquimbo Unido celebra un gol en el 5-2 ante Colo-Colo'} />
-          <span className="fecha24-media-caption">{activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense' ? 'Foto aportada a El Sendero · El Teniente, 12/10/2026' : 'Cuadro de la transmisión TNT Sports · 11/10/2026'}</span>
+          <img src={fecha24Lead.image} alt={fecha24Lead.alt} />
+          <span className="fecha24-media-caption">{fecha24Lead.caption}</span>
         </div>
       </div>
     </section>

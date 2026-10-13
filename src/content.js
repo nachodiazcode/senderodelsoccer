@@ -4,7 +4,7 @@ export const articles = [
     "clubIds": ["deportes-concepcion", "la-calera"],
     "category": "Análisis Táctico",
     "title": "Díaz paró un 4–5–1 y el Ester Roa se quedó en 1–1",
-    "excerpt": "Fernando Díaz salió con Larrivey arriba y cinco volantes detrás. Ethan Espinoza abrió al 49. Cristopher Díaz empató al 90+6.",
+    "excerpt": "Fernando Díaz salió con Larrivey arriba y cinco volantes detrás. Ethan Espinoza abrió al 49 por el segundo palo. Cristopher Díaz empató al 90+6.",
     "image": "/assets/news-oct2026/concepcion-formacion-oct11.jpg",
     "credit": "Gráfico aportado de la transmisión TNT Sports · formación 4–5–1 de Deportes Concepción · Ester Roa, 11/10/2026",
     "creditUrl": "https://tntsports.cl/",
@@ -20,6 +20,7 @@ export const articles = [
       "El banco que mostró la transmisión fue Nery Veloso, Diego Carrasco, Fernando Romero, Carlos Escobar, Aldrix Jara, Misael Dávila, Matías Cavalleri, Diego Acosta y Franco Cáceres.",
       "Enfrente, John Armijo también paró un 4–5–1. Ese gráfico deja a Nicolás Ferreyra como único delantero y a Nicolás Avellaneda bajo los tres palos. El plantel de La Calera lista a Ferreyra como Brian Nicolás Ferreyra.",
       "El minuto de esta redacción sigue a Cooperativa: Ethan Espinoza a los 49 y Cristopher Díaz al 90+6. Mientras el partido iba 1–0, la página de Cooperativa ya anotaba a Ethan Espinoza a los 49. El cierre de ESPN escribe a Espinoza al 50 y a Cristopher Díaz al 90+6. AS lista el primero al 49 y el empate al 95. En Cancha deja el 1–0 al 49, al segundo palo, tras un centro de Cristian Riquelme, y el empate en el quinto minuto de descuento, con Díaz superando a Nicolás Araya. Observador corre el gol de Espinoza al 50, de primera, tras un pase de Cristián Riquelme, y dice que venció a Avellaneda. El mismo medio describe el empate como una volea al 90+6, tras un centro de Bayron Oyarzo. La Nación anota a Espinoza al 50, con asistencia de Cristián Riquelme, y a Christopher Díaz al 97, con asistencia de Bayron Oyarzo. El relato de AS da otra versión del 1–0: un centro de Ariel Cáceres y una definición al segundo palo, a los 50. Esa asistencia no coincide con la de Riquelme que traen En Cancha y Observador. Oyarzo aparece en el banco del gráfico de La Calera, no en el once. El árbitro fue Héctor Jona, según La Nación, AS y Observador. En Cancha sitúa en el 71, y Observador en el 78, un penal para Concepción que el VAR convirtió en tiro de esquina.",
+      "El compacto de TNT Sports no usa el reloj del partido: sus marcas de tiempo son del video. Describe el 1–0 a los cuatro minutos del segundo tiempo, lo que coincide con el 49 de Cooperativa. Cristián Riquelme centra y Ethan Espinoza aparece por el segundo palo. Antes, el mismo relato muestra un remate de Riquelme que exige a Nicolás Avellaneda. Después del gol, Avellaneda le tapa un intento a un Rodríguez —el plano no distingue si es Yonatan o Norman— y Espinoza desperdicia otra llegada. El árbitro cobra un posible penal sobre un jugador de Concepción y, tras la revisión, lo deja sin sanción. En Cancha y Observador precisan que esa jugada terminó en tiro de esquina. El empate, en el compacto, es la última jugada, ya en el descuento: un desborde de Bayron Oyarzo y la definición de Christopher Díaz. El gráfico escribe Christopher. Cooperativa y el plantel usan Cristopher.",
       "Concepción quedó noveno, con 32 puntos y diferencia de −1. La Calera sigue última, con 18 y diferencia de −21. En la tabla de esta redacción, un triunfo lila sumaba 35 y los dejaba por encima de Limache y Huachipato, ambos con 34, y todavía detrás de Palestino, que tiene 37."
     ]
   },
@@ -28,7 +29,7 @@ export const articles = [
     "clubIds": ["la-calera", "deportes-concepcion"],
     "category": "Análisis Táctico",
     "title": "Armijo opuso otro 4–5–1 y Díaz empató en el descuento",
-    "excerpt": "John Armijo salió con Nicolás Ferreyra arriba. La franja de cinco no va a una sola altura. Cristopher Díaz igualó al 90+6.",
+    "excerpt": "John Armijo salió con Nicolás Ferreyra arriba. Cristopher Díaz igualó al 90+6, en la última jugada del descuento, tras un desborde de Oyarzo.",
     "image": "/assets/news-oct2026/calera-formacion-oct11.jpg",
     "credit": "Gráfico aportado de la transmisión TNT Sports · formación 4–5–1 de Unión La Calera · Ester Roa, 11/10/2026",
     "creditUrl": "https://tntsports.cl/",
@@ -44,6 +45,7 @@ export const articles = [
       "El banco que mostró la transmisión fue Nelson Espinoza, Nicolás Palma, Vicente Lavín, Bayron Oyarzo, Yerko Leiva, Matías Campos, Valentino Torrente, Joaquín Soto y Maximiliano Fernández. El plantel suma López al nombre de Matías Campos. Oyarzo sale en ese banco. Observador le atribuye el centro del empate.",
       "La foto del once que emitió TNT Sports los muestra con camiseta gris y granate, short blanco y al arquero de celeste. En una de las camisetas se alcanza a leer un 25. El plano no alcanza para asignar ese dorsal a un nombre.",
       "El minuto de esta redacción sigue a Cooperativa: Ethan Espinoza, de Concepción, a los 49, y Cristopher Díaz al 90+6. ESPN cierra el primero al 50 y mantiene el empate en el 90+6. AS lista 49 y 95. La Nación escribe 50 y 97, con asistencias de Cristián Riquelme y Bayron Oyarzo. En Cancha y Observador también le apuntan el 1–0 a un centro o un pase de Riquelme. El relato de AS, en cambio, habla de un centro de Ariel Cáceres. Observador describe el empate como una volea que venció a Nicolás Araya. En Cancha sitúa en el 71, y Observador en el 78, un penal para Concepción que el VAR convirtió en tiro de esquina. El árbitro fue Héctor Jona.",
+      "El compacto de la transmisión sitúa el 1–0 a los cuatro minutos del segundo tiempo: centro de Cristián Riquelme y definición de Ethan Espinoza por el segundo palo. También muestra una tapada de Nicolás Avellaneda y un posible penal para Concepción que el árbitro revisa y termina sin sancionar. En Cancha y Observador convierten esa revisión en córner. El 1–1 llega en la última jugada del descuento, tras un desborde de Bayron Oyarzo, que el gráfico deja en el banco. Las marcas de tiempo del video no reemplazan el 49 y el 90+6 de Cooperativa.",
       "La Calera sigue última, con 18 puntos y diferencia de −21. Concepción quedó noveno, con 32 y diferencia de −1. Faltan seis fechas."
     ]
   },

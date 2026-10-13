@@ -1088,7 +1088,7 @@ function HomePage({ saved, onSave, favoriteTeam }) {
     : activeTeam.id === 'deportes-concepcion'
       ? {
           title: 'La pizarra del Ester Roa: Díaz salió 4–5–1 y se quedó en 1–1',
-          copy: 'Araya; Varas, Grillo, Norman Rodríguez y Ariel Cáceres; Riquelme, Sandoval, Henríquez, Yonatan Rodríguez y Ethan Espinoza; Larrivey. Espinoza abrió al 49 y Cristopher Díaz empató al 90+6.',
+          copy: 'Araya; Varas, Grillo, Norman Rodríguez y Ariel Cáceres; Riquelme, Sandoval, Henríquez, Yonatan Rodríguez y Ethan Espinoza; Larrivey. Espinoza abrió al 49 por el segundo palo, tras un centro de Riquelme. Cristopher Díaz empató al 90+6 tras un desborde de Oyarzo.',
           to: '/articulo/pizarra-concepcion-4-5-1-ester-roa',
           cta: 'Ver el 4–5–1 lila',
           image: '/assets/news-oct2026/concepcion-hinchada-oct11.jpg',
@@ -1098,7 +1098,7 @@ function HomePage({ saved, onSave, favoriteTeam }) {
     : activeTeam.id === 'la-calera'
       ? {
           title: 'La pizarra del Ester Roa: Armijo opuso otro 4–5–1',
-          copy: 'Avellaneda; Cristián Gutiérrez, Daniel Gutiérrez, Salomoni y Christopher Díaz; Cruz, Moya, Sáez, Pérez y Hiriart; Nicolás Ferreyra. Cristopher Díaz empató al 90+6 el gol de Ethan Espinoza.',
+          copy: 'Avellaneda; Cristián Gutiérrez, Daniel Gutiérrez, Salomoni y Christopher Díaz; Cruz, Moya, Sáez, Pérez y Hiriart; Nicolás Ferreyra. Cristopher Díaz empató al 90+6, en la última del descuento, tras un desborde de Oyarzo.',
           to: '/articulo/pizarra-calera-4-5-1-ester-roa',
           cta: 'Ver el 4–5–1 de La Calera',
           image: '/assets/news-oct2026/calera-once-oct11.jpg',

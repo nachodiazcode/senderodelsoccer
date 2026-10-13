@@ -1,12 +1,12 @@
-// Portadas de club al 13 de octubre de 2026. La U es del 6–0 en El Teniente. Coquimbo, Colo-Colo, Limache, Palestino y La Serena usan cuadros de la fecha 24. El resto conserva la foto de archivo del 8 de octubre, con su fuente.
+// Portadas de club al 13 de octubre de 2026. La U es del 6–0 en El Teniente. Coquimbo, Colo-Colo, Limache, Palestino, Everton y La Serena usan cuadros de la fecha 24. El resto conserva la foto de archivo del 8 de octubre, con su fuente.
 export const updatedClubMedia = {
   "everton": {
-    "image": "/assets/news-oct2026/everton.jpg",
-    "alt": "Everton durante el amistoso de entrenamiento con Unión La Calera",
-    "caption": "ACTUALIDAD · 2026",
-    "credit": "Foto: Comunicaciones Everton / Golazo FM",
-    "creditUrl": "https://golazofm.cl/everton-derroto-a-union-la-calera-en-partido-amistoso-de-entrenamiento/",
-    "sourceImageUrl": "https://golazofm.cl/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-05-at-10.34.58-1-scaled-e1791208254886.jpeg"
+    "image": "/assets/news-oct2026/everton-once-oct11.jpg",
+    "alt": "Once de Everton con la camiseta rosada, formado en el pasto de Sausalito antes del partido ante La Serena",
+    "caption": "FECHA 24 · EL ONCE EN SAUSALITO",
+    "credit": "Cuadro aportado de la transmisión TNT Sports · 11/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "sourceImageUrl": "/assets/news-oct2026/everton-once-oct11.jpg"
   },
   "audax": {
     "image": "/assets/news-oct2026/audax.jpg",
@@ -41,12 +41,12 @@ export const updatedClubMedia = {
     "sourceImageUrl": "/assets/news-oct2026/lim-pal-final-oct11.jpg"
   },
   "la-serena": {
-    "image": "/assets/news-oct2026/la-serena-formacion-oct11.jpg",
-    "alt": "Gráfico de TNT Sports con el 3-4-3 de Felipe Gutiérrez ante Everton en Sausalito",
-    "caption": "FECHA 24 · EL 3–4–3",
-    "credit": "Gráfico aportado de la transmisión TNT Sports · 11/10/2026",
+    "image": "/assets/news-oct2026/la-serena-once-oct11.jpg",
+    "alt": "Once de Deportes La Serena con la camiseta granate, formado en el pasto de Sausalito. El arquero lleva el 31",
+    "caption": "FECHA 24 · EL ONCE EN SAUSALITO",
+    "credit": "Cuadro aportado de la transmisión TNT Sports · 11/10/2026",
     "creditUrl": "https://tntsports.cl/",
-    "sourceImageUrl": "/assets/news-oct2026/la-serena-formacion-oct11.jpg"
+    "sourceImageUrl": "/assets/news-oct2026/la-serena-once-oct11.jpg"
   },
   "u-catolica": {
     "image": "/assets/news-oct2026/u-catolica.jpg",

@@ -592,6 +592,15 @@ const dtFormations = {
       ...[3, 7].map((column, index) => ({ key: `DEL-${index + 1}`, role: 'DEL', label: 'Delantero', gridColumn: `${column} / span 3`, gridRow: '1' })),
     ],
   },
+  '4-5-1': {
+    label: '4–5–1',
+    slots: [
+      { key: 'POR', role: 'POR', label: 'Arquero', gridColumn: '5 / span 4', gridRow: '4' },
+      ...[1, 4, 7, 10].map((column, index) => ({ key: `DFC-${index + 1}`, role: 'DFC', label: index === 0 || index === 3 ? 'Lateral' : 'Central', gridColumn: `${column} / span 3`, gridRow: '3' })),
+      ...[2, 4, 6, 8, 10].map((column, index) => ({ key: `MED-${index + 1}`, role: 'MED', label: 'Volante', gridColumn: `${column} / span 2`, gridRow: '2' })),
+      { key: 'DEL-1', role: 'DEL', label: 'Delantero', gridColumn: '5 / span 4', gridRow: '1' },
+    ],
+  },
 };
 
 const initialLineup = ['castellon', 'ramirez', 'zaldivia', 'tamayo', 'hormazabal', 'poblete', 'reinhart', 'guerrero', 'reyna', 'vargas', 'arce'];
@@ -1056,6 +1065,16 @@ function HomePage({ saved, onSave, favoriteTeam }) {
           alt: 'Gráfico de TNT Sports con el 3-4-3 de Deportes La Serena ante Everton',
           caption: 'Gráfico de la transmisión TNT Sports · 11/10/2026',
         }
+    : activeTeam.id === 'everton'
+      ? {
+          title: 'La pizarra de Sausalito: Ribonetto salió 4–5–1 y ganó 3–2',
+          copy: 'González; Baeza, Oyarzún, Vidal y Soto; Ramos, Moya, Medina, Berríos y Alfaro; Palacios. Alfaro empató al 28. Martínez, que el gráfico deja en el banco, marcó de penal al 78 y Medina cerró al 88.',
+          to: '/articulo/pizarra-everton-4-5-1-sausalito',
+          cta: 'Ver el 4–5–1 ruletero',
+          image: '/assets/news-oct2026/everton-once-oct11.jpg',
+          alt: 'Once de Everton con la camiseta rosada, formado en el pasto de Sausalito',
+          caption: 'Cuadro de la transmisión TNT Sports · 11/10/2026',
+        }
     : activeTeam.id === 'deportes-limache' || activeTeam.id === 'palestino'
       ? {
           title: 'En Quillota se repartieron los puntos: Limache 2 – 2 Palestino',
@@ -1291,6 +1310,25 @@ function legacyClubManagerDraft(clubId, players) {
 }
 
 const clubDefaultSetups = {
+  everton: {
+    formationId: '4-5-1',
+    manager: 'Walter Ribonetto',
+    badge: 'Once oficial Fecha 24 · TNT Sports',
+    broadcastImg: '/assets/news-oct2026/everton-formacion-oct11.jpg',
+    playerIds: [
+      'everton-172071',
+      'everton-250711',
+      'everton-200569',
+      'everton-343764',
+      'everton-318765',
+      'everton-338867',
+      'everton-205426',
+      'everton-260054',
+      'everton-259195',
+      'everton-281383',
+      'everton-140797',
+    ],
+  },
   'la-serena': {
     formationId: '3-4-3',
     manager: 'Felipe Gutiérrez',
@@ -1515,7 +1553,7 @@ function TeamManagerPage({ team }) {
       <div>
         <span className="eyebrow manager-version">SOY DT · {team.mark} <b>VERSIÓN 2.1.0</b></span>
         <h1>Arma el once.<br /><em>Con {team.mark}.</em></h1>
-        <p>Elige titulares y banca de {team.name}. Prueba tres formaciones, mueve las cartas y juega un duelo con tu once.</p>
+        <p>Elige titulares y banca de {team.name}. Prueba cuatro formaciones, mueve las cartas y juega un duelo con tu once.</p>
         {setupPreset && (
           <div className="manager-badge-bar">
             <span className="manager-badge-pill">★ DT: {roster?.manager || setupPreset.manager}</span>
@@ -1546,7 +1584,7 @@ function TeamManagerPage({ team }) {
       <div className="manager-heading-art"><img src={media.image} alt={media.alt} /><span>LA PIZARRA<br />ES TUYA</span></div>
     </section>
     <section className="shell manager-layout"><div className="manager-main">
-      <div className="manager-toolbar"><div><span className="eyebrow">TU PIZARRA · SOY DT 2.1</span><h2>Once titular · {activeFormation.label}</h2></div><div className="manager-toolbar-controls"><label className="formation-control"><span>ESQUEMA</span><select aria-label="Elegir formación" value={activeFormationId} onChange={(event) => { const nextId = event.target.value; setLineup(fitLineupToFormation(activeLineup, dtFormations[nextId].slots, players)); setFormationId(nextId); setSelected(null); setDuel(null); }}><option value="3-4-3">3–4–3 · Ofensivo</option><option value="4-3-3">4–3–3 · Equilibrado</option><option value="4-4-2">4–4–2 · Clásico</option></select></label><div className="manager-score"><small>VALORACIÓN</small><strong>{totalPoints}</strong><span>{roleFit}/11 en posición</span></div></div></div>
+      <div className="manager-toolbar"><div><span className="eyebrow">TU PIZARRA · SOY DT 2.1</span><h2>Once titular · {activeFormation.label}</h2></div><div className="manager-toolbar-controls"><label className="formation-control"><span>ESQUEMA</span><select aria-label="Elegir formación" value={activeFormationId} onChange={(event) => { const nextId = event.target.value; setLineup(fitLineupToFormation(activeLineup, dtFormations[nextId].slots, players)); setFormationId(nextId); setSelected(null); setDuel(null); }}><option value="3-4-3">3–4–3 · Ofensivo</option><option value="4-3-3">4–3–3 · Equilibrado</option><option value="4-4-2">4–4–2 · Clásico</option><option value="4-5-1">4–5–1 · Medio poblado</option></select></label><div className="manager-score"><small>VALORACIÓN</small><strong>{totalPoints}</strong><span>{roleFit}/11 en posición</span></div></div></div>
       <p className="manager-help">Elige una formación. Arrastra una carta o selecciónala y toca otra posición para cambiarla. Las valoraciones son parámetros del juego. El catálogo incluye juveniles y no representa una convocatoria. Los jugadores sin retrato aparecen con iniciales.</p>
       <div className={`football-pitch formation-${activeFormationId}`} aria-label={`Campo para armar la formación ${activeFormation.label}`}><div className="pitch-markings" aria-hidden="true"><span className="pitch-box pitch-box-top" /><span className="pitch-circle" /><span className="pitch-spot" /><span className="pitch-box pitch-box-bottom" /></div>{dtSlots.map((slot, index) => <div key={slot.key} className={`pitch-slot ${selected === `lineup:${index}` ? 'targeted' : ''}`} style={{ gridColumn: slot.gridColumn, gridRow: slot.gridRow }} onDragOver={(event) => event.preventDefault()} onDrop={() => handleDrop(index)} onClick={() => handleSlotClick(index)}><span className="slot-label">{slot.label}</span>{activeLineup[index] ? playerCard(playerById[activeLineup[index]], 'lineup', index, slot.role) : <span className="empty-slot">+</span>}</div>)}</div>
       <div className="manager-actions"><button className="button" onClick={playDuel}>Jugar el duelo ↗</button><button className="text-button" onClick={resetLineup}>Restablecer once</button>{lineupError && <small>No pudimos guardar tu once en este dispositivo.</small>}</div>

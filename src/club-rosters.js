@@ -1001,7 +1001,8 @@ export const clubRosters = {
   },
   "everton": {
     "season": 2026,
-    "reviewedAt": "2026-10-08",
+    "reviewedAt": "2026-10-13",
+    "manager": "Walter Ribonetto",
     "source": "ESPN · plantel temporada 2026",
     "sourceUrl": "https://www.espn.cl/futbol/equipo/plantel/_/id/4129",
     "players": [
@@ -1013,7 +1014,7 @@ export const clubRosters = {
         "number": "1",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "Fecha 24: arquero del 4–5–1 en Sausalito",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/172071/ignacio-gonzalez"
       },
       {
@@ -1174,22 +1175,22 @@ export const clubRosters = {
         "id": "everton-260054",
         "name": "Alan Medina",
         "short": "A. Medina",
-        "role": "DEL",
+        "role": "MED",
         "number": "10",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "Fecha 24: volante del 4–5–1; penal del 3–2 al 88 en Sausalito",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/260054/alan-medina"
       },
       {
         "id": "everton-318765",
         "name": "Lucas Soto",
         "short": "L. Soto",
-        "role": "MED",
+        "role": "DFC",
         "number": "8",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "Fecha 24: zaguero del 4–5–1 en Sausalito",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/318765/lucas-soto"
       },
       {
@@ -1255,7 +1256,7 @@ export const clubRosters = {
         "number": "30",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "Fecha 24: único delantero del 4–5–1 en Sausalito",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/140797/cristian-palacios"
       },
       {
@@ -1284,11 +1285,11 @@ export const clubRosters = {
         "id": "everton-281383",
         "name": "Julián Alfaro",
         "short": "J. Alfaro",
-        "role": "DEL",
+        "role": "MED",
         "number": "9",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "Fecha 24: volante del 4–5–1; gol al 28 en Sausalito",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/281383/julian-alfaro"
       },
       {
@@ -1299,18 +1300,18 @@ export const clubRosters = {
         "number": "29",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "Fecha 24: en el banco del gráfico; penal del 78 en Sausalito",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/288741/braian-martinez"
       },
       {
         "id": "everton-338867",
         "name": "Emiliano Ramos",
         "short": "E. Ramos",
-        "role": "DEL",
+        "role": "MED",
         "number": "11",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "Fecha 24: volante del 4–5–1 en Sausalito",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/338867/emiliano-ramos"
       },
       {

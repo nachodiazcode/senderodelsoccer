@@ -904,18 +904,17 @@ function ScorePanel({ compact = false }) {
 
 function ClubHero({ team, storyCount }) {
   const snapshot = clubSnapshots[team.id];
-  const media = team.id === 'u-de-chile'
-    ? { ...clubMedia[team.id], image: '/assets/hinchada.png', alt: 'Hinchada de Universidad de Chile alentando con banderas azules y rojas', caption: 'LA HINCHADA' }
-    : clubMedia[team.id];
+  const media = clubMedia[team.id];
+  const isLineup = media?.image?.includes('u-nublense-formacion');
   const profile = clubProfiles[team.id];
   return <section className="club-hero" aria-label={`Portada de ${team.name}`}>
     <div className="shell club-hero-grid">
       <div className={`club-cover ${media ? 'has-photo' : 'crest-cover'}`}>
-        {media ? <img className="club-cover-image" src={media.image} alt={media.alt} fetchPriority="high" /> : <div className="club-cover-fallback" aria-hidden="true"><span>EL SENDERO</span><TeamCrest team={team} className="club-cover-fallback-crest" /><b>{team.mark}</b></div>}
+        {media ? <img className={`club-cover-image${isLineup ? ' is-lineup' : ''}`} src={media.image} alt={media.alt} fetchPriority="high" /> : <div className="club-cover-fallback" aria-hidden="true"><span>EL SENDERO</span><TeamCrest team={team} className="club-cover-fallback-crest" /><b>{team.mark}</b></div>}
         <div className="club-cover-shade" aria-hidden="true" />
         <div className="club-cover-top"><span>EL SENDERO <i>·</i> {profile?.identity || 'CLUB'}</span><span>TEMPORADA 2026</span></div>
         <TeamCrest team={team} className="club-cover-crest" />
-        {media?.credit && <div className="club-cover-credit"><span>{media.credit}</span><span>·</span><a href={media.creditUrl} target="_blank" rel="noreferrer">Fuente</a><span>·</span><a href={media.licenseUrl} target="_blank" rel="noreferrer">{media.licenseLabel || 'Licencia'}</a><span>· adaptación WebP</span></div>}
+        {media?.credit && <div className="club-cover-credit"><span>{media.credit}</span>{media.creditUrl && <><span>·</span><a href={media.creditUrl} target="_blank" rel="noreferrer">Fuente</a></>}{media.licenseUrl && <><span>·</span><a href={media.licenseUrl} target="_blank" rel="noreferrer">{media.licenseLabel || 'Licencia'}</a><span>· adaptación WebP</span></>}</div>}
         <div className="club-cover-caption"><span>{media?.caption || profile?.coverCaption || 'TU CLUB · TU CASA'}</span><b>{snapshot?.city || 'CHILE'}</b></div>
       </div>
       <div className="club-hero-copy">

@@ -19,7 +19,7 @@ export const updatedClubMedia = {
   "u-de-chile": {
     "image": "/assets/news-oct2026/u-nublense-formacion-oct12.jpg",
     "alt": "Formación de Universidad de Chile antes del 6-0 a Ñublense en El Teniente, el 12 de octubre de 2026",
-    "caption": "FECHA 24 · EL TENIENTE",
+    "caption": "EL ONCE TITULAR",
     "credit": "Foto aportada a El Sendero del Soccer · El Teniente, 12/10/2026",
     "creditUrl": "https://www.emol.com/noticias/Deportes/2026/10/12/1213935/udechile-nublense-campeonato-nacional-goles.html",
     "sourceImageUrl": "/assets/news-oct2026/u-nublense-formacion-oct12.jpg"

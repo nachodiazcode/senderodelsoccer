@@ -121,11 +121,13 @@ const clubProfiles = {
     historyLead: 'La memoria del Cacique vive en su gente, en Macul y en el Estadio Monumental David Arellano, inaugurado en 1989.',
     sourceLabel: 'Colo-Colo · Estadio Monumental',
     sourceUrl: 'https://www.colocolo.cl/historia/fundacion/la-fundacion-del-club-1920-1930/',
+    coach: 'Fernando Ortiz',
     facts: [
       ['1925', 'Nace Colo-Colo', 'David Arellano y un grupo de jugadores fundaron el club en Santiago.'],
       ['MACUL', 'La casa alba', 'El Estadio Monumental David Arellano fue inaugurado en 1989.'],
       ['1991', 'Una noche continental', 'Colo-Colo conquistó la Copa Libertadores, un hito para el fútbol chileno.'],
       ['BLANCO Y NEGRO', 'Colores que hablan', 'La camiseta y el emblema sostienen una identidad reconocible en todo el país.'],
+      ['FECHA 24 · 2026', 'Línea de 3 con Vidal', 'Debut del esquema 3-4-3 con Arturo Vidal como líbero en Coquimbo.'],
     ],
   },
   'u-catolica': {
@@ -381,36 +383,51 @@ const clubProfiles = {
     historyLead: 'Coquimbo Unido expresa el carácter de su ciudad entre amarillo y negro. El Francisco Sánchez Rumoroso es su gran punto de encuentro.',
     sourceLabel: 'Coquimbo Unido · sitio oficial',
     sourceUrl: 'https://www.coquimbounido.cl/club',
+    coach: 'Hernán Caputto',
     facts: [
       ['1958', 'Fundación', 'La fecha oficial de fundación es el 11 de julio de 1958.'],
       ['PIRATAS', 'Un apodo con identidad', 'La imagen pirata es parte del lenguaje y del imaginario de su hinchada.'],
       ['AURINEGRO', 'Amarillo y negro', 'Los colores tradicionales distinguen a Coquimbo Unido.'],
       ['1991', 'Primera Copa Libertadores', 'Coquimbo Unido alcanzó el subcampeonato nacional y su primera participación en la Libertadores.'],
       ['FRANCISCO SÁNCHEZ RUMOROSO', 'Casa pirata', 'El estadio de Coquimbo es escenario de sus grandes jornadas como local.'],
+      ['FECHA 24 · 2026', 'Goleada histórica 5–2', 'Contundente triunfo sobre el líder Colo-Colo con doblete de Johansen y goles de Vadalá, Chandía y Pratto.'],
     ],
   },
 };
 
 const leagueStandings2026 = [
-  { id: 'colo-colo', played: 23, wins: 17, draws: 3, losses: 3, goalDifference: 26, points: 54, city: 'Macul' },
+  { id: 'colo-colo', played: 24, wins: 17, draws: 3, losses: 4, goalDifference: 23, points: 54, city: 'Macul' },
+  { id: 'u-de-chile', played: 24, wins: 13, draws: 6, losses: 5, goalDifference: 22, points: 45, city: 'Santiago' },
   { id: 'u-catolica', played: 23, wins: 13, draws: 3, losses: 7, goalDifference: 17, points: 42, city: 'Santiago' },
-  { id: 'u-de-chile', played: 23, wins: 12, draws: 6, losses: 5, goalDifference: 16, points: 42, city: 'Santiago' },
-  { id: 'everton', played: 23, wins: 10, draws: 6, losses: 7, goalDifference: 12, points: 36, city: 'Viña del Mar' },
-  { id: 'palestino', played: 23, wins: 11, draws: 3, losses: 9, goalDifference: 3, points: 36, city: 'La Cisterna' },
-  { id: 'deportes-limache', played: 23, wins: 10, draws: 3, losses: 10, goalDifference: 8, points: 33, city: 'Limache' },
-  { id: 'nublense', played: 23, wins: 8, draws: 8, losses: 7, goalDifference: -3, points: 32, city: 'Chillán' },
-  { id: 'deportes-concepcion', played: 23, wins: 9, draws: 4, losses: 10, goalDifference: -1, points: 31, city: 'Concepción' },
-  { id: 'la-serena', played: 23, wins: 7, draws: 9, losses: 7, goalDifference: -4, points: 30, city: 'La Serena' },
-  { id: 'coquimbo', played: 23, wins: 8, draws: 5, losses: 10, goalDifference: -1, points: 29, city: 'Coquimbo' },
+  { id: 'everton', played: 24, wins: 11, draws: 6, losses: 7, goalDifference: 13, points: 39, city: 'Viña del Mar' },
+  { id: 'palestino', played: 24, wins: 11, draws: 4, losses: 9, goalDifference: 3, points: 37, city: 'La Cisterna' },
+  { id: 'deportes-limache', played: 24, wins: 10, draws: 4, losses: 10, goalDifference: 8, points: 34, city: 'Limache' },
+  { id: 'huachipato', played: 24, wins: 10, draws: 4, losses: 10, goalDifference: -5, points: 34, city: 'Talcahuano' },
+  { id: 'coquimbo', played: 24, wins: 9, draws: 5, losses: 10, goalDifference: 2, points: 32, city: 'Coquimbo' },
+  { id: 'deportes-concepcion', played: 24, wins: 9, draws: 5, losses: 10, goalDifference: -1, points: 32, city: 'Concepción' },
+  { id: 'nublense', played: 24, wins: 8, draws: 8, losses: 8, goalDifference: -9, points: 32, city: 'Chillán' },
+  { id: 'la-serena', played: 24, wins: 7, draws: 9, losses: 8, goalDifference: -5, points: 30, city: 'La Serena' },
   { id: 'audax', played: 23, wins: 7, draws: 7, losses: 9, goalDifference: -5, points: 28, city: 'La Florida' },
-  { id: 'huachipato', played: 23, wins: 9, draws: 4, losses: 10, goalDifference: -7, points: 31, city: 'Talcahuano' },
-  { id: 'ohiggins', played: 23, wins: 8, draws: 3, losses: 12, goalDifference: -8, points: 27, city: 'Rancagua' },
-  { id: 'cobresal', played: 23, wins: 7, draws: 3, losses: 13, goalDifference: -10, points: 24, city: 'El Salvador' },
-  { id: 'u-de-concepcion', played: 23, wins: 6, draws: 4, losses: 13, goalDifference: -22, points: 22, city: 'Concepción' },
-  { id: 'la-calera', played: 23, wins: 4, draws: 5, losses: 14, goalDifference: -21, points: 17, city: 'La Calera' },
+  { id: 'ohiggins', played: 24, wins: 8, draws: 3, losses: 13, goalDifference: -10, points: 27, city: 'Rancagua' },
+  { id: 'cobresal', played: 24, wins: 7, draws: 4, losses: 13, goalDifference: -10, points: 25, city: 'El Salvador' },
+  { id: 'u-de-concepcion', played: 24, wins: 6, draws: 5, losses: 13, goalDifference: -22, points: 23, city: 'Concepción' },
+  { id: 'la-calera', played: 24, wins: 4, draws: 6, losses: 14, goalDifference: -21, points: 18, city: 'La Calera' },
 ].sort((a, b) => b.points - a.points || b.goalDifference - a.goalDifference).map((club, index) => ({ ...club, position: index + 1 }));
 
 const clubSnapshots = Object.fromEntries(leagueStandings2026.map(({ id, position, points, played, city }) => [id, { position, points, played, city }]));
+
+// Fecha 24 de Liga de Primera 2026. Corte 13 de octubre de 2026, con el 6–0 de El Teniente ya jugado.
+// Minutos y autores: Cooperativa. La roja de Calderón: Emol.
+const primeraFecha24Fixtures = [
+  { id: 'f24-u-nublense', home: 'Universidad de Chile', away: 'Ñublense', score: '6–0', status: 'final', detail: 'Guerrero 12′ y 37′, Arce 57′, Reyna 73′, Vargas 75′, Hormazábal 86′ · roja a Calderón', venue: 'Estadio El Teniente (Rancagua)', date: '2026-10-12', time: '17:00', round: 'FECHA 24', highlight: 'La U queda a 9 puntos · Ribera deja Ñublense' },
+  { id: 'f24-coquimbo-colo', home: 'Coquimbo Unido', away: 'Colo Colo', score: '5–2', status: 'final', detail: 'Johansen 2′ y 24′, Vadalá 28′, Chandía 58′, Pratto 81′; Correa 22′ y Vidal 47′', venue: 'Estadio Francisco Sánchez Rumoroso', date: '2026-10-11', time: '15:00', round: 'FECHA 24', highlight: 'Goleada histórica en el puerto · Corta racha invicta' },
+  { id: 'f24-everton-serena', home: 'Everton', away: 'Deportes La Serena', score: '3–2', status: 'final', detail: 'Chamorro 10′, Alfaro 28′, Marín 56′, Martínez (p) 78′, Medina (p) 88′ · Everton 4° con 39', venue: 'Estadio Sausalito', date: '2026-10-11', time: '12:30', round: 'FECHA 24' },
+  { id: 'f24-limache-palestino', home: 'Deportes Limache', away: 'Palestino', score: '2–2', status: 'final', detail: 'Sosa 45+2′ y 55′; Gallegos 53′ y Ronnie Fernández 73′ · Limache 34, Palestino 37', venue: 'Estadio Lucio Fariña', date: '2026-10-11', time: '20:00', round: 'FECHA 24' },
+  { id: 'f24-concepcion-calera', home: 'Deportes Concepción', away: 'Unión La Calera', score: '1–1', status: 'final', detail: 'Espinoza 49′ y Cristopher Díaz 90+6′ · Conce 32 pts, Calera 18', venue: 'Estadio Ester Roa Rebolledo', date: '2026-10-11', time: '17:30', round: 'FECHA 24' },
+  { id: 'f24-huachipato-ohiggins', home: 'Huachipato', away: "O'Higgins", score: '2–0', status: 'final', detail: 'Rodríguez 45+2′ y Sepúlveda 65′ · Huachipato 34 pts, O’Higgins 27', venue: 'Estadio Huachipato-CAP Acero', date: '2026-10-10', time: '17:30', round: 'FECHA 24' },
+  { id: 'f24-cobresal-udec', home: 'Cobresal', away: 'Universidad de Concepción', score: '1–1', status: 'final', detail: 'Rojas 88′ y Pacheco 90+3′ · Cobresal 25, UdeC 23', venue: 'Estadio El Cobre', date: '2026-10-10', time: '15:00', round: 'FECHA 24' },
+  { id: 'f24-catolica-audax', home: 'Universidad Católica', away: 'Audax Italiano', score: 'SUSP', status: 'suspended', detail: 'Sigue postergado por aluvión y rodados en Las Condes · UC 42 pts, Audax 28', venue: 'Claro Arena', date: '2026-10-10', time: '20:00', round: 'FECHA 24' },
+];
 
 // Octavos de Copa Chile. Los marcadores finales están tomados de Cooperativa, Emol y ESPN
 // Corte del 27/09/2026, 19:40. La U empató 1–1 la vuelta y avanzó 2–1. Santa Cruz–O'Higgins no tenía marcador cerrado.
@@ -462,12 +479,22 @@ function formatFixtureWhen(fixture) {
 }
 
 function focusFixture(team) {
+  const norm = normalizeClubName(team?.name);
+  const ligaMatch = primeraFecha24Fixtures.find((m) => [m.home, m.away].some((c) => normalizeClubName(c) === norm));
+  if (ligaMatch) {
+    return {
+      ...ligaMatch,
+      competition: 'LIGA DE PRIMERA',
+      leg: ligaMatch.round || 'FECHA 24'
+    };
+  }
   const fixtures = fixturesForTeam(team);
-  return fixtures.find((fixture) => fixture.status === 'live')
+  const cup = fixtures.find((fixture) => fixture.status === 'live')
     || fixtures.find((fixture) => fixture.status === 'cutoff')
     || fixtures.find((fixture) => fixture.status === 'scheduled')
     || [...fixtures].reverse().find((fixture) => fixture.status === 'final')
     || null;
+  return cup ? { ...cup, competition: 'COPA CHILE' } : null;
 }
 
 function standingsClubName(id) {
@@ -658,15 +685,16 @@ function MatchdayStrip({ team }) {
   const focus = focusFixture(activeTeam);
   const snapshot = clubSnapshots[activeTeam.id];
   if (!focus) {
-    return <aside className="matchday-strip" aria-label={`Temporada de ${activeTeam.name}`}><div className="shell matchday-inner"><div className="matchday-live"><span className="live-pulse" />LIGA DE PRIMERA</div><div className="matchday-competition">CORTE 23 SEP · SIN FECHA ESTA SEMANA</div><div className="matchday-teams"><TeamCrest team={activeTeam} className="matchday-crest" /><b>{activeTeam.mark}</b><span>{snapshot ? `${snapshot.position}°` : '—'}</span><b>{snapshot ? `${snapshot.points} PTS` : ''}</b></div><div className="matchday-meta">LA LIGA VUELVE EN OCTUBRE</div><RouteLink to="/datos" className="matchday-action">VER TABLA <span>↗</span></RouteLink></div></aside>;
+    return <aside className="matchday-strip" aria-label={`Temporada de ${activeTeam.name}`}><div className="shell matchday-inner"><div className="matchday-live"><span className="live-pulse" />LIGA DE PRIMERA</div><div className="matchday-competition">FECHA 24 · OCTUBRE 2026</div><div className="matchday-teams"><TeamCrest team={activeTeam} className="matchday-crest" /><b>{activeTeam.mark}</b><span>{snapshot ? `${snapshot.position}°` : '—'}</span><b>{snapshot ? `${snapshot.points} PTS` : ''}</b></div><div className="matchday-meta">TABLA DE PRIMERA ACTUALIZADA</div><RouteLink to="/datos" className="matchday-action">VER TABLA <span>↗</span></RouteLink></div></aside>;
   }
   const homeCrest = crestForFixtureClub(focus.home);
   const awayCrest = crestForFixtureClub(focus.away);
-  const kicker = focus.status === 'live' ? `EN CANCHA · ${focus.minute}′` : focus.status === 'cutoff' ? 'AL CORTE' : focus.status === 'scheduled' ? 'PRÓXIMO PARTIDO' : 'ÚLTIMO RESULTADO';
-  const center = focus.status === 'scheduled' ? 'VS' : focus.score;
+  const competition = focus.competition || 'COPA CHILE';
+  const kicker = focus.status === 'live' ? `EN CANCHA · ${focus.minute}′` : focus.status === 'suspended' ? 'SUSPENDIDO' : focus.status === 'scheduled' ? 'HOY EN VIVO' : 'ÚLTIMO RESULTADO';
+  const center = focus.status === 'scheduled' ? 'VS' : focus.status === 'suspended' ? 'SUSP' : focus.score;
   const meta = focus.status === 'scheduled' ? `${formatFixtureWhen(focus)} · ${focus.venue}` : focus.detail;
-  const stripClass = focus.status === 'live' ? 'is-live' : focus.status === 'cutoff' ? 'is-cutoff' : '';
-  return <aside className={`matchday-strip ${stripClass}`} aria-label={`${kicker} de ${activeTeam.name}`}><div className="shell matchday-inner"><div className="matchday-live"><span className="live-pulse" />{kicker}</div><div className="matchday-competition">COPA CHILE · {focus.leg}</div><div className="matchday-teams">{homeCrest && <TeamCrest team={homeCrest} className="matchday-crest" />}<b>{fixtureShortName(focus.home)}</b>{focus.status === 'scheduled' ? <span>VS</span> : <strong className="matchday-score">{center}</strong>}{awayCrest && <TeamCrest team={awayCrest} className="matchday-crest" />}<b>{fixtureShortName(focus.away)}</b></div><div className="matchday-meta">{meta}</div>{focus.id === 'u-everton-vuelta' && focus.status === 'live' ? <a className="matchday-action" href="https://www.espn.co.uk/football/match/_/gameId/401916341/everton-cd-universidad-de-chile" target="_blank" rel="noreferrer">VER EN ESPN <span>↗</span></a> : <RouteLink to="/datos" className="matchday-action">VER LA LLAVE <span>↗</span></RouteLink>}</div></aside>;
+  const stripClass = focus.status === 'live' ? 'is-live' : focus.status === 'cutoff' ? 'is-cutoff' : focus.status === 'suspended' ? 'is-cutoff' : '';
+  return <aside className={`matchday-strip ${stripClass}`} aria-label={`${kicker} de ${activeTeam.name}`}><div className="shell matchday-inner"><div className="matchday-live"><span className="live-pulse" />{kicker}</div><div className="matchday-competition">{competition} · {focus.leg}</div><div className="matchday-teams">{homeCrest && <TeamCrest team={homeCrest} className="matchday-crest" />}<b>{fixtureShortName(focus.home)}</b>{focus.status === 'scheduled' ? <span>VS</span> : <strong className="matchday-score">{center}</strong>}{awayCrest && <TeamCrest team={awayCrest} className="matchday-crest" />}<b>{fixtureShortName(focus.away)}</b></div><div className="matchday-meta">{meta}</div>{focus.id === 'u-everton-vuelta' && focus.status === 'live' ? <a className="matchday-action" href="https://www.espn.co.uk/football/match/_/gameId/401916341/everton-cd-universidad-de-chile" target="_blank" rel="noreferrer">VER EN ESPN <span>↗</span></a> : <RouteLink to="/datos" className="matchday-action">VER PARTIDOS <span>↗</span></RouteLink>}</div></aside>;
 }
 
 function Header({ route, favoriteTeam, onChooseTeam }) {
@@ -1060,6 +1088,41 @@ function HomePage({ saved, onSave, favoriteTeam }) {
       </section>
     )}
 
+    {/* Destacado Especial Fecha 24 */}
+    <section className="shell fecha24-hero-banner" aria-label="Destacado de la Fecha 24">
+      <div className="fecha24-banner-inner">
+        <div className="fecha24-banner-content">
+          <div className="fecha24-tag-row">
+            <span className="fc-badge-pill">LIGA DE PRIMERA · FECHA 24</span>
+            <span className="fecha24-status-tag">OCTUBRE 2026</span>
+          </div>
+          <h2>{activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense' ? 'Cierre de la fecha 24: Universidad de Chile 6 – 0 Ñublense' : 'El golpe del campeonato: Coquimbo 5 – 2 Colo-Colo'}</h2>
+          <p>
+            {activeTeam.id === 'u-de-chile'
+              ? 'Guerrero, Arce, Reyna, Vargas y Hormazábal liquidaron la fecha en El Teniente. La U llegó a 45 puntos y quedó a nueve de Colo-Colo. Ñublense desvinculó a Juan José Ribera después del partido.'
+              : activeTeam.id === 'nublense'
+                ? 'El 0–6 en Rancagua fue la quinta derrota seguida. El directorio desvinculó a Juan José Ribera y a su cuerpo técnico. Ñublense quedó décimo, con 32 puntos.'
+                : 'Coquimbo goleó 5–2 al líder en el puerto y la U cerró el lunes con un 6–0 a Ñublense. Colo-Colo sigue primero con 54 puntos, ahora a nueve de los azules. La UC–Audax sigue suspendido.'}
+          </p>
+          <div className="fecha24-banner-actions">
+            <RouteLink to={activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense' ? '/articulo/goleada-u-nublense-fecha24' : '/articulo/goleada-coquimbo-colo-colo-fecha24'} className="fc-cta-link primary">
+              {activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense' ? 'Leer la crónica del 6–0' : 'Leer crónica del 5–2'} <span>→</span>
+            </RouteLink>
+            <RouteLink to="/datos" className="fc-cta-link secondary">
+              Ver fecha 24 completa <span>↗</span>
+            </RouteLink>
+            <RouteLink to="/soy-dt" className="fc-cta-link tertiary">
+              Pizarra del DT <span>→</span>
+            </RouteLink>
+          </div>
+        </div>
+        <div className="fecha24-banner-media">
+          <img src={activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense' ? '/assets/news-oct2026/u-nublense-festejo-oct12.jpg' : '/assets/coquimbo-formacion-fecha24.png'} alt={activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense' ? 'Universidad de Chile celebra el 6-0 ante Ñublense en El Teniente' : 'Formación 4-3-3 de Coquimbo Unido transmitida por TNT Sports'} />
+          <span className="fecha24-media-caption">{activeTeam.id === 'u-de-chile' || activeTeam.id === 'nublense' ? 'Foto aportada a El Sendero · El Teniente, 12/10/2026' : 'Alineación oficial transmitida por TNT Sports Replay'}</span>
+        </div>
+      </div>
+    </section>
+
     <div className="section-divider" style={{'--club-accent': activeTeam.accent}}></div>
 
     <ClubDesk team={activeTeam} storyCount={storyCount} />
@@ -1142,6 +1205,17 @@ function CategoryTable({ rows, favoriteId }) {
   })}</tbody></table></div>;
 }
 
+function Fecha24ScheduleSection({ team }) {
+  const normTeam = normalizeClubName(team?.name);
+  return <section className="fecha24-panel" aria-label="Fecha 24 de Liga de Primera"><div className="standings-heading"><div><span className="eyebrow">LIGA DE PRIMERA 2026 · FECHA 24</span><h2>Resultados oficiales de la jornada.</h2></div><span className="standings-cut">10–12 OCT 2026</span></div><p className="league-blurb">La fecha 24 ya está cerrada, salvo UC–Audax, suspendido en Las Condes. Coquimbo goleó 5–2 a Colo-Colo, Everton remontó 3–2 a La Serena, Huachipato ganó 2–0 a O’Higgins y la U liquidó 6–0 a Ñublense en El Teniente. Colo-Colo sigue líder con 54 puntos. La U es escolta con 45.</p><div className="fecha24-grid">{primeraFecha24Fixtures.map((match) => {
+    const isUserMatch = [match.home, match.away].some((c) => normalizeClubName(c) === normTeam);
+    const homeCrest = crestForFixtureClub(match.home);
+    const awayCrest = crestForFixtureClub(match.away);
+    const isShock = match.id === 'f24-coquimbo-colo' || match.id === 'f24-u-nublense';
+    return <article key={match.id} className={`fecha24-card ${isUserMatch ? 'is-focus' : ''} ${isShock ? 'is-shock' : ''}`}><div className="fecha24-card-top"><span>{match.round} · {match.venue.split('(')[0]}</span><span className={`fecha24-badge ${match.status}`}>{match.status === 'final' ? 'FINAL' : match.status === 'suspended' ? 'SUSPENDIDO' : 'HOY 17:00'}</span></div><div className="fecha24-card-teams"><div className="fecha24-team home">{homeCrest && <TeamCrest team={homeCrest} className="matchday-crest" />}<b>{fixtureShortName(match.home)}</b></div><div className="fecha24-score"><strong>{match.score}</strong></div><div className="fecha24-team away"><b>{fixtureShortName(match.away)}</b>{awayCrest && <TeamCrest team={awayCrest} className="matchday-crest" />}</div></div>{match.detail && <p className="fecha24-detail">{match.detail}</p>}{match.id === 'f24-coquimbo-colo' && <div className="fecha24-shock-badge">★ El golpe de la fecha · 7 goles en el puerto</div>}{match.id === 'f24-u-nublense' && <div className="fecha24-shock-badge">★ 6–0 en El Teniente · La U, a 9 puntos</div>}</article>;
+  })}</div></section>;
+}
+
 function DataPage({ favoriteTeam }) {
   const activeTeam = favoriteTeam || teamChoices.find((item) => item.id === 'u-de-chile');
   const [league, setLeague] = useState('primera');
@@ -1153,10 +1227,10 @@ function DataPage({ favoriteTeam }) {
     else groups.push({ tie: fixture.tie, matches: [fixture] });
     return groups;
   }, []);
-  return <div className="page shell data-page"><div className="page-heading data-heading"><span className="eyebrow">TRES CATEGORÍAS · CHILE</span><h1>De la Primera<br />a la Tercera A.</h1><p>La Primera ya estaba. Ahora también están el Ascenso y la Tercera A, el torneo donde juegan Lautaro de Buin y Rodelindo Román. {activeTeam.name} sigue marcado en la Primera.</p></div><section className="standings-panel"><div className="league-switch" role="tablist" aria-label="Elegir categoría"><button type="button" role="tab" aria-selected={league === 'primera'} onClick={() => setLeague('primera')}>Primera</button><button type="button" role="tab" aria-selected={league === 'ascenso'} onClick={() => setLeague('ascenso')}>Ascenso</button><button type="button" role="tab" aria-selected={league === 'tercera'} onClick={() => setLeague('tercera')}>Tercera A</button></div><div className="standings-heading"><div><span className="eyebrow">{league === 'primera' ? 'LIGA DE PRIMERA 2026' : league === 'ascenso' ? 'LIGA DE ASCENSO 2026' : 'TERCERA A · ANFA 2026'}</span><h2>{league === 'primera' ? 'La categoría grande.' : league === 'ascenso' ? 'La B profesional.' : 'Lautaro, Rodelindo y el resto.'}</h2></div><span className="standings-cut">{league === 'primera' ? 'CORTE · 03 OCT' : league === 'ascenso' ? 'CORTE · 26 SEP' : 'CORTE · 27 SEP'}</span></div><p className="league-blurb">{league === 'primera' ? 'Es la Liga de Primera, la que en la conversación todavía se llama Primera. Colo-Colo lidera con 54 puntos. La U y la UC tienen 42.' : league === 'ascenso' ? 'Esta es la categoría profesional de abajo, la Liga de Ascenso. Cobreloa quedó líder con 45 puntos después de ganarle a Santiago Wanderers. El último desciende a la Segunda División profesional.' : 'Lautaro de Buin va segundo, con 43 puntos y un partido menos que Malleco Unido. Rodelindo Román va décimo, con 24. El campeón de esta Tercera A sube a la Segunda División profesional. No es esa Segunda: es la categoría de más abajo, la que casi no aparece en la portada de los medios grandes.'}</p>{league === 'primera' ? <CategoryTable rows={leagueStandings2026} favoriteId={activeTeam.id} /> : league === 'ascenso' ? <CategoryTable rows={ascensoStandings2026} /> : <CategoryTable rows={terceraAStandings2026} />}<div className="standings-footer">{league === 'primera' ? <span>{activeTeam.name}: <b>{activeStanding?.position}°</b> · {activeStanding?.points} puntos · {activeStanding?.played} PJ</span> : <span>{league === 'ascenso' ? 'Cobreloa asciende directo. De Wanderers a Unión Española entran a la liguilla. Rangers desciende. Curicó figura con 24 puntos en la tabla oficial.' : 'Malleco Unido asciende directo. Lautaro de Buin pelea los playoffs desde el segundo lugar.'}</span>}{league === 'primera' ? <a href="https://www.campeonatochileno.cl/ligas/liga-de-primera-mercado-libre/" target="_blank" rel="noreferrer">Ver tabla en Campeonato Chileno ↗</a> : league === 'ascenso' ? <a href="https://www.campeonatochileno.cl/ligas/liga-de-ascenso-caixun" target="_blank" rel="noreferrer">Ver el Ascenso oficial ↗</a> : <a href="https://cf3.cl/torneo/tabla/tercera-a" target="_blank" rel="noreferrer">Ver la Tercera A en CF3 ↗</a>}</div></section><section className="cup-schedule"><div className="source-news-heading"><div><span className="eyebrow">COPA CHILE COCA-COLA ZERO AZÚCAR · 2026</span><h2>{teamCupSchedule.length ? `La llave de ${activeTeam.name}, en Copa Chile.` : `${activeTeam.name} no tiene cruces en este cuadro.`}</h2></div><a href="https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/" target="_blank" rel="noreferrer">Programación oficial ↗</a></div><div className="schedule-days">{ties.map((group) => {
+  return <div className="page shell data-page"><div className="page-heading data-heading"><span className="eyebrow">TRES CATEGORÍAS · CHILE</span><h1>De la Primera<br />a la Tercera A.</h1><p>La Primera ya estaba. Ahora también están el Ascenso y la Tercera A, el torneo donde juegan Lautaro de Buin y Rodelindo Román. {activeTeam.name} sigue marcado en la Primera.</p></div><Fecha24ScheduleSection team={activeTeam} /><section className="standings-panel"><div className="league-switch" role="tablist" aria-label="Elegir categoría"><button type="button" role="tab" aria-selected={league === 'primera'} onClick={() => setLeague('primera')}>Primera</button><button type="button" role="tab" aria-selected={league === 'ascenso'} onClick={() => setLeague('ascenso')}>Ascenso</button><button type="button" role="tab" aria-selected={league === 'tercera'} onClick={() => setLeague('tercera')}>Tercera A</button></div><div className="standings-heading"><div><span className="eyebrow">{league === 'primera' ? 'LIGA DE PRIMERA 2026' : league === 'ascenso' ? 'LIGA DE ASCENSO 2026' : 'TERCERA A · ANFA 2026'}</span><h2>{league === 'primera' ? 'La categoría grande.' : league === 'ascenso' ? 'La B profesional.' : 'Lautaro, Rodelindo y el resto.'}</h2></div><span className="standings-cut">{league === 'primera' ? 'CORTE · 13 OCT · FECHA 24' : league === 'ascenso' ? 'CORTE · 26 SEP' : 'CORTE · 27 SEP'}</span></div><p className="league-blurb">{league === 'primera' ? 'Es la Liga de Primera 2026 al cierre de la fecha 24. Colo-Colo lidera con 54 puntos pese al 2–5 en Coquimbo. La U es escolta con 45, después del 6–0 a Ñublense. La UC tiene 42 y el partido con Audax suspendido. Everton es cuarto con 39. Abajo, la UdeC (23) y La Calera (18) ocupan la zona de descenso.' : league === 'ascenso' ? 'Esta es la categoría profesional de abajo, la Liga de Ascenso. Cobreloa quedó líder con 45 puntos después de ganarle a Santiago Wanderers. El último desciende a la Segunda División profesional.' : 'Lautaro de Buin va segundo, con 43 puntos y un partido menos que Malleco Unido. Rodelindo Román va décimo, con 24. El campeón de esta Tercera A sube a la Segunda División profesional. No es esa Segunda: es la categoría de más abajo, la que casi no aparece en la portada de los medios grandes.'}</p>{league === 'primera' ? <CategoryTable rows={leagueStandings2026} favoriteId={activeTeam.id} /> : league === 'ascenso' ? <CategoryTable rows={ascensoStandings2026} /> : <CategoryTable rows={terceraAStandings2026} />}<div className="standings-footer">{league === 'primera' ? <span>{activeTeam.name}: <b>{activeStanding?.position}°</b> · {activeStanding?.points} puntos · {activeStanding?.played} PJ</span> : <span>{league === 'ascenso' ? 'Cobreloa asciende directo. De Wanderers a Unión Española entran a la liguilla. Rangers desciende. Curicó figura con 24 puntos en la tabla oficial.' : 'Malleco Unido asciende directo. Lautaro de Buin pelea los playoffs desde el segundo lugar.'}</span>}{league === 'primera' ? <a href="https://www.campeonatochileno.cl/ligas/liga-de-primera-mercado-libre/" target="_blank" rel="noreferrer">Ver tabla en Campeonato Chileno ↗</a> : league === 'ascenso' ? <a href="https://www.campeonatochileno.cl/ligas/liga-de-ascenso-caixun" target="_blank" rel="noreferrer">Ver el Ascenso oficial ↗</a> : <a href="https://cf3.cl/torneo/tabla/tercera-a" target="_blank" rel="noreferrer">Ver la Tercera A en CF3 ↗</a>}</div></section><section className="cup-schedule"><div className="source-news-heading"><div><span className="eyebrow">COPA CHILE COCA-COLA ZERO AZÚCAR · 2026</span><h2>{teamCupSchedule.length ? `La llave de ${activeTeam.name}, en Copa Chile.` : `${activeTeam.name} no tiene cruces en este cuadro.`}</h2></div><a href="https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/" target="_blank" rel="noreferrer">Programación oficial ↗</a></div><div className="schedule-days">{ties.map((group) => {
     const featured = group.matches.some((fixture) => teamCupSchedule.some((item) => item.id === fixture.id));
     return <article key={group.tie} className={`schedule-day schedule-tie ${featured ? 'is-focus' : ''}`}><h3>{group.tie}<span>{featured ? 'TU LLAVE' : 'OCTAVOS'}</span></h3>{group.matches.map((fixture) => <div key={fixture.id} className="schedule-leg"><div className="schedule-match"><span>{fixture.leg}</span><b>{fixture.score || fixture.time}</b><span>{fixture.status === 'live' ? `${fixture.minute}′` : fixture.status === 'cutoff' ? 'AL CORTE' : fixture.status === 'scheduled' ? 'PROGRAMADO' : 'FINAL'}</span></div><small className="schedule-venue">{fixture.home} – {fixture.away} · {fixture.venue}{fixture.detail ? ` · ${fixture.detail}` : ''}</small></div>)}</article>;
-  })}</div><p className="data-note">Tabla actualizada tras el 2–0 de Huachipato sobre la UdeC del 2 de octubre. Coquimbo cerró los octavos ante Cobreloa por 4–2 global. En cuartos, la U cayó 2–0 en Antofagasta y O’Higgins avanzó a semifinales. Colo-Colo–Puerto Montt sigue pendiente tras la suspensión por lluvia. Fuentes: Cooperativa, Emol y ESPN, más la programación de <a href="https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/" target="_blank" rel="noreferrer">Campeonato Chileno ↗</a>.</p></section></div>;
+  })}</div><p className="data-note">Tabla de Primera actualizada al 13 de octubre de 2026, con el 6–0 de El Teniente incluido. UC–Audax sigue suspendido. En Copa Chile, Coquimbo avanzó a cuartos sobre Cobreloa (4–2 global). La U cayó 2–0 ante Antofagasta en la ida de cuartos y O’Higgins avanzó a semifinales. Colo-Colo–Puerto Montt se reanuda el 20 de octubre. Fuentes: Cooperativa, Emol, AS Chile, ESPN y <a href="https://www.campeonatochileno.cl/" target="_blank" rel="noreferrer">Campeonato Chileno ↗</a>.</p></section></div>;
 }
 
 function ManagerPage({ favoriteTeam }) {
@@ -1182,17 +1256,64 @@ function legacyClubManagerDraft(clubId, players) {
   }
 }
 
+const clubDefaultSetups = {
+  coquimbo: {
+    formationId: '4-3-3',
+    manager: 'Hernán Caputto',
+    badge: 'Once oficial Fecha 24 · TNT Sports',
+    broadcastImg: '/assets/coquimbo-formacion-fecha24.png',
+    playerIds: [
+      'coquimbo-199796',
+      'coquimbo-258608',
+      'coquimbo-102983',
+      'coquimbo-204805',
+      'coquimbo-181860',
+      'coquimbo-206083',
+      'coquimbo-205411',
+      'coquimbo-199961',
+      'coquimbo-274529',
+      'coquimbo-379438',
+      'coquimbo-320998',
+    ],
+  },
+  'colo-colo': {
+    formationId: '3-4-3',
+    manager: 'Fernando Ortiz',
+    badge: 'Once oficial Fecha 24 · TNT Sports Replay',
+    broadcastImg: '/assets/colo-colo-formacion-fecha24.png',
+    playerIds: [
+      'colo-colo-404689',
+      'colo-colo-292011',
+      'colo-colo-102198',
+      'colo-colo-302163',
+      'colo-colo-303323',
+      'colo-colo-238820',
+      'colo-colo-252594',
+      'colo-colo-335147',
+      'colo-colo-376396',
+      'colo-colo-141825',
+      'colo-colo-202515',
+    ],
+  },
+};
+
 function TeamManagerPage({ team }) {
   const isUniversity = team.id === 'u-de-chile';
   const roster = clubRosters[team.id];
   const players = isUniversity ? dtPlayers : roster.players;
-  const defaultLineup = isUniversity ? initialLineup : fitRosterLineup([], dtFormations['3-4-3'].slots, players);
+  const setupPreset = clubDefaultSetups[team.id];
+  const initialFormationId = setupPreset?.formationId || '3-4-3';
+  const defaultLineup = isUniversity
+    ? initialLineup
+    : setupPreset
+      ? fitRosterLineup(setupPreset.playerIds, dtFormations[initialFormationId].slots, players)
+      : fitRosterLineup([], dtFormations['3-4-3'].slots, players);
   const legacyDraft = useMemo(() => isUniversity ? null : legacyClubManagerDraft(team.id, players), [isUniversity, team.id, players]);
   const media = clubMedia[team.id];
   const [benchQuery, setBenchQuery] = useState('');
   const [benchRole, setBenchRole] = useState('Todo');
-  const [lineup, setLineup, lineupError] = useStored(isUniversity ? 'sendero-dt-lineup-v1' : `sendero-dt-${team.id}-lineup-v4`, legacyDraft?.lineup || defaultLineup);
-  const [formationId, setFormationId] = useStored(isUniversity ? 'sendero-dt-formation-v2' : `sendero-dt-${team.id}-formation-v4`, legacyDraft?.formationId || '3-4-3');
+  const [lineup, setLineup, lineupError] = useStored(isUniversity ? 'sendero-dt-lineup-v1' : `sendero-dt-${team.id}-lineup-v5`, defaultLineup);
+  const [formationId, setFormationId] = useStored(isUniversity ? 'sendero-dt-formation-v2' : `sendero-dt-${team.id}-formation-v5`, initialFormationId);
   const [authMode, setAuthMode] = useState('register');
   const [authForm, setAuthForm] = useState({ name: '', email: '', password: '' });
   const [authOpen, setAuthOpen] = useState(false);
@@ -1341,7 +1462,19 @@ function TeamManagerPage({ team }) {
       <div>
         <span className="eyebrow manager-version">SOY DT · {team.mark} <b>VERSIÓN 2.1.0</b></span>
         <h1>Arma el once.<br /><em>Con {team.mark}.</em></h1>
-        <p>Elige titulares y banca de {team.name}. Prueba tres formaciones, mueve las cartas y juega un duelo con tu once.</p><p className="roster-source">Plantel 2026 · revisado el 8 de octubre · <a href={roster.sourceUrl} target="_blank" rel="noreferrer">Ver fuente del plantel ↗</a></p>
+        <p>Elige titulares y banca de {team.name}. Prueba tres formaciones, mueve las cartas y juega un duelo con tu once.</p>
+        {setupPreset && (
+          <div className="manager-badge-bar">
+            <span className="manager-badge-pill">★ DT: {roster?.manager || setupPreset.manager}</span>
+            <span className="manager-badge-pill">⚡ {setupPreset.badge}</span>
+            {setupPreset.broadcastImg && (
+              <a href={setupPreset.broadcastImg} target="_blank" rel="noreferrer" className="manager-broadcast-link">
+                Ver formación oficial TNT Sports ↗
+              </a>
+            )}
+          </div>
+        )}
+        <p className="roster-source">Plantel 2026 · actualizado Fecha 24 (11 de octubre de 2026) · <a href={roster.sourceUrl} target="_blank" rel="noreferrer">Ver fuente del plantel ↗</a></p>
         <div className="manager-auth">
           {activeUser ? <><span className="auth-avatar">{(activeUser.displayName || activeUser.email || 'U').slice(0, 1).toUpperCase()}</span><span><b>{activeUser.displayName || `Hincha de ${team.mark}`}</b><small>{activeUser.email || 'Sesión iniciada con Google'}</small></span><button className="auth-link" onClick={handleLogout}>Salir</button></> : <><TeamCrest team={team} className="header-crest" /><span><b>Tu pizarra, a tu manera</b><small>Acceso gratuito con Google o email</small></span><button className="auth-button" onClick={openRegister}>Crear cuenta</button><button className="auth-link" onClick={openLogin}>Entrar</button>{!isFirebaseConfigured && !authMessage && <small className="auth-note" role="status">Falta conectar Firebase para activar las cuentas.</small>}{authMessage && !authOpen && <small className="auth-message" role="status">{authMessage}</small>}</>}
         </div>

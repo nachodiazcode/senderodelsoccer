@@ -1,5 +1,74 @@
 export const articles = [
   {
+    "id": "goleada-u-nublense-fecha24",
+    "clubIds": ["u-de-chile", "nublense"],
+    "category": "Liga de Primera",
+    "title": "Seis goles en El Teniente: la U se acerca a nueve puntos y Ñublense se queda sin técnico",
+    "excerpt": "Guerrero, Arce, Reyna, Vargas y Hormazábal cerraron la fecha 24. El directorio chillanejo desvinculó a Juan José Ribera después del 0–6.",
+    "image": "/assets/news-oct2026/u-nublense-vargas-oct12.jpg",
+    "credit": "Foto aportada a El Sendero del Soccer · Eduardo Vargas, Universidad de Chile vs Ñublense · El Teniente, 12/10/2026",
+    "creditUrl": "https://www.emol.com/noticias/Deportes/2026/10/12/1213935/udechile-nublense-campeonato-nacional-goles.html",
+    "date": "13 OCT 2026",
+    "type": "Crónica de la Fecha",
+    "source": {
+      "label": "Cooperativa, Emol y ESPN · fecha 24, 12–13/10/2026",
+      "url": "https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/los-resultados-de-la-fecha-24-de-la-liga-de-primera-2026/2026-10-10/130440.html"
+    },
+    "body": [
+      "Universidad de Chile cerró la fecha 24 de la Liga de Primera con un 6–0 ante Ñublense en el Estadio El Teniente de Rancagua. El partido se jugó el lunes 12 de octubre a las 17:00, con Cristian Garay en el silbato, y dejó a los azules solos en el segundo lugar.",
+      "Cooperativa consigna los goles así: Maximiliano Guerrero a los 12 y a los 37, Agustín Arce a los 57, Gonzalo Reyna a los 73, Eduardo Vargas a los 75 y Fabián Hormazábal a los 86. Emol mueve algunos de esos relojes —Arce al 55, Reyna al 72 y Hormazábal al 85— y coincide en los autores. El marcador y la identidad de los goleadores no están en discusión.",
+      "El trámite se quebró antes del descanso. Emol ubica en el 45+1 la roja directa de Pablo Calderón, por una falta de último recurso sobre Ignacio Vásquez. Ñublense jugó casi todo el segundo tiempo con diez hombres. ADN Radio anota que Guerrero celebraba, además, su partido número 100 con la camiseta de la U, y que el 6–0 es la victoria más amplia de Fernando Gago desde que llegó al fútbol chileno.",
+      "El Rancagüino y ADN cifran el público en 6.689 personas. Con el resultado, Universidad de Chile llegó a 45 puntos, 13 triunfos y una diferencia de +22, a nueve unidades de Colo-Colo. El Cacique sigue primero con 54, después de caer 2–5 el domingo en Coquimbo. Universidad Católica permanece con 42 y un partido menos: el duelo con Audax Italiano del sábado 10 sigue suspendido por el aluvión en Las Condes.",
+      "En Chillán la noche tuvo otra consecuencia. El directorio de Ñublense informó que Juan José Ribera deja de ser el director técnico del plantel profesional, junto con su cuerpo técnico, Fernando Solís y Sergio Sobarzo. El presidente Sergio Gioino dijo a ESPN que la salida se acordó después de una reunión larga y que no se podía continuar así. Ribera, en conferencia, habló de una derrota vergonzosa y de cinco caídas consecutivas. Los diablos rojos quedaron décimos, con 32 puntos y diferencia de −9.",
+      "Quedan seis fechas y 18 puntos en juego. La U mantiene viva la persecución al título y, mientras la UC no juegue el pendiente, también la ventaja en el cupo directo a la Copa Libertadores. Ñublense tiene que rearmar el banco y cortar una racha que lo alejó de la pelea de arriba en un mes y medio."
+    ]
+  },
+  {
+    "id": "goleada-coquimbo-colo-colo-fecha24",
+    "clubIds": ["coquimbo", "colo-colo"],
+    "category": "Liga de Primera",
+    "title": "Fiesta pirata en el puerto: Coquimbo golea 5–2 a Colo-Colo y sacude el torneo",
+    "excerpt": "Con doblete de Johansen y tantos de Vadalá, Chandía y Pratto, Coquimbo frenó el invicto del líder en una tarde histórica en el Sánchez Rumoroso.",
+    "image": "/assets/coquimbo-formacion-fecha24.png",
+    "credit": "Alineación oficial transmitida por TNT Sports Replay · Coquimbo Unido vs Colo-Colo · Fecha 24",
+    "creditUrl": "https://tntsports.cl/",
+    "date": "11 OCT 2026",
+    "type": "Crónica de la Fecha",
+    "source": {
+      "label": "TNT Sports / Cooperativa · crónica Fecha 24, 11/10/2026",
+      "url": "https://tntsports.cl/"
+    },
+    "body": [
+      "El puerto de Coquimbo vivió una de las jornadas más electrizantes de la temporada 2026. En el Estadio Francisco Sánchez Rumoroso y ante un marco imponente, Coquimbo Unido se impuso por un categórico 5–2 sobre el líder exclusivo del torneo, Colo-Colo, por la fecha 24 de la Liga de Primera.",
+      "El equipo dirigido por Hernán Caputto saltó a la cancha con un 4–3–3 de enorme intensidad y eficacia. En ofensiva, la sociedad entre Cristián Zavala, Nicolás Johansen y Benjamín Chandía causó estragos en el fondo albo. Johansen se alzó como la gran figura con un doblete implacable, mientras que Guido Vadalá manejó los tiempos en el mediocampo y aportó con un golazo.",
+      "Por su parte, Fernando Ortiz sorprendió en el banco de Colo-Colo alineando un inédito 3–4–3 con Arturo Vidal jugando como líbero entre Joaquín Sosa y Jonathan Villagra. Pese al esfuerzo del King —quien además anotó de cabeza para descontar junto a Joaquín Correa—, las transiciones rápidas de Coquimbo castigaron las espaldas de la zaga visitante.",
+      "En el tramo final del partido, el ingreso del experimentado Lucas Pratto selló la goleada con el quinto tanto aurinegro, desatando el delirio de la hinchada pirata. La victoria cortó una racha invicta de más de cinco meses para los albos en el torneo local.",
+      "Pese al traspié, Colo-Colo se mantiene en la cima con 54 puntos. Universidad de Chile, que el lunes goleó 6–0 a Ñublense, quedó con 45 y recortó la diferencia a nueve. Universidad Católica sigue con 42 y el partido ante Audax todavía suspendido."
+    ]
+  },
+  {
+    "id": "pizarra-ortiz-linea-tres-vidal",
+    "clubIds": ["colo-colo"],
+    "category": "Análisis Táctico",
+    "title": "Línea de tres y Vidal de líbero: la audaz propuesta táctica de Fernando Ortiz",
+    "excerpt": "El debut del 3–4–3 albo en Coquimbo mostró variantes ofensivas pero sufrió en las coberturas. Radiografía al nuevo libreto del puntero.",
+    "image": "/assets/colo-colo-formacion-fecha24.png",
+    "credit": "Gráfica táctica oficial transmitida por TNT Sports · Fecha 24",
+    "creditUrl": "https://tntsports.cl/",
+    "date": "11 OCT 2026",
+    "type": "Análisis",
+    "source": {
+      "label": "DaleAlbo / TNT Sports · análisis táctico Fecha 24",
+      "url": "https://dalealbo.cl/"
+    },
+    "body": [
+      "Fernando Ortiz remeció la pizarra alba en el Francisco Sánchez Rumoroso con un planteamiento que capturó todas las miradas: un sistema 3–4–3 con Arturo Vidal ocupando la posición de zaguero central libre.",
+      "Acompañado por Joaquín Sosa y Jonathan Villagra en los costados de la zaga, y con Diego Ulloa y Jeyson Rojas como carrileros de banda, Colo-Colo buscó superioridad numérica en la salida limpia y generación de juego desde el fondo con Tomás Alarcón y Felipe Méndez.",
+      "En fases ofensivas, la conexión con Álvaro Madrid, Joaquín Correa y Leandro Hernández generó llegadas de peligro, permitiendo a Correa y al propio Vidal marcar los dos tantos del Cacique. Sin embargo, la velocidad de los atacantes de Coquimbo expuso el repliegue defensivo.",
+      "Con 54 puntos y el liderato aún bajo control, el cuerpo técnico de Colo-Colo tendrá semanas decisivas para aceitar los automatismos de este esquema de cara a la reanudación de la Copa Chile y la recta final del título."
+    ]
+  },
+  {
     "id": "ida-everton-reanudada",
     "clubIds": ["u-de-chile", "everton"],
     "category": "Copa Chile",

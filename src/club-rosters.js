@@ -507,8 +507,9 @@ export const clubRosters = {
   },
   "colo-colo": {
     "season": 2026,
-    "reviewedAt": "2026-10-08",
-    "source": "ESPN · plantel temporada 2026",
+    "reviewedAt": "2026-10-12",
+    "manager": "Fernando Ortiz",
+    "source": "TNT Sports · alineación oficial Fecha 24",
     "sourceUrl": "https://www.espn.cl/futbol/equipo/plantel/_/id/2688",
     "players": [
       {
@@ -636,22 +637,22 @@ export const clubRosters = {
         "id": "colo-colo-303323",
         "name": "Jeyson Rojas",
         "short": "J. Rojas",
-        "role": "DFC",
+        "role": "MED",
         "number": "28",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "Carrilero derecho en 3-4-3",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/303323/jeyson-rojas"
       },
       {
         "id": "colo-colo-335147",
         "name": "Diego Ulloa",
         "short": "D. Ulloa",
-        "role": "DFC",
+        "role": "MED",
         "number": "26",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "Carrilero zurdo en 3-4-3",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/335147/diego-ulloa"
       },
       {
@@ -724,11 +725,11 @@ export const clubRosters = {
         "id": "colo-colo-102198",
         "name": "Arturo Vidal",
         "short": "A. Vidal",
-        "role": "MED",
+        "role": "DFC",
         "number": "23",
-        "rating": 75,
-        "points": 75,
-        "note": "Plantel 2026",
+        "rating": 85,
+        "points": 88,
+        "note": "Líbero titular en 3-4-3 · Gol en Fecha 24",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/102198/arturo-vidal"
       },
       {
@@ -746,11 +747,11 @@ export const clubRosters = {
         "id": "colo-colo-202515",
         "name": "Álvaro Madrid",
         "short": "Á. Madrid",
-        "role": "MED",
+        "role": "DEL",
         "number": "8",
-        "rating": 75,
-        "points": 75,
-        "note": "Plantel 2026",
+        "rating": 78,
+        "points": 78,
+        "note": "Extremo/volante ofensivo en 3-4-3",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/202515/alvaro-madrid"
       },
       {
@@ -759,31 +760,31 @@ export const clubRosters = {
         "short": "T. Alarcón",
         "role": "MED",
         "number": "6",
-        "rating": 75,
-        "points": 75,
-        "note": "Plantel 2026",
+        "rating": 78,
+        "points": 76,
+        "note": "Volante central titular",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/238820/tomas-alarcon"
       },
       {
         "id": "colo-colo-252594",
-        "name": "Víctor Méndez",
-        "short": "V. Méndez",
+        "name": "Felipe Méndez",
+        "short": "F. Méndez",
         "role": "MED",
         "number": "5",
-        "rating": 75,
-        "points": 75,
-        "note": "Plantel 2026",
+        "rating": 79,
+        "points": 78,
+        "note": "Volante central titular",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/252594/victor-mendez"
       },
       {
         "id": "colo-colo-302163",
         "name": "Jonathan Villagra",
         "short": "J. Villagra",
-        "role": "MED",
+        "role": "DFC",
         "number": "2",
-        "rating": 75,
-        "points": 75,
-        "note": "Plantel 2026",
+        "rating": 77,
+        "points": 76,
+        "note": "Central titular en línea de 3",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/302163/jonathan-villagra"
       },
       {
@@ -812,11 +813,11 @@ export const clubRosters = {
         "id": "colo-colo-376396",
         "name": "Leandro Hernández",
         "short": "L. Hernández",
-        "role": "MED",
+        "role": "DEL",
         "number": "24",
-        "rating": 75,
+        "rating": 76,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "Extremo titular en 3-4-3",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/376396/leandro-hernandez"
       },
       {
@@ -832,13 +833,13 @@ export const clubRosters = {
       },
       {
         "id": "colo-colo-413844",
-        "name": "Cristian Díaz",
+        "name": "Cristián Díaz",
         "short": "C. Díaz",
         "role": "MED",
         "number": "42",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "Banca en Fecha 24",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/413844/cristian-diaz"
       },
       {
@@ -854,35 +855,35 @@ export const clubRosters = {
       },
       {
         "id": "colo-colo-3142611",
-        "name": "G Díaz",
+        "name": "Gedeon Díaz",
         "short": "G. Díaz",
         "role": "MED",
         "number": "54",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "Banca en Fecha 24",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/3142611/g-diaz"
       },
       {
         "id": "colo-colo-141825",
-        "name": "Marcelo Correa",
-        "short": "M. Correa",
+        "name": "Joaquín Correa",
+        "short": "J. Correa",
         "role": "DEL",
         "number": "9",
-        "rating": 75,
-        "points": 75,
-        "note": "Plantel 2026",
+        "rating": 82,
+        "points": 84,
+        "note": "Centrodelantero titular · Gol en Fecha 24",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/141825/marcelo-correa"
       },
       {
         "id": "colo-colo-182085",
-        "name": "Marco Bolados",
+        "name": "Marcos Bolados",
         "short": "M. Bolados",
         "role": "DEL",
         "number": "11",
-        "rating": 75,
-        "points": 75,
-        "note": "Plantel 2026",
+        "rating": 77,
+        "points": 76,
+        "note": "Banca en Fecha 24",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/182085/marco-bolados"
       },
       {
@@ -899,13 +900,13 @@ export const clubRosters = {
       },
       {
         "id": "colo-colo-338866",
-        "name": "Lautaro Pastran",
-        "short": "L. Pastran",
+        "name": "Lautaro Pastrán",
+        "short": "L. Pastrán",
         "role": "DEL",
         "number": "10",
-        "rating": 75,
+        "rating": 76,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "Banca en Fecha 24",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/338866/lautaro-pastran"
       },
       {
@@ -5570,8 +5571,9 @@ export const clubRosters = {
   },
   "coquimbo": {
     "season": 2026,
-    "reviewedAt": "2026-10-08",
-    "source": "ESPN · plantel temporada 2026",
+    "reviewedAt": "2026-10-12",
+    "manager": "Hernán Caputto",
+    "source": "TNT Sports · alineación oficial Fecha 24",
     "sourceUrl": "https://www.espn.cl/futbol/equipo/plantel/_/id/8186",
     "players": [
       {
@@ -5653,13 +5655,13 @@ export const clubRosters = {
       },
       {
         "id": "coquimbo-204805",
-        "name": "Benjamin Gazzolo",
+        "name": "Benjamín Gazzolo",
         "short": "B. Gazzolo",
         "role": "DFC",
         "number": "2",
-        "rating": 75,
-        "points": 75,
-        "note": "Plantel 2026",
+        "rating": 78,
+        "points": 80,
+        "note": "Central titular en la zaga pirata",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/204805/benjamin-gazzolo"
       },
       {
@@ -5745,9 +5747,9 @@ export const clubRosters = {
         "short": "G. Vadalá",
         "role": "MED",
         "number": "10",
-        "rating": 75,
-        "points": 75,
-        "note": "Plantel 2026",
+        "rating": 84,
+        "points": 88,
+        "note": "Volante de creación · Gol en el 5-2",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/199961/guido-vadala"
       },
       {
@@ -5855,9 +5857,9 @@ export const clubRosters = {
         "short": "L. Pratto",
         "role": "DEL",
         "number": "12",
-        "rating": 75,
-        "points": 75,
-        "note": "Plantel 2026",
+        "rating": 82,
+        "points": 84,
+        "note": "Delantero · Quinto gol en el 5-2 ante Colo-Colo",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/109909/lucas-pratto"
       },
       {
@@ -5884,13 +5886,13 @@ export const clubRosters = {
       },
       {
         "id": "coquimbo-274529",
-        "name": "Cristian Zavala",
+        "name": "Cristián Zavala",
         "short": "C. Zavala",
         "role": "DEL",
         "number": "15",
-        "rating": 75,
-        "points": 75,
-        "note": "Plantel 2026",
+        "rating": 80,
+        "points": 83,
+        "note": "Extremo derecho titular en el 5-2",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/274529/cristian-zavala"
       },
       {
@@ -5910,9 +5912,9 @@ export const clubRosters = {
         "short": "B. Chandía",
         "role": "DEL",
         "number": "30",
-        "rating": 75,
-        "points": 75,
-        "note": "Plantel 2026",
+        "rating": 82,
+        "points": 86,
+        "note": "Extremo izquierdo titular · Gol en el 5-2",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/320998/benjamin-chandia"
       },
       {
@@ -5928,13 +5930,13 @@ export const clubRosters = {
       },
       {
         "id": "coquimbo-379438",
-        "name": "Nicolas Johansen",
+        "name": "Nicolás Johansen",
         "short": "N. Johansen",
         "role": "DEL",
         "number": "9",
-        "rating": 75,
-        "points": 75,
-        "note": "Plantel 2026",
+        "rating": 85,
+        "points": 90,
+        "note": "Figura del partido · Doblete en el 5-2",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/379438/nicolas-johansen"
       },
       {

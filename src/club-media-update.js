@@ -1,4 +1,4 @@
-// Imágenes consultadas el 8 de octubre de 2026. Fuentes originales junto a cada foto.
+// Portadas de club al 13 de octubre de 2026. La de la U es del 6–0 en El Teniente. El resto conserva la foto de archivo del 8 de octubre, con su fuente.
 export const updatedClubMedia = {
   "everton": {
     "image": "/assets/news-oct2026/everton.jpg",
@@ -17,12 +17,12 @@ export const updatedClubMedia = {
     "sourceImageUrl": "https://audaxitaliano.cl/uploads/noticias/1790609092561_DWS_2026_5.jpg"
   },
   "u-de-chile": {
-    "image": "/assets/news-oct2026/u-de-chile.jpg",
-    "alt": "Universidad de Chile en una fotografía publicada por el club en su ficha de Copa Chile",
-    "caption": "ACTUALIDAD · 2026",
-    "credit": "Foto: Universidad de Chile",
-    "creditUrl": "https://www.udechile.cl/noticias/ficha-tecnica-del-duelo-frente-a-deportes-antofagasta-por-la-ida-de-los-cuartos-de-final-de-la-copa-chile-2026",
-    "sourceImageUrl": "https://s3.amazonaws.com/funx-futbol/dashboard/IMG_4441-2026-10-08.jpg"
+    "image": "/assets/news-oct2026/u-nublense-formacion-oct12.jpg",
+    "alt": "Formación de Universidad de Chile antes del 6-0 a Ñublense en El Teniente, el 12 de octubre de 2026",
+    "caption": "FECHA 24 · EL TENIENTE",
+    "credit": "Foto aportada a El Sendero del Soccer · El Teniente, 12/10/2026",
+    "creditUrl": "https://www.emol.com/noticias/Deportes/2026/10/12/1213935/udechile-nublense-campeonato-nacional-goles.html",
+    "sourceImageUrl": "/assets/news-oct2026/u-nublense-formacion-oct12.jpg"
   },
   "palestino": {
     "image": "/assets/news-oct2026/palestino.jpg",
@@ -55,5 +55,21 @@ export const updatedClubMedia = {
     "credit": "Foto: O’Higgins FC",
     "creditUrl": "https://www.ohigginsfc.cl/noticias/noticia_detalle.php?id=4415",
     "sourceImageUrl": "https://www.ohigginsfc.cl/upfiles/noticias/large/6ac3e6ed9c212_16-9_CLASIFICADOS_COPA_CHILE.jpg.jpeg"
+  },
+  "coquimbo": {
+    "image": "/assets/coquimbo-formacion-fecha24.png",
+    "alt": "Alineación 4-3-3 de Coquimbo Unido bajo la dirección técnica de Hernán Caputto en la goleada 5-2 sobre Colo-Colo por la fecha 24",
+    "caption": "FECHA 24 · GOLEADA 5-2 HISTÓRICA",
+    "credit": "Gráfica oficial: TNT Sports Chile",
+    "creditUrl": "https://tntsports.cl/",
+    "sourceImageUrl": "/assets/coquimbo-formacion-fecha24.png"
+  },
+  "colo-colo": {
+    "image": "/assets/news-oct2026/vidal-de-central.webp",
+    "alt": "Arturo Vidal como líbero en la innovadora formación 3-4-3 de Fernando Ortiz ante Coquimbo Unido",
+    "caption": "FECHA 24 · LÍNEA DE TRES CON VIDAL",
+    "credit": "Foto: DaleAlbo / TNT Sports",
+    "creditUrl": "https://tntsports.cl/",
+    "sourceImageUrl": "/assets/news-oct2026/vidal-de-central.webp"
   }
 };

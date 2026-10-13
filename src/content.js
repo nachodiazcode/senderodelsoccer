@@ -1,5 +1,75 @@
 export const articles = [
   {
+    "id": "pizarra-huachipato-3-5-2-fecha24",
+    "clubIds": ["huachipato", "ohiggins"],
+    "category": "Análisis Táctico",
+    "title": "García paró un 3–5–2 y Huachipato le ganó 2–0 a O’Higgins",
+    "excerpt": "Jaime García salió con Rodríguez y Ñúñez arriba. Maximiliano Rodríguez abrió al 45+2. Claudio Sepúlveda cerró al 65.",
+    "image": "/assets/news-oct2026/huachipato-formacion-oct10.jpg",
+    "credit": "Gráfico aportado de la transmisión TNT Sports · formación 3–5–2 de Huachipato · Estadio Huachipato-CAP Acero, 10/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "date": "14 OCT 2026",
+    "type": "Análisis",
+    "source": {
+      "label": "TNT Sports, Cooperativa, Campeonato Chileno, AS y Puranoticia · fecha 24, 10/10/2026",
+      "url": "https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/los-resultados-de-la-fecha-24-de-la-liga-de-primera-2026/2026-10-10/130440.html"
+    },
+    "body": [
+      "Huachipato recibió a O’Higgins el sábado 10 de octubre, a las 17:30, en el Estadio Huachipato-CAP Acero, en Talcahuano. Jaime García paró un 3–5–2. El gráfico de la transmisión de TNT Sports es la fuente del once y del esquema. AS describe otro dibujo, un 4–1–3–2. Aquí manda el gráfico. El partido terminó 2–0.",
+      "Bajo los tres palos estuvo Sebastián Mella, el 1. La línea de tres, en el orden impreso, fue Rafael Caroca (5), Nicolás Vargas (8) y Cristián Toro (20). El gráfico escribe Cristián. El plantel de ESPN lista a Cristian Toro y anota a Nicolás Vargas como delantero. La franja de cinco no sale en una sola altura: Harold Antiñirre (26), Kevin Altez (30) y Mario Briceño (7) van más arriba; Claudio Sepúlveda (6) y Maicol León (24), más abajo. Arriba quedaron Maximiliano Rodríguez (15) y Sergio Núñez (19). El gráfico escribe Núñez. El plantel lista a Sergio Ñúñez. El plantel anota a Briceño como delantero.",
+      "El banco que mostró la transmisión fue Christian Bravo, Benjamín Mellado, Lionel Altamirano, Ezequiel Cañete, Juan Ignacio Figueroa, Luciano Arriagada, Carlos Herrera, Javier Cárcamo y Claudio Torres. El plantel llama Nicolás Cárcamo al 22, Juan Figueroa al 11 y Martín Cañete al 10. El gráfico imprime Javier Cárcamo, Juan Ignacio Figueroa y Ezequiel Cañete. Puranoticia, al nombrar quién entró por Altez, escribe Ezequiel Cañete. Campeonato Chileno escribe Martín Cañete.",
+      "Enfrente, Lucas Bovaglio paró un 4–3–3. Ese gráfico deja a Bastián Yáñez, Thiago Vecino y Walter Bou arriba, y a Omar Carabalí bajo los tres palos.",
+      "El minuto de esta redacción sigue a Cooperativa: Maximiliano Rodríguez al 45+2 y Claudio Sepúlveda al 65. ESPN anota los mismos minutos. Campeonato Chileno también escribe el 45+2 y el 65, con una asistencia de Harold Altiñirre —así lo deletrea— en el primero y de Maximiliano Rodríguez en el segundo. El gráfico escribe Antiñirre. AS lista el 1–0 al 46 y el 2–0 al 64, y en el cuerpo del relato sitúa la liquidación a los 65: una pared de Rodríguez con Sepúlveda, que entra al área y define. Puranoticia anota a Rodríguez al 45, sin el adicional, y mantiene a Sepúlveda en el 65. El árbitro fue Cristián Galaz, según Puranoticia y AS. Campeonato Chileno lo registra como Cristian Galaz Sepúlveda. Puranoticia cifra el público en 2.561 personas.",
+      "Huachipato quedó séptimo, con 34 puntos y diferencia de −5. Limache también suma 34, con diferencia de +8. Puranoticia tituló que el triunfo metía a los acereros en zona de copas. En la tabla de esta redacción siguen séptimos. O’Higgins quedó 13°, con 27 puntos, diferencia de −10 y su derrota número 13. La UdeC, en zona de descenso, tiene 23."
+    ]
+  },
+  {
+    "id": "pizarra-ohiggins-4-3-3-fecha24",
+    "clubIds": ["ohiggins", "huachipato"],
+    "category": "Análisis Táctico",
+    "title": "Bovaglio paró un 4–3–3 y O’Higgins cayó 0–2 en el CAP",
+    "excerpt": "Lucas Bovaglio salió con Yáñez, Vecino y Bou arriba. Maximiliano Rodríguez abrió al 45+2 y Claudio Sepúlveda cerró al 65.",
+    "image": "/assets/news-oct2026/ohiggins-formacion-oct10.jpg",
+    "credit": "Gráfico aportado de la transmisión TNT Sports · formación 4–3–3 de O’Higgins · Estadio Huachipato-CAP Acero, 10/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "date": "14 OCT 2026",
+    "type": "Análisis",
+    "source": {
+      "label": "TNT Sports, Cooperativa, Campeonato Chileno, AS y Puranoticia · fecha 24, 10/10/2026",
+      "url": "https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/los-resultados-de-la-fecha-24-de-la-liga-de-primera-2026/2026-10-10/130440.html"
+    },
+    "body": [
+      "O’Higgins visitó a Huachipato el sábado 10 de octubre, a las 17:30, en el Estadio Huachipato-CAP Acero, en Talcahuano. Lucas Bovaglio paró un 4–3–3. El gráfico de TNT Sports es la fuente del once y del esquema. AS lo describe como un 4–1–4–1, con Bou y Yáñez en el medio y solo Vecino arriba. Aquí manda el gráfico. El partido terminó 0–2.",
+      "Bajo los tres palos estuvo Omar Carabalí, el 31. El gráfico escribe Carabalí. El plantel lista a Omar Carabali. La línea de cuatro, en el orden impreso, fue Leandro Díaz (20), Nicolás Garrido (21), Alan Robledo (22) y Felipe Faúndez (3). El plantel anota a Leandro Díaz como delantero. La línea de tres fue Benjamín Pérez (34), Tomás Avilés (17) y Santiago Toloza (7). El plantel anota a Tomás Avilés como defensor. Arriba quedaron Bastián Yáñez (29), Thiago Vecino (32) y Walter Bou (28). El gráfico escribe Yáñez. El plantel lista a Bastián Yañez.",
+      "El banco que mostró la transmisión fue Jorge Peña, Cristián Morales, Gabriel Pinto, Bryan Rabello, Martín Maturana, Esteban Moreira, Ignacio Schor, José Tomás Movillo y Joaquín Tapia. El plantel abrevia a José Movillo.",
+      "La foto del once que emitió TNT Sports los muestra con camiseta amarilla y negra, short blanco y al arquero de rojo. En las camisetas se lee BC.GAME. El plano no alcanza para asignar un dorsal a un nombre.",
+      "El minuto de esta redacción sigue a Cooperativa: Maximiliano Rodríguez, de Huachipato, al 45+2, y Claudio Sepúlveda al 65. ESPN y Campeonato Chileno coinciden en esos minutos. AS escribe 46 y 64 en el marcador, y en el relato pone la liquidación a los 65: una pared de Rodríguez con Sepúlveda, que entra al área y define. Campeonato Chileno apunta la asistencia del primero a Harold Altiñirre, con esa grafía, y la del segundo a Rodríguez. El gráfico de Huachipato escribe Antiñirre. Puranoticia deja el primero en el 45, sin adicional. El árbitro fue Cristián Galaz. Campeonato Chileno lo registra como Cristian Galaz Sepúlveda.",
+      "O’Higgins quedó 13°, con 27 puntos, diferencia de −10 y su derrota número 13. La UdeC tiene 23 y sigue en zona de descenso. Huachipato quedó séptimo, con 34 y diferencia de −5, igualado en puntos con Limache."
+    ]
+  },
+  {
+    "id": "cap-acereros-chequeare-oct10",
+    "clubIds": ["huachipato"],
+    "category": "Liga de Primera",
+    "title": "En el CAP se leyeron Los Acereros y el lienzo ¡Me Chequearé!",
+    "excerpt": "La hinchada abrió paraguas azules y negros. En el césped, el once sostuvo un lienzo de Andes Salud: detectar el cáncer de mama a tiempo hace la diferencia.",
+    "image": "/assets/news-oct2026/huachipato-once-oct10.jpg",
+    "credit": "Cuadro aportado de la transmisión TNT Sports · el once de Huachipato con el lienzo ¡Me Chequearé! · Estadio Huachipato-CAP Acero, 10/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "date": "14 OCT 2026",
+    "type": "Crónica de la Fecha",
+    "source": {
+      "label": "TNT Sports · fecha 24, 10/10/2026",
+      "url": "https://tntsports.cl/"
+    },
+    "body": [
+      "El replay de TNT Sports del 2–0 entre Huachipato y O’Higgins, jugado el sábado 10 de octubre en el Estadio Huachipato-CAP Acero, deja tres planos de la tarde aparte de las pizarras.",
+      "Desde el aire se ve el estadio, con las butacas azules, un cerro arbolado y la costa al fondo, bajo un cielo cubierto. El plano no alcanza para nombrar un barrio.",
+      "En la tribuna, la hinchada abre paraguas azules y negros. En uno se lee Los Acere. En las camisetas, Los Acereros. Un hincha lleva una camiseta en la que se lee Campos y el 19.",
+      "En el césped, el once —camiseta azul y negra de Apuestas Royal, un arquero de verde flúor— sostiene un lienzo blanco. Arriba se lee En Andes Salud. El centro dice ¡Me Chequearé! y, debajo, Detectar el Cáncer de Mama a tiempo, hace la diferencia. El cuadro muestra ese texto. No alcanza para describir una campaña más allá de lo que está escrito."
+    ]
+  },
+  {
     "id": "pizarra-concepcion-4-5-1-ester-roa",
     "clubIds": ["deportes-concepcion", "la-calera"],
     "category": "Análisis Táctico",

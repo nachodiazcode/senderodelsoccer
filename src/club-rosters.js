@@ -1788,7 +1788,8 @@ export const clubRosters = {
   },
   "huachipato": {
     "season": 2026,
-    "reviewedAt": "2026-10-08",
+    "reviewedAt": "2026-10-13",
+    "manager": "Jaime García",
     "source": "ESPN · plantel temporada 2026",
     "sourceUrl": "https://www.espn.cl/futbol/equipo/plantel/_/id/4134",
     "players": [
@@ -4383,7 +4384,8 @@ export const clubRosters = {
   },
   "ohiggins": {
     "season": 2026,
-    "reviewedAt": "2026-10-08",
+    "reviewedAt": "2026-10-13",
+    "manager": "Lucas Bovaglio",
     "source": "ESPN · plantel temporada 2026",
     "sourceUrl": "https://www.espn.cl/futbol/equipo/plantel/_/id/6072",
     "players": [
@@ -4457,11 +4459,11 @@ export const clubRosters = {
         "id": "ohiggins-206959",
         "name": "Leandro Díaz",
         "short": "L. Díaz",
-        "role": "DEL",
+        "role": "DFC",
         "number": "20",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 10/10/2026 lo imprime en la línea de cuatro del 4–3–3. ESPN lo lista como delantero",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/206959/leandro-diaz"
       },
       {
@@ -4512,11 +4514,11 @@ export const clubRosters = {
         "id": "ohiggins-358595",
         "name": "Tomás Avilés",
         "short": "T. Avilés",
-        "role": "DFC",
+        "role": "MED",
         "number": "17",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 10/10/2026 lo imprime entre los tres volantes. ESPN lo lista como defensor",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/358595/tomas-aviles"
       },
       {

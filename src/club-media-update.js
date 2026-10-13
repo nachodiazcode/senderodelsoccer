@@ -1,4 +1,4 @@
-// Portadas de club al 13 de octubre de 2026. La U es del 6–0 en El Teniente. Coquimbo, Colo-Colo, Limache, Palestino, Everton, La Serena, Deportes Concepción y Unión La Calera usan cuadros de la fecha 24. El resto conserva la foto de archivo del 8 de octubre, con su fuente.
+// Portadas de club al 14 de octubre de 2026. La U es del 6–0 en El Teniente. Coquimbo, Colo-Colo, Limache, Palestino, Everton, La Serena, Deportes Concepción, Unión La Calera, Huachipato y O’Higgins usan cuadros de la fecha 24. El resto conserva la foto de archivo del 8 de octubre, con su fuente.
 export const updatedClubMedia = {
   "everton": {
     "image": "/assets/news-oct2026/everton-once-oct11.jpg",
@@ -57,12 +57,20 @@ export const updatedClubMedia = {
     "sourceImageUrl": "https://cruzados.cl/wp-content/uploads/2026/10/agustin-farias.jpg"
   },
   "ohiggins": {
-    "image": "/assets/news-oct2026/ohiggins.jpg",
-    "alt": "O’Higgins celebra su clasificación a semifinales de Copa Chile 2026",
-    "caption": "ACTUALIDAD · 2026",
-    "credit": "Foto: O’Higgins FC",
-    "creditUrl": "https://www.ohigginsfc.cl/noticias/noticia_detalle.php?id=4415",
-    "sourceImageUrl": "https://www.ohigginsfc.cl/upfiles/noticias/large/6ac3e6ed9c212_16-9_CLASIFICADOS_COPA_CHILE.jpg.jpeg"
+    "image": "/assets/news-oct2026/ohiggins-once-oct10.jpg",
+    "alt": "Once de O’Higgins con camiseta amarilla y negra y el arquero de rojo, formado en el pasto antes del 0-2 en el CAP",
+    "caption": "FECHA 24 · EL ONCE EN EL CAP",
+    "credit": "Cuadro aportado de la transmisión TNT Sports · 10/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "sourceImageUrl": "/assets/news-oct2026/ohiggins-once-oct10.jpg"
+  },
+  "huachipato": {
+    "image": "/assets/news-oct2026/huachipato-once-oct10.jpg",
+    "alt": "Once de Huachipato con camiseta azul y negra sostiene un lienzo de Andes Salud en el que se lee Me Chequearé",
+    "caption": "FECHA 24 · EL ONCE EN EL CAP",
+    "credit": "Cuadro aportado de la transmisión TNT Sports · 10/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "sourceImageUrl": "/assets/news-oct2026/huachipato-once-oct10.jpg"
   },
   "coquimbo": {
     "image": "/assets/news-oct2026/coq-cc-festejo-oct11.jpg",

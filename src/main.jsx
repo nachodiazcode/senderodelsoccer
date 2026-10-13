@@ -1105,6 +1105,26 @@ function HomePage({ saved, onSave, favoriteTeam }) {
           alt: 'Once de Unión La Calera con camiseta gris y granate, formado en el pasto',
           caption: 'Cuadro de la transmisión TNT Sports · 11/10/2026',
         }
+    : activeTeam.id === 'huachipato'
+      ? {
+          title: 'La pizarra del CAP: García salió 3–5–2 y ganó 2–0',
+          copy: 'Mella; Caroca, Vargas y Toro; Antiñirre, Sepúlveda, Altez, León y Briceño; Rodríguez y Ñúñez. Rodríguez abrió al 45+2. Sepúlveda cerró al 65.',
+          to: '/articulo/pizarra-huachipato-3-5-2-fecha24',
+          cta: 'Ver el 3–5–2 acerero',
+          image: '/assets/news-oct2026/huachipato-once-oct10.jpg',
+          alt: 'Once de Huachipato con camiseta azul y negra sostiene un lienzo de Andes Salud en el que se lee Me Chequearé',
+          caption: 'Cuadro de la transmisión TNT Sports · 10/10/2026',
+        }
+    : activeTeam.id === 'ohiggins'
+      ? {
+          title: 'La pizarra del CAP: Bovaglio salió 4–3–3 y cayó 0–2',
+          copy: 'Carabalí; Díaz, Garrido, Robledo y Faúndez; Pérez, Avilés y Toloza; Yáñez, Vecino y Bou. Rodríguez abrió al 45+2 y Sepúlveda cerró al 65.',
+          to: '/articulo/pizarra-ohiggins-4-3-3-fecha24',
+          cta: 'Ver el 4–3–3 de O’Higgins',
+          image: '/assets/news-oct2026/ohiggins-once-oct10.jpg',
+          alt: 'Once de O’Higgins con camiseta amarilla y negra y el arquero de rojo, formado en el pasto',
+          caption: 'Cuadro de la transmisión TNT Sports · 10/10/2026',
+        }
       : {
           title: 'El golpe del campeonato: Coquimbo 5 – 2 Colo-Colo',
           copy: 'Coquimbo goleó 5–2 al líder en el puerto y la U cerró el lunes con un 6–0 a Ñublense. Colo-Colo sigue primero con 54 puntos, ahora a nueve de los azules. La UC–Audax sigue suspendido.',
@@ -1347,6 +1367,25 @@ const clubDefaultSetups = {
       'deportes-concepcion-338467',
       'deportes-concepcion-289077',
       'deportes-concepcion-104321',
+    ],
+  },
+  ohiggins: {
+    formationId: '4-3-3',
+    manager: 'Lucas Bovaglio',
+    badge: 'Once oficial Fecha 24 · TNT Sports',
+    broadcastImg: '/assets/news-oct2026/ohiggins-formacion-oct10.jpg',
+    playerIds: [
+      'ohiggins-235829',
+      'ohiggins-206959',
+      'ohiggins-297137',
+      'ohiggins-249805',
+      'ohiggins-392167',
+      'ohiggins-372010',
+      'ohiggins-358595',
+      'ohiggins-301982',
+      'ohiggins-276389',
+      'ohiggins-276057',
+      'ohiggins-202801',
     ],
   },
   'la-calera': {

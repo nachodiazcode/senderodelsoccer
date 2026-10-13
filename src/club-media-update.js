@@ -1,4 +1,4 @@
-// Portadas de club al 13 de octubre de 2026. La U es del 6–0 en El Teniente. Coquimbo, Colo-Colo, Limache y Palestino usan cuadros de la fecha 24. El resto conserva la foto de archivo del 8 de octubre, con su fuente.
+// Portadas de club al 13 de octubre de 2026. La U es del 6–0 en El Teniente. Coquimbo, Colo-Colo, Limache, Palestino y La Serena usan cuadros de la fecha 24. El resto conserva la foto de archivo del 8 de octubre, con su fuente.
 export const updatedClubMedia = {
   "everton": {
     "image": "/assets/news-oct2026/everton.jpg",
@@ -41,12 +41,12 @@ export const updatedClubMedia = {
     "sourceImageUrl": "/assets/news-oct2026/lim-pal-final-oct11.jpg"
   },
   "la-serena": {
-    "image": "/assets/news-oct2026/la-serena.jpg",
-    "alt": "Jugador de Deportes La Serena durante el amistoso con Cobresal de octubre de 2026",
-    "caption": "ACTUALIDAD · 2026",
-    "credit": "Foto: Club Deportes La Serena",
-    "creditUrl": "https://www.cdlaserena.cl/club-deportes-la-serena-supero-3-2-a-cobresal-en-amistoso-disputado-en-la-portada/",
-    "sourceImageUrl": "https://www.cdlaserena.cl/wp-content/uploads/2026/10/DSC09934.jpg-683x1024.jpeg"
+    "image": "/assets/news-oct2026/la-serena-formacion-oct11.jpg",
+    "alt": "Gráfico de TNT Sports con el 3-4-3 de Felipe Gutiérrez ante Everton en Sausalito",
+    "caption": "FECHA 24 · EL 3–4–3",
+    "credit": "Gráfico aportado de la transmisión TNT Sports · 11/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "sourceImageUrl": "/assets/news-oct2026/la-serena-formacion-oct11.jpg"
   },
   "u-catolica": {
     "image": "/assets/news-oct2026/u-catolica.jpg",

@@ -6,6 +6,8 @@ Los cuadros `coq-cc-*-oct11.jpg` salen de la transmisión TNT Sports del 5–2 d
 
 Los cuadros `lim-pal-*-oct11.jpg` salen de la transmisión TNT Sports del 2–2 entre Deportes Limache y Palestino en el Lucio Fariña (11/10/2026): el cierre del partido, el área, una pelota parada, un ataque y el gráfico del remate de Sebastián Gallegos (23,5 metros, 78 km/h).
 
+`la-serena-formacion-oct11.jpg` es el gráfico TNT del 3–4–3 de Felipe Gutiérrez ante Everton en Sausalito (11/10/2026).
+
 # Imágenes de actualidad · 8 de octubre de 2026
 
 Fotografías publicadas en los canales editoriales indicados. La fuente y crédito se conservan en `src/club-media-update.js` y se muestran junto a las portadas. No se atribuyen licencias Creative Commons a estas fotos. Las imágenes ilustran el club y pueden ser de archivo; no implican que retraten el encuentro de cada titular.
@@ -14,6 +16,6 @@ Fotografías publicadas en los canales editoriales indicados. La fuente y crédi
 - audax: Foto: Audax Italiano. Fuente: https://audaxitaliano.cl/noticia/100/triunfazo-en-casa
 - u-de-chile: Foto: Universidad de Chile. Fuente: https://www.udechile.cl/noticias/ficha-tecnica-del-duelo-frente-a-deportes-antofagasta-por-la-ida-de-los-cuartos-de-final-de-la-copa-chile-2026
 - palestino: la portada vigente es un cuadro TNT del 2–2 con Limache (11/10/2026). El archivo de septiembre sigue en palestino.jpg. Fuente del archivo: https://palestino.cl/
-- la-serena: Foto: Club Deportes La Serena. Fuente: https://www.cdlaserena.cl/club-deportes-la-serena-supero-3-2-a-cobresal-en-amistoso-disputado-en-la-portada/
+- la-serena: la portada vigente es el gráfico TNT del 3–4–3 en Sausalito (11/10/2026). El archivo del amistoso sigue en la-serena.jpg. Fuente del archivo: https://www.cdlaserena.cl/club-deportes-la-serena-supero-3-2-a-cobresal-en-amistoso-disputado-en-la-portada/
 - u-catolica: Foto: Cruzados. Fuente: https://cruzados.cl/news/detail/farias-lo-importantes-es-estar-dispuesto-a-lo-que-el-profe-quiere-y-sumar/
 - ohiggins: Foto: O’Higgins FC. Fuente: https://www.ohigginsfc.cl/noticias/noticia_detalle.php?id=4415

@@ -2235,7 +2235,8 @@ export const clubRosters = {
   },
   "la-serena": {
     "season": 2026,
-    "reviewedAt": "2026-10-08",
+    "reviewedAt": "2026-10-13",
+    "manager": "Felipe Gutiérrez",
     "source": "ESPN · plantel temporada 2026",
     "sourceUrl": "https://www.espn.cl/futbol/equipo/plantel/_/id/4137",
     "players": [
@@ -2342,11 +2343,11 @@ export const clubRosters = {
         "id": "la-serena-297770",
         "name": "Bruno Gutiérrez",
         "short": "B. Gutiérrez",
-        "role": "DFC",
+        "role": "MED",
         "number": "21",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "Fecha 24: carrilero del 3–4–3 en Sausalito",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/297770/bruno-gutierrez"
       },
       {
@@ -2386,11 +2387,11 @@ export const clubRosters = {
         "id": "la-serena-364139",
         "name": "Fernando Dinamarca",
         "short": "F. Dinamarca",
-        "role": "DFC",
+        "role": "MED",
         "number": "26",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "Fecha 24: carrilero del 3–4–3 en Sausalito",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/364139/fernando-dinamarca"
       },
       {
@@ -2452,11 +2453,11 @@ export const clubRosters = {
         "id": "la-serena-253929",
         "name": "Matías Marín",
         "short": "M. Marín",
-        "role": "MED",
+        "role": "DEL",
         "number": "23",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "Fecha 24: delantero del 3–4–3; gol al 56 en Sausalito",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/253929/matias-marin"
       },
       {

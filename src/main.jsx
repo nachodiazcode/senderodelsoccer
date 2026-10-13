@@ -905,7 +905,7 @@ function ScorePanel({ compact = false }) {
 function ClubHero({ team, storyCount }) {
   const snapshot = clubSnapshots[team.id];
   const media = clubMedia[team.id];
-  const isLineup = media?.image?.includes('u-nublense-formacion');
+  const isLineup = media?.image?.includes('formacion');
   const profile = clubProfiles[team.id];
   return <section className="club-hero" aria-label={`Portada de ${team.name}`}>
     <div className="shell club-hero-grid">
@@ -1046,6 +1046,16 @@ function HomePage({ saved, onSave, favoriteTeam }) {
         alt: 'Universidad de Chile celebra el 6-0 ante Ñublense en El Teniente',
         caption: 'Foto aportada a El Sendero · El Teniente, 12/10/2026',
       }
+    : activeTeam.id === 'la-serena'
+      ? {
+          title: 'La pizarra de Sausalito: La Serena salió 3–4–3 y cayó 2–3',
+          copy: 'Felipe Gutiérrez paró a Tapia; Delgado, Alarcón y Rasso; Dinamarca, Mac Allister, Chamorro y Bruno Gutiérrez; Vargas, Figueroa y Marín. Chamorro y Marín marcaron. Everton dio vuelta el partido con dos penales.',
+          to: '/articulo/pizarra-serena-3-4-3-sausalito',
+          cta: 'Ver el 3–4–3 granate',
+          image: '/assets/news-oct2026/la-serena-formacion-oct11.jpg',
+          alt: 'Gráfico de TNT Sports con el 3-4-3 de Deportes La Serena ante Everton',
+          caption: 'Gráfico de la transmisión TNT Sports · 11/10/2026',
+        }
     : activeTeam.id === 'deportes-limache' || activeTeam.id === 'palestino'
       ? {
           title: 'En Quillota se repartieron los puntos: Limache 2 – 2 Palestino',
@@ -1281,6 +1291,25 @@ function legacyClubManagerDraft(clubId, players) {
 }
 
 const clubDefaultSetups = {
+  'la-serena': {
+    formationId: '3-4-3',
+    manager: 'Felipe Gutiérrez',
+    badge: 'Once oficial Fecha 24 · TNT Sports',
+    broadcastImg: '/assets/news-oct2026/la-serena-formacion-oct11.jpg',
+    playerIds: [
+      'la-serena-336564',
+      'la-serena-149759',
+      'la-serena-265862',
+      'la-serena-312363',
+      'la-serena-364139',
+      'la-serena-233905',
+      'la-serena-224122',
+      'la-serena-297770',
+      'la-serena-214400',
+      'la-serena-421428',
+      'la-serena-253929',
+    ],
+  },
   coquimbo: {
     formationId: '4-3-3',
     manager: 'Hernán Caputto',

@@ -1,5 +1,28 @@
 export const articles = [
   {
+    "id": "pizarra-serena-3-4-3-sausalito",
+    "clubIds": ["la-serena", "everton"],
+    "category": "Análisis Táctico",
+    "title": "Línea de tres en Sausalito: el 3–4–3 de Felipe Gutiérrez no alcanzó",
+    "excerpt": "La Serena salió con Tapia; Delgado, Alarcón y Rasso; Dinamarca, Mac Allister, Chamorro y Bruno Gutiérrez; Vargas, Figueroa y Marín. Chamorro y Marín marcaron, y Everton dio vuelta el partido con dos penales.",
+    "image": "/assets/news-oct2026/la-serena-formacion-oct11.jpg",
+    "credit": "Gráfico aportado de la transmisión TNT Sports · formación 3–4–3 de Deportes La Serena · Sausalito, 11/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "date": "13 OCT 2026",
+    "type": "Análisis",
+    "source": {
+      "label": "TNT Sports, Cooperativa, El Rancagüino y Diario El Día · fecha 24, 11/10/2026",
+      "url": "https://www.diarioeldia.cl/noticias/2026/10/11/153579-la-serena-cae-ante-everton-en-un-polemico-final-marcado-por-dos-penales"
+    },
+    "body": [
+      "Deportes La Serena visitó a Everton el domingo 11 de octubre, a las 12:30, en el Estadio Sausalito. Felipe Gutiérrez paró un 3–4–3. El gráfico de TNT Sports y los relatos de El Rancagüino y TyC Sports coinciden en el once y en el esquema. El partido terminó 2–3.",
+      "Bajo los tres palos estuvo José Ignacio Tapia, el 31. La línea de tres fue Rafael Delgado (33), Lucas Alarcón (5) e Ian Rasso (34). En la franja de cuatro jugaron Fernando Dinamarca (26), Francis Mac Allister (4), Felipe Chamorro (14) y Bruno Gutiérrez (21). Arriba, Jeisson Vargas (10), Gonzalo Figueroa (2) y Matías Marín (23).",
+      "El banco que mostró la transmisión fue Federico Lanzillotta, Sebastián Díaz, Alexander Oroz, Gonzalo Escalante, Ángelo Henríquez, Diego Rubio, Joaquín Gutiérrez, Joan Orellana y Matías Pinto.",
+      "Cooperativa consigna los goles así: Chamorro a los 10, Julián Alfaro a los 28, Marín a los 56, Braian Martínez de penal a los 78 y Alan Medina de penal a los 88. La Serena se puso en ventaja dos veces. Los dos tantos granates los hicieron jugadores de ese once inicial. Everton dio vuelta el marcador con Alfaro y con dos penales.",
+      "Después del pitazo, Gutiérrez dijo a Diario El Día que perder duele y que se queda con el compromiso del equipo durante los 90 minutos. Everton quedó cuarto, con 39 puntos. La Serena sigue undécima, con 30."
+    ]
+  },
+  {
     "id": "empate-limache-palestino-fecha24",
     "clubIds": ["deportes-limache", "palestino"],
     "category": "Liga de Primera",

@@ -1,6 +1,7 @@
 const primeraClubs = ['colo-colo', 'u-de-chile', 'u-catolica', 'everton', 'palestino', 'deportes-limache', 'huachipato', 'coquimbo', 'deportes-concepcion', 'nublense', 'la-serena', 'audax', 'ohiggins', 'cobresal', 'u-de-concepcion', 'la-calera'];
 
 export const newsFeed = [
+  {"id":"la-serena-3-4-3-sausalito-oct13","headline":"Gutiérrez paró un 3–4–3 y La Serena igual cayó 2–3 en Sausalito","summary":"Tapia; Delgado, Alarcón y Rasso; Dinamarca, Mac Allister, Chamorro y Bruno Gutiérrez; Vargas, Figueroa y Marín. Chamorro abrió al 10 y Marín puso el 2–1 al 56. Alfaro y dos penales dieron vuelta el partido.","source":"TNT Sports / Cooperativa","sourceUrl":"https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/los-resultados-de-la-fecha-24-de-la-liga-de-primera-2026/2026-10-10/130440.html","publishedAt":"2026-10-13T20:10:00-03:00","publishedLabel":"13 OCT 2026 · EL 3–4–3","topic":"Táctica y Análisis","clubIds":["la-serena","everton"],"image":"/assets/news-oct2026/la-serena-formacion-oct11.jpg","imageAlt":"Gráfico de TNT Sports con el 3-4-3 de Deportes La Serena ante Everton: Tapia, la línea de tres, cuatro volantes y Vargas, Figueroa y Marín","imageClubIds":["la-serena"]},
   {"id":"limache-palestino-sosa-gallegos-oct13","headline":"Sosa hizo dos y Pérez le negó el triplete: Limache y Palestino empataron 2–2","summary":"Cooperativa anota el doblete de Sosa al 45+2 y al 55. Gallegos igualó al 53 con un remate al ángulo y Ronnie Fernández, tras una asistencia de Jonathan Benítez, puso el 2–2 al 73. En el descuento, Zanahoria Pérez atajó un cabezazo de Sosa.","source":"TNT Sports / Cooperativa / En Cancha","sourceUrl":"https://www.encancha.cl/futbol-chileno/primera/2026/10/11/en-vivo-limache-vs-palestino-por-liga-de-primera-minuto-a-minuto-321495.html","publishedAt":"2026-10-13T19:40:00-03:00","publishedLabel":"13 OCT 2026 · EL 2–2","topic":"Liga de Primera","clubIds":["deportes-limache","palestino"],"image":"/assets/news-oct2026/lim-pal-final-oct11.jpg","imageAlt":"Cancha del Lucio Fariña con el marcador final de TNT Sports: Limache 2, Palestino 2","imageClubIds":["deportes-limache","palestino"]},
   {"id":"coquimbo-presion-johansen-vadala-oct13","headline":"Johansen, Vadalá y la presión alta armaron el 5–2 de Coquimbo","summary":"Caputto presionó la salida de Colo-Colo en tres cuartos. Johansen hizo dos, Vadalá marcó el tercero y asistió a Pratto, que entró y puso el quinto. Chandía anotó el cuarto. Correa y Vidal descontaron.","source":"TNT Sports / Cooperativa","sourceUrl":"https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/los-resultados-de-la-fecha-24-de-la-liga-de-primera-2026/2026-10-10/130440.html","publishedAt":"2026-10-13T13:20:00-03:00","publishedLabel":"13 OCT 2026 · EL 5–2","topic":"Táctica y Análisis","clubIds":["coquimbo","colo-colo"],"image":"/assets/news-oct2026/coq-cc-vadala-oct11.jpg","imageAlt":"Guido Vadalá, con la camiseta 10 de Coquimbo, en una jugada del 5-2 ante Colo-Colo marcada por TNT Sports","imageClubIds":["coquimbo"]},
   {"id":"ribera-deja-nublense-oct13","headline":"Ñublense desvincula a Juan José Ribera después del 0–6","summary":"El directorio cerró el ciclo del técnico y de su cuerpo técnico, Fernando Solís y Sergio Sobarzo. Sergio Gioino dijo que no se podía continuar así, tras la quinta derrota seguida.","source":"ESPN / RedGol","sourceUrl":"https://espndeportes.espn.com/futbol/chile/nota/_/id/17375360/presidente-de-nublense-y-salida-de-juan-jose-ribera-tras-caida-ante-universidad-de-chile","publishedAt":"2026-10-13T12:20:00-03:00","publishedLabel":"13 OCT 2026","topic":"Primer equipo","clubIds":["nublense"]},
@@ -322,12 +323,18 @@ export const newsFeed = [
   },
 ];
 
-export const feedUpdatedAt = '2026-10-13T19:45:00-03:00';
+export const feedUpdatedAt = '2026-10-13T20:15:00-03:00';
 
 // Cuando una nota cubre un partido entre dos clubes, la portada la cuenta desde
 // el equipo elegido. Así el radar no termina mostrando titulares escritos para la U
 // dentro de la experiencia de Colo-Colo, Everton u otro club.
 const teamNewsVariants = {
+  'la-serena-3-4-3-sausalito-oct13': {
+    everton: {
+      headline: 'Everton dio vuelta el 3–4–3 de La Serena con dos penales',
+      summary: 'Chamorro y Marín pusieron en ventaja a la visita. Alfaro empató al 28, Martínez marcó de penal al 78 y Medina cerró el 3–2 al 88. Los ruleteros quedaron cuartos, con 39 puntos.',
+    },
+  },
   'limache-palestino-sosa-gallegos-oct13': {
     palestino: {
       headline: 'Gallegos empató al ángulo y Ronnie Fernández selló el 2–2 en Quillota',

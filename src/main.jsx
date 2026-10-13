@@ -516,7 +516,7 @@ const clubDirectory = {
   nublense: { site: 'https://www.losdiablosrojos.cl/', fan: '' },
   'deportes-concepcion': { site: 'https://elconce.cl/', shop: 'https://elconce.cl/tienda-oficial/', fan: '' },
   'la-serena': { site: 'https://www.cdlaserena.cl/', fan: '' },
-  coquimbo: { site: 'https://coquimbounido.cl/', socials: [{ label: 'Instagram', url: 'https://www.instagram.com/coquimbounidooficial/' }], fan: '' },
+  coquimbo: { site: 'https://coquimbounido.cl/', socials: [{ label: 'Instagram', url: 'https://www.instagram.com/coquimbounidooficial/' }, { label: 'YouTube', url: 'https://www.youtube.com/@CoquimboUnidoOficial' }], fan: '' },
   audax: { site: 'https://audaxitaliano.cl/', fan: '' },
   huachipato: { site: 'https://cdhuachipato.cl/', fan: '' },
   ohiggins: { site: 'https://www.ohigginsfc.cl/', fan: '' },

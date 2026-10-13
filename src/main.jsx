@@ -1108,7 +1108,7 @@ function HomePage({ saved, onSave, favoriteTeam }) {
     : activeTeam.id === 'huachipato'
       ? {
           title: 'La pizarra del CAP: García salió 3–5–2 y ganó 2–0',
-          copy: 'Mella; Caroca, Vargas y Toro; Antiñirre, Sepúlveda, Altez, León y Briceño; Rodríguez y Ñúñez. Rodríguez abrió al 45+2. Sepúlveda cerró al 65.',
+          copy: 'Mella; Caroca, Vargas y Toro; Antiñirre, Sepúlveda, Altez, León y Briceño; Rodríguez y Ñúñez. En el compacto, Rodríguez abrió al 45+2 con una jugada individual y Sepúlveda cerró al 65 con una pelota viva dentro del área.',
           to: '/articulo/pizarra-huachipato-3-5-2-fecha24',
           cta: 'Ver el 3–5–2 acerero',
           image: '/assets/news-oct2026/huachipato-once-oct10.jpg',
@@ -1118,7 +1118,7 @@ function HomePage({ saved, onSave, favoriteTeam }) {
     : activeTeam.id === 'ohiggins'
       ? {
           title: 'La pizarra del CAP: Bovaglio salió 4–3–3 y cayó 0–2',
-          copy: 'Carabalí; Díaz, Garrido, Robledo y Faúndez; Pérez, Avilés y Toloza; Yáñez, Vecino y Bou. Rodríguez abrió al 45+2 y Sepúlveda cerró al 65.',
+          copy: 'Carabalí; Díaz, Garrido, Robledo y Faúndez; Pérez, Avilés y Toloza; Yáñez, Vecino y Bou. En el compacto, Rodríguez abrió al 45+2 con una jugada individual y Sepúlveda cerró al 65 con una pelota viva dentro del área.',
           to: '/articulo/pizarra-ohiggins-4-3-3-fecha24',
           cta: 'Ver el 4–3–3 de O’Higgins',
           image: '/assets/news-oct2026/ohiggins-once-oct10.jpg',

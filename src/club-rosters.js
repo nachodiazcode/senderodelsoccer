@@ -3499,7 +3499,8 @@ export const clubRosters = {
   },
   "palestino": {
     "season": 2026,
-    "reviewedAt": "2026-10-08",
+    "reviewedAt": "2026-10-14",
+    "manager": "Guillermo Farré",
     "source": "ESPN · plantel temporada 2026",
     "sourceUrl": "https://www.espn.cl/futbol/equipo/plantel/_/id/4422",
     "players": [
@@ -3682,7 +3683,7 @@ export const clubRosters = {
       },
       {
         "id": "palestino-147228",
-        "name": "Sebastian Gallegos",
+        "name": "Sebastián Gallegos",
         "short": "S. Gallegos",
         "role": "MED",
         "number": "18",
@@ -3728,11 +3729,11 @@ export const clubRosters = {
         "id": "palestino-335549",
         "name": "Marcelo Eggel",
         "short": "M. Eggel",
-        "role": "MED",
+        "role": "DEL",
         "number": "17",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 11/10/2026 lo pone arriba, con el 17. ESPN lo lista como volante",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/335549/marcelo-eggel"
       },
       {
@@ -3838,11 +3839,11 @@ export const clubRosters = {
         "id": "palestino-169730",
         "name": "Bryan Carrasco",
         "short": "B. Carrasco",
-        "role": "DEL",
+        "role": "DFC",
         "number": "7",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 11/10/2026 lo pone en la línea de cuatro, con el 7. ESPN lo lista como delantero",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/169730/bryan-carrasco"
       },
       {
@@ -3871,11 +3872,11 @@ export const clubRosters = {
         "id": "palestino-297128",
         "name": "Gonzalo Tapia",
         "short": "G. Tapia",
-        "role": "DEL",
+        "role": "MED",
         "number": "20",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 11/10/2026 lo pone en la franja de tres, con el 20. ESPN lo lista como delantero",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/297128/gonzalo-tapia"
       },
       {
@@ -3913,8 +3914,8 @@ export const clubRosters = {
       },
       {
         "id": "palestino-401113",
-        "name": "Ian Alegria",
-        "short": "I. Alegria",
+        "name": "Ian Alegría",
+        "short": "I. Alegría",
         "role": "DEL",
         "number": "30",
         "rating": 75,
@@ -6389,7 +6390,8 @@ export const clubRosters = {
   },
   "deportes-limache": {
     "season": 2026,
-    "reviewedAt": "2026-10-08",
+    "reviewedAt": "2026-10-14",
+    "manager": "Víctor Rivero",
     "source": "ESPN · plantel temporada 2026",
     "sourceUrl": "https://www.espn.cl/futbol/equipo/plantel/_/id/19195",
     "players": [
@@ -6417,8 +6419,8 @@ export const clubRosters = {
       },
       {
         "id": "deportes-limache-253932",
-        "name": "Matías Borquez",
-        "short": "M. Borquez",
+        "name": "Matías Bórquez",
+        "short": "M. Bórquez",
         "role": "POR",
         "number": "1",
         "rating": 75,
@@ -6461,13 +6463,13 @@ export const clubRosters = {
       },
       {
         "id": "deportes-limache-252099",
-        "name": "Augosto Aguirre",
+        "name": "Augusto Aguirre",
         "short": "A. Aguirre",
         "role": "DFC",
         "number": "2",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 11/10/2026 escribe Augusto. ESPN lo lista como Augosto",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/252099/augosto-aguirre"
       },
       {
@@ -6549,7 +6551,7 @@ export const clubRosters = {
       },
       {
         "id": "deportes-limache-153905",
-        "name": "Cesar Fuentes",
+        "name": "César Fuentes",
         "short": "C. Fuentes",
         "role": "MED",
         "number": "6",
@@ -6615,13 +6617,13 @@ export const clubRosters = {
       },
       {
         "id": "deportes-limache-302630",
-        "name": "Tiago Galletto",
-        "short": "T. Galletto",
+        "name": "Tiago López",
+        "short": "T. López",
         "role": "MED",
         "number": "27",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 11/10/2026 lo anota como Tiago López, con el 27. ESPN lo lista como Tiago Galletto",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/302630/tiago-galletto"
       },
       {
@@ -6705,11 +6707,11 @@ export const clubRosters = {
         "id": "deportes-limache-166678",
         "name": "Gonzalo Sosa",
         "short": "G. Sosa",
-        "role": "MED",
+        "role": "DEL",
         "number": "9",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 11/10/2026 lo pone de delantero, con el 9. ESPN lo lista como volante",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/166678/gonzalo-sosa"
       },
       {

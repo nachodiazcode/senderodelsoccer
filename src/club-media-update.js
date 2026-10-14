@@ -25,20 +25,20 @@ export const updatedClubMedia = {
     "sourceImageUrl": "/assets/news-oct2026/u-nublense-formacion-oct12.jpg"
   },
   "palestino": {
-    "image": "/assets/news-oct2026/lim-pal-gallegos-oct11.jpg",
-    "alt": "Gráfico de TNT Sports del remate de Sebastián Gallegos ante Deportes Limache: 23,5 metros y 78 km/h",
-    "caption": "FECHA 24 · EL GOL DE GALLEGOS",
+    "image": "/assets/news-oct2026/palestino-once-oct11.jpg",
+    "alt": "Grupo de Palestino con la camiseta rosada y el short blanco, reunido en el pasto. En una espalda se lee Gallegos y el 18",
+    "caption": "FECHA 24 · EL GRUPO DE ROSA",
     "credit": "Cuadro aportado de la transmisión TNT Sports · 11/10/2026",
     "creditUrl": "https://tntsports.cl/",
-    "sourceImageUrl": "/assets/news-oct2026/lim-pal-gallegos-oct11.jpg"
+    "sourceImageUrl": "/assets/news-oct2026/palestino-once-oct11.jpg"
   },
   "deportes-limache": {
-    "image": "/assets/news-oct2026/lim-pal-final-oct11.jpg",
-    "alt": "Cancha del Lucio Fariña al cierre del 2-2 entre Deportes Limache y Palestino",
-    "caption": "FECHA 24 · 2–2 CON PALESTINO",
+    "image": "/assets/news-oct2026/limache-once-oct11.jpg",
+    "alt": "Once de Deportes Limache con camiseta de franjas rojas y azules y Apuestas Royal, y el arquero de verde, posado en el pasto",
+    "caption": "FECHA 24 · EL ONCE EN QUILLOTA",
     "credit": "Cuadro aportado de la transmisión TNT Sports · 11/10/2026",
     "creditUrl": "https://tntsports.cl/",
-    "sourceImageUrl": "/assets/news-oct2026/lim-pal-final-oct11.jpg"
+    "sourceImageUrl": "/assets/news-oct2026/limache-once-oct11.jpg"
   },
   "la-serena": {
     "image": "/assets/news-oct2026/la-serena-once-oct11.jpg",

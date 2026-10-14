@@ -1,6 +1,8 @@
 const primeraClubs = ['colo-colo', 'u-de-chile', 'u-catolica', 'everton', 'palestino', 'deportes-limache', 'huachipato', 'coquimbo', 'deportes-concepcion', 'nublense', 'la-serena', 'audax', 'ohiggins', 'cobresal', 'u-de-concepcion', 'la-calera'];
 
 export const newsFeed = [
+  {"id":"limache-4-3-3-quillota-oct14","headline":"Rivero paró un 4–3–3 y el once posó en el pasto de Quillota","summary":"La foto deja a Limache con la camiseta de franjas rojas y azules y Apuestas Royal, y al arquero de verde. En los shorts se leen el 33, el 16 y el 9. El gráfico de Víctor Rivero es un 4–3–3. Cooperativa anota el doblete de Sosa al 45+2 y al 55. El final fue 2–2.","source":"TNT Sports / Cooperativa","sourceUrl":"https://elsenderodelsoccer.netlify.app/#/articulo/pizarra-limache-4-3-3-quillota","publishedAt":"2026-10-14T05:40:00-03:00","publishedLabel":"14 OCT 2026 · EL 4–3–3","topic":"Táctica y Análisis","clubIds":["deportes-limache","palestino"],"image":"/assets/news-oct2026/limache-once-oct11.jpg","imageAlt":"Once de Deportes Limache con camiseta de franjas rojas y azules y Apuestas Royal, y el arquero de verde, posado en el pasto","imageClubIds":["deportes-limache"]},
+  {"id":"palestino-4-3-3-quillota-oct14","headline":"Farré paró un 4–3–3 y el grupo de rosa se juntó en Quillota","summary":"En una espalda se lee Gallegos y el 18, y en otra, R. Fernández y el 9. En un short se ve el 20. El pecho trae Palestine. El gráfico de Guillermo Farré es un 4–3–3. Cooperativa anota el 1–1 de Gallegos al 53 y el 2–2 de Ronnie Fernández al 73.","source":"TNT Sports / Cooperativa","sourceUrl":"https://elsenderodelsoccer.netlify.app/#/articulo/pizarra-palestino-4-3-3-quillota","publishedAt":"2026-10-14T05:30:00-03:00","publishedLabel":"14 OCT 2026 · EL 4–3–3","topic":"Táctica y Análisis","clubIds":["palestino","deportes-limache"],"image":"/assets/news-oct2026/palestino-once-oct11.jpg","imageAlt":"Grupo de Palestino con camiseta rosada y short blanco, reunido en el pasto. En una espalda se lee Gallegos y el 18","imageClubIds":["palestino"]},
   {"id":"udec-tribuna-0-1-cobre-oct14","headline":"La tribuna amarilla se paró en el 0–1 de El Cobre","summary":"En una polera se lee Los del Foro y en otra camiseta, Histórica del Sur. El tablero marca CSL 0, UDC 1. Cooperativa anota el gol de Luis Rojas al 88. Pacheco empató al 90+3.","source":"TNT Sports / Cooperativa","sourceUrl":"https://elsenderodelsoccer.netlify.app/#/articulo/el-cobre-0-1-oct10","publishedAt":"2026-10-14T04:40:00-03:00","publishedLabel":"14 OCT 2026 · EL 0–1","topic":"Liga de Primera","clubIds":["u-de-concepcion","cobresal"],"image":"/assets/news-oct2026/udec-hinchada-0-1-oct10.jpg","imageAlt":"Hinchada de amarillo y azul en las graderías naranjas de El Cobre. El tablero de TNT Sports marca CSL 0, UDC 1","imageClubIds":["u-de-concepcion"]},
   {"id":"cobre-plano-0-1-oct14","headline":"El Cobre quedó en 0–1 antes del empate de Pacheco","summary":"El plano abierto muestra a la visita de amarillo y a Cobresal de blanco, con el tablero en CSL 0, UDC 1. Cooperativa anota el 0–1 de Luis Rojas al 88 y el empate de Pacheco al 90+3.","source":"TNT Sports / Cooperativa","sourceUrl":"https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/los-resultados-de-la-fecha-24-de-la-liga-de-primera-2026/2026-10-10/130440.html","publishedAt":"2026-10-14T04:30:00-03:00","publishedLabel":"14 OCT 2026 · EL 0–1","topic":"Liga de Primera","clubIds":["cobresal","u-de-concepcion"],"image":"/assets/news-oct2026/cobre-0-1-oct10.jpg","imageAlt":"Plano abierto del Estadio El Cobre con Universidad de Concepción de amarillo y Cobresal de blanco. El tablero marca CSL 0, UDC 1","imageClubIds":["cobresal"]},
   {"id":"cobresal-4-3-3-cobre-oct14","headline":"Huerta paró un 4–3–3 y Pacheco empató en el descuento de El Cobre","summary":"Olguín; Castillo, Sandoval, Tiznado y Pacheco; Villagrán, Fuentes y Yanis; Brea, Espinoza y Morales. Cooperativa anota el 0–1 de Luis Rojas al 88 y el empate de Pacheco al 90+3. Cobresal sigue 14°, con 25.","source":"TNT Sports / Cooperativa","sourceUrl":"https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/los-resultados-de-la-fecha-24-de-la-liga-de-primera-2026/2026-10-10/130440.html","publishedAt":"2026-10-14T03:30:00-03:00","publishedLabel":"14 OCT 2026 · EL 4–3–3","topic":"Táctica y Análisis","clubIds":["cobresal","u-de-concepcion"],"image":"/assets/news-oct2026/cobresal-once-oct10.jpg","imageAlt":"Grupo de Cobresal con camiseta de rayas rosas y blancas y Apuestas Royal en el pecho, y un arquero de gris, posado en el pasto","imageClubIds":["cobresal"]},
@@ -338,12 +340,24 @@ export const newsFeed = [
   },
 ];
 
-export const feedUpdatedAt = '2026-10-14T04:50:00-03:00';
+export const feedUpdatedAt = '2026-10-14T05:50:00-03:00';
 
 // Cuando una nota cubre un partido entre dos clubes, la portada la cuenta desde
 // el equipo elegido. Así el radar no termina mostrando titulares escritos para la U
 // dentro de la experiencia de Colo-Colo, Everton u otro club.
 const teamNewsVariants = {
+  'limache-4-3-3-quillota-oct14': {
+    palestino: {
+      headline: 'Palestino le empató 2–2 el 4–3–3 de Rivero',
+      summary: 'Gallegos igualó al 53 y Ronnie Fernández puso el 2–2 al 73. Sosa había hecho dos, al 45+2 y al 55. Farré opuso otro 4–3–3. Palestino sigue quinto, con 37.',
+    },
+  },
+  'palestino-4-3-3-quillota-oct14': {
+    'deportes-limache': {
+      headline: 'Limache empató 2–2 ante el 4–3–3 de Farré',
+      summary: 'Sosa hizo dos, al 45+2 y al 55. Gallegos igualó al 53 y Ronnie Fernández cerró al 73. Rivero había salido con otro 4–3–3. Limache sigue sexto, con 34.',
+    },
+  },
   'udec-tribuna-0-1-cobre-oct14': {
     cobresal: {
       headline: 'Cobresal se quedó 0–1 y Pacheco empató al 90+3',

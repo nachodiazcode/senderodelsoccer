@@ -1,5 +1,52 @@
 export const articles = [
   {
+    "id": "pizarra-limache-4-3-3-quillota",
+    "clubIds": ["deportes-limache", "palestino"],
+    "category": "Análisis Táctico",
+    "title": "Rivero paró un 4–3–3 y Sosa hizo dos en el 2–2 de Quillota",
+    "excerpt": "Víctor Rivero salió con Castro, Sosa y Álvarez arriba. Cooperativa anota el doblete de Sosa al 45+2 y al 55. El partido terminó 2–2.",
+    "image": "/assets/news-oct2026/limache-formacion-oct11.jpg",
+    "credit": "Gráfico aportado de la transmisión TNT Sports · formación 4–3–3 de Deportes Limache · Lucio Fariña, 11/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "date": "14 OCT 2026",
+    "type": "Análisis",
+    "source": {
+      "label": "TNT Sports y Cooperativa · fecha 24, 11/10/2026",
+      "url": "https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/los-resultados-de-la-fecha-24-de-la-liga-de-primera-2026/2026-10-10/130440.html"
+    },
+    "body": [
+      "Deportes Limache recibió a Palestino el domingo 11 de octubre, a las 20:00, en el Estadio Bicentenario Lucio Fariña Fernández, en Quillota. Víctor Rivero paró un 4–3–3. El gráfico de la transmisión de TNT Sports es la fuente del once y del esquema. El partido terminó 2–2.",
+      "Bajo los tres palos estuvo Claudio González, el 17. La línea de cuatro, en el orden impreso, fue Javier Rojas (11), Alfonso Parot (24), Augusto Aguirre (2) y Dylan Escobar (33). El gráfico escribe Augusto. El plantel de ESPN traía Augosto. La franja de tres no sale en una sola altura: Jean Meneses (16) va más arriba, y César Fuentes (6) y Tiago López (27) más abajo. El gráfico escribe César y Tiago López. El plantel lista a Cesar Fuentes y a Tiago Galletto, con el mismo 27. Arriba quedaron Daniel Castro (19), Gonzalo Sosa (9) y Vicente Álvarez (15). Sosa va más alto, dentro del arco del gráfico. El plantel anota a Sosa como volante.",
+      "El banco que mostró la transmisión fue Matías Bórquez, Benjamín Molina, Axel Alfonzo, Carlos Morales, Leonardo Valencia, Hugo Martínez, Flavio Moya, Marcos Arturia y Vicente Cárcamo. El gráfico escribe Bórquez y Alfonzo. El plantel traía Borquez.",
+      "La foto del once, en el pasto, muestra la camiseta de franjas rojas y azules con Apuestas Royal y al arquero de verde. En los shorts se leen el 33, el 16 y el 9. El gráfico anota a Dylan Escobar con el 33, a Jean Meneses con el 16 y a Gonzalo Sosa con el 9. Esta nota no le asigna esos dorsales a una cara.",
+      "Enfrente, Guillermo Farré paró otro 4–3–3. Ese gráfico deja a César Munder, Ronnie Fernández y Marcelo Eggel arriba, y a Sebastián Pérez bajo los tres palos.",
+      "El minuto de esta redacción sigue a la planilla de resultados de Cooperativa: Gonzalo Sosa al 45+2 y al 55, Sebastián Gallegos al 53 y Ronnie Fernández al 73. El árbitro fue Francisco Gilabert. Limache sigue sexto, con 34. Palestino sigue quinto, con 37. Esta nota no publica los minutos de los cambios."
+    ]
+  },
+  {
+    "id": "pizarra-palestino-4-3-3-quillota",
+    "clubIds": ["palestino", "deportes-limache"],
+    "category": "Análisis Táctico",
+    "title": "Farré paró un 4–3–3 y el grupo de rosa empató 2–2 en Quillota",
+    "excerpt": "Guillermo Farré salió con Munder, Ronnie Fernández y Eggel arriba. Cooperativa anota el 1–1 de Gallegos al 53 y el 2–2 de Ronnie al 73.",
+    "image": "/assets/news-oct2026/palestino-formacion-oct11.jpg",
+    "credit": "Gráfico aportado de la transmisión TNT Sports · formación 4–3–3 de Palestino · Lucio Fariña, 11/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "date": "14 OCT 2026",
+    "type": "Análisis",
+    "source": {
+      "label": "TNT Sports y Cooperativa · fecha 24, 11/10/2026",
+      "url": "https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/los-resultados-de-la-fecha-24-de-la-liga-de-primera-2026/2026-10-10/130440.html"
+    },
+    "body": [
+      "Palestino visitó a Deportes Limache el domingo 11 de octubre, a las 20:00, en el Estadio Bicentenario Lucio Fariña Fernández, en Quillota. Guillermo Farré paró un 4–3–3. El gráfico de TNT Sports es la fuente del once y del esquema. El partido terminó 2–2.",
+      "Bajo los tres palos estuvo Sebastián Pérez, el 25. La línea de cuatro, en el orden impreso, fue Dilan Zúñiga (28), Enzo Roco (3), Vicente Espinoza (2) y Bryan Carrasco (7). El gráfico escribe Dilan Zúñiga y, en la franja de tres, Dylan Glaby. El plantel anota a Carrasco como delantero. La franja de tres no sale en una sola altura: Gonzalo Tapia (20) va más arriba, y Dylan Glaby (5) y Sebastián Gallegos (18) más abajo. El plantel anota a Tapia como delantero y a Marcelo Eggel como volante. Arriba quedaron César Munder (27), Ronnie Fernández (9) y Marcelo Eggel (17). Ronnie va más alto, dentro del arco del gráfico.",
+      "El banco que mostró la transmisión fue Sebastián Salas, Antonio Ceza, Nicolás Meza, Jonathan Benítez, Francisco Montes, José Bizama, Martín Araya, Jason León e Ian Alegría. El gráfico escribe Nicolás Meza e Ian Alegría. El plantel lista a Nicolás Alonso Meza Muñoz y traía Ian Alegria. Jonathan Benítez sale en ese banco. La asistencia del 2–2 que esta redacción ya publicó es la suya, la del 73 de Ronnie Fernández. Esta nota no dice que haya salido de inicio.",
+      "La foto del grupo muestra la camiseta rosada, el short blanco y las medias con franja verde y roja. El arquero, detrás, va de amarillo. En una espalda se lee Gallegos y el 18, y en otra, R. Fernández y el 9. En un short se ve el 20. El pecho trae Palestine. El gráfico anota a Sebastián Gallegos con el 18, a Ronnie Fernández con el 9 y a Gonzalo Tapia con el 20. Esta nota no le asigna el 20 a una cara. El cuadro no alcanza para inventarle una campaña a esa camiseta.",
+      "El minuto de esta redacción sigue a la planilla de resultados de Cooperativa: Gonzalo Sosa al 45+2 y al 55, Sebastián Gallegos al 53 y Ronnie Fernández al 73. El árbitro fue Francisco Gilabert. Palestino sigue quinto, con 37. Limache sigue sexto, con 34. Esta nota no publica los minutos de los cambios."
+    ]
+  },
+  {
     "id": "el-cobre-0-1-oct10",
     "clubIds": ["u-de-concepcion", "cobresal"],
     "category": "Liga de Primera",

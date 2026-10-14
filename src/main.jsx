@@ -1078,14 +1078,24 @@ function HomePage({ saved, onSave, favoriteTeam }) {
           alt: 'Once de Everton con la camiseta rosada, formado en el pasto de Sausalito',
           caption: 'Cuadro de la transmisión TNT Sports · 11/10/2026',
         }
-    : activeTeam.id === 'deportes-limache' || activeTeam.id === 'palestino'
+    : activeTeam.id === 'deportes-limache'
       ? {
-          title: 'En Quillota se repartieron los puntos: Limache 2 – 2 Palestino',
-          copy: 'Sosa hizo dos. Gallegos empató al ángulo y Ronnie Fernández, con asistencia de Benítez, puso el 2–2. En el descuento, Zanahoria Pérez le negó el triplete a Sosa.',
-          to: '/articulo/empate-limache-palestino-fecha24',
-          cta: 'Leer la crónica del 2–2',
-          image: activeTeam.id === 'palestino' ? '/assets/news-oct2026/lim-pal-gallegos-oct11.jpg' : '/assets/news-oct2026/lim-pal-final-oct11.jpg',
-          alt: activeTeam.id === 'palestino' ? 'Gráfico de TNT Sports del remate de Sebastián Gallegos: 23,5 metros y 78 km/h' : 'Cancha del Lucio Fariña con el marcador final Limache 2, Palestino 2',
+          title: 'La pizarra de Quillota: Rivero salió 4–3–3 y empató 2–2',
+          copy: 'González; Rojas, Parot, Aguirre y Escobar; Fuentes, Meneses y López; Castro, Sosa y Álvarez. Sosa hizo dos, al 45+2 y al 55. Gallegos igualó al 53 y Ronnie Fernández puso el 2–2 al 73.',
+          to: '/articulo/pizarra-limache-4-3-3-quillota',
+          cta: 'Ver el 4–3–3 de Limache',
+          image: '/assets/news-oct2026/limache-once-oct11.jpg',
+          alt: 'Once de Deportes Limache con camiseta de franjas rojas y azules y el arquero de verde, posado en el pasto',
+          caption: 'Cuadro de la transmisión TNT Sports · 11/10/2026',
+        }
+    : activeTeam.id === 'palestino'
+      ? {
+          title: 'La pizarra de Quillota: Farré salió 4–3–3 y empató 2–2',
+          copy: 'Pérez; Zúñiga, Roco, Espinoza y Carrasco; Glaby, Tapia y Gallegos; Munder, Ronnie Fernández y Eggel. Sosa hizo dos. Gallegos igualó al 53 y Ronnie puso el 2–2 al 73.',
+          to: '/articulo/pizarra-palestino-4-3-3-quillota',
+          cta: 'Ver el 4–3–3 árabe',
+          image: '/assets/news-oct2026/palestino-once-oct11.jpg',
+          alt: 'Grupo de Palestino con camiseta rosada y short blanco, reunido en el pasto. En una espalda se lee Gallegos',
           caption: 'Cuadro de la transmisión TNT Sports · 11/10/2026',
         }
     : activeTeam.id === 'deportes-concepcion'
@@ -1542,6 +1552,44 @@ const clubDefaultSetups = {
       'u-de-concepcion-364345',
       'u-de-concepcion-155913',
       'u-de-concepcion-320534',
+    ],
+  },
+  'deportes-limache': {
+    formationId: '4-3-3',
+    manager: 'Víctor Rivero',
+    badge: 'Once oficial Fecha 24 · TNT Sports',
+    broadcastImg: '/assets/news-oct2026/limache-formacion-oct11.jpg',
+    playerIds: [
+      'deportes-limache-50905',
+      'deportes-limache-402352',
+      'deportes-limache-103425',
+      'deportes-limache-252099',
+      'deportes-limache-289129',
+      'deportes-limache-153905',
+      'deportes-limache-206320',
+      'deportes-limache-302630',
+      'deportes-limache-257627',
+      'deportes-limache-166678',
+      'deportes-limache-375323',
+    ],
+  },
+  palestino: {
+    formationId: '4-3-3',
+    manager: 'Guillermo Farré',
+    badge: 'Once oficial Fecha 24 · TNT Sports',
+    broadcastImg: '/assets/news-oct2026/palestino-formacion-oct11.jpg',
+    playerIds: [
+      'palestino-99271',
+      'palestino-191014',
+      'palestino-144559',
+      'palestino-357695',
+      'palestino-169730',
+      'palestino-287650',
+      'palestino-297128',
+      'palestino-147228',
+      'palestino-272522',
+      'palestino-144792',
+      'palestino-335549',
     ],
   },
 };

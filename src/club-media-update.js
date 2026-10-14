@@ -1,4 +1,4 @@
-// Portadas de club al 14 de octubre de 2026. La U es del 6–0 en El Teniente. Coquimbo, Limache, Palestino, Everton, La Serena, Deportes Concepción, Unión La Calera, Huachipato y O’Higgins usan cuadros de la fecha 24. Colo-Colo usa la foto aportada del grupo albo, sin fecha de partido. El resto conserva la foto de archivo del 8 de octubre, con su fuente.
+// Portadas de club al 14 de octubre de 2026. La U es del 6–0 en El Teniente. Coquimbo, Limache, Palestino, Everton, La Serena, Deportes Concepción, Unión La Calera, Huachipato, O’Higgins, Cobresal y Universidad de Concepción usan cuadros de la fecha 24. Colo-Colo usa la foto aportada del grupo albo, sin fecha de partido. El resto conserva la foto de archivo del 8 de octubre, con su fuente.
 export const updatedClubMedia = {
   "everton": {
     "image": "/assets/news-oct2026/everton-once-oct11.jpg",
@@ -86,6 +86,22 @@ export const updatedClubMedia = {
     "caption": "EL GRUPO ALBO",
     "credit": "Foto aportada a El Sendero del Soccer",
     "sourceImageUrl": "/assets/news-oct2026/colo-colo-once-aportada.jpg"
+  },
+  "cobresal": {
+    "image": "/assets/news-oct2026/cobresal-once-oct10.jpg",
+    "alt": "Grupo de Cobresal con camiseta de rayas rosas y blancas y Apuestas Royal en el pecho, y un arquero de gris, posado en el pasto",
+    "caption": "FECHA 24 · EL GRUPO DE ROSA Y BLANCO",
+    "credit": "Cuadro aportado de la transmisión TNT Sports · 10/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "sourceImageUrl": "/assets/news-oct2026/cobresal-once-oct10.jpg"
+  },
+  "u-de-concepcion": {
+    "image": "/assets/news-oct2026/cobre-cancha-oct10.jpg",
+    "alt": "Plano abierto del Estadio El Cobre con Cobresal de blanco y Universidad de Concepción de amarillo. El tablero marca CSL 0, UDC 0",
+    "caption": "FECHA 24 · EL COBRE",
+    "credit": "Cuadro aportado de la transmisión TNT Sports · 10/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "sourceImageUrl": "/assets/news-oct2026/cobre-cancha-oct10.jpg"
   },
   "deportes-concepcion": {
     "image": "/assets/news-oct2026/concepcion-hinchada-oct11.jpg",

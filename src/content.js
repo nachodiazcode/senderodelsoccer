@@ -1,5 +1,74 @@
 export const articles = [
   {
+    "id": "pizarra-cobresal-4-3-3-cobre",
+    "clubIds": ["cobresal", "u-de-concepcion"],
+    "category": "Análisis Táctico",
+    "title": "Huerta paró un 4–3–3 y Pacheco empató en el descuento de El Cobre",
+    "excerpt": "Gustavo Huerta salió con Brea, Espinoza y Morales arriba. Cooperativa anota el 0–1 de Luis Rojas al 88 y el empate de Guillermo Pacheco al 90+3. Cobresal sigue 14°, con 25.",
+    "image": "/assets/news-oct2026/cobresal-formacion-oct10.jpg",
+    "credit": "Gráfico aportado de la transmisión TNT Sports · formación 4–3–3 de Cobresal · Estadio El Cobre, 10/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "date": "14 OCT 2026",
+    "type": "Análisis",
+    "source": {
+      "label": "TNT Sports, Cooperativa, TyC Sports y La Nación · fecha 24, 10/10/2026",
+      "url": "https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/los-resultados-de-la-fecha-24-de-la-liga-de-primera-2026/2026-10-10/130440.html"
+    },
+    "body": [
+      "Cobresal recibió a Universidad de Concepción el sábado 10 de octubre, a las 15:00, en el Estadio El Cobre de El Salvador. Gustavo Huerta paró un 4–3–3. El gráfico de la transmisión de TNT Sports es la fuente del once y del esquema. Transfermarkt lo dibuja como un 4–2–3–1. Aquí manda el gráfico. TyC Sports nombra a los mismos once, en otro orden interno. El partido terminó 1–1.",
+      "Bajo los tres palos estuvo Matías Olguín, el 36. El plantel de ESPN lo anota como defensor. La línea de cuatro, en el orden impreso, fue Antonio Castillo (15), Rodrigo Sandoval (4), José Tiznado (20) y Guillermo Pacheco (23). La franja de tres no sale en una sola altura: Felipe Villagrán (38) y César Yanis (7) van más arriba, y Juan Fuentes (17) más abajo, al centro. El gráfico escribe Juan Fuentes. El plantel lista a Juan Eduardo Fuentes. El plantel anota a Yanis como delantero. Arriba quedaron Julián Brea (11), Martín Espinoza (37) y Janpol Morales (39). Espinoza va más alto, dentro del arco del gráfico. El plantel anota a Morales como volante. TyC le agrega Pino al apellido de Espinoza. El gráfico imprime Martín Espinoza.",
+      "El banco que mostró la transmisión fue Alejandro Santander, Benjamín Villarroel, Esteban Valencia, Steffan Pino, Benjamín Valenzuela, Renato Huerta, Aaron Astudillo, Franco Frías y Víctor Campos. El gráfico escribe Steffan, Astudillo, Frías y Víctor. El plantel de ESPN traía Stefan, Astullido, Franco Farías y Victor.",
+      "Enfrente, Cristián Muñoz paró otro 4–3–3. Ese gráfico deja a Tomás Roco, Cecilio Waterman y Harol Salgado arriba, y a Jorge Broun bajo los tres palos.",
+      "El minuto de esta redacción sigue a la planilla de resultados de Cooperativa: Luis Rojas al 88 y Guillermo Pacheco al 90+3. La crónica de Cooperativa de ese partido mantiene a Rojas en el 88, tras una habilitación de Iam González, y corre el empate al 90+5: un zurdazo de Pacheco después de un córner. La Nación escribe ese empate a los 95 y también le apunta la asistencia del 0–1 a Iam González. El árbitro, según La Nación, fue Gastón Philippe. Pacheco está en el once del gráfico. Rojas e Iam González salen en el banco del gráfico de la UdeC. La Nación anota, además, una roja a Rodrigo Sandoval a los 61, por conducta violenta. Esta nota no publica el resto de las tarjetas ni los minutos de los cambios.",
+      "Cobresal quedó 14°, con 25 puntos. Universidad de Concepción sigue 15ª, con 23, en zona de descenso. En Cancha escribió 26 y 24. En la tabla de esta redacción siguen 25 y 23. El Mostrador ya había anotado que un triunfo penquista lo sacaba de esa zona."
+    ]
+  },
+  {
+    "id": "pizarra-udec-4-3-3-cobre",
+    "clubIds": ["u-de-concepcion", "cobresal"],
+    "category": "Análisis Táctico",
+    "title": "Muñoz paró un 4–3–3 y la UdeC se quedó en 23, en la zona roja",
+    "excerpt": "Cristián Muñoz salió con Roco, Waterman y Salgado arriba. Rojas, que el gráfico deja en el banco, adelantó al 88. Pacheco empató al 90+3. La UdeC sigue 15ª.",
+    "image": "/assets/news-oct2026/udec-formacion-oct10.jpg",
+    "credit": "Gráfico aportado de la transmisión TNT Sports · formación 4–3–3 de Universidad de Concepción · Estadio El Cobre, 10/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "date": "14 OCT 2026",
+    "type": "Análisis",
+    "source": {
+      "label": "TNT Sports, Cooperativa, TyC Sports y La Nación · fecha 24, 10/10/2026",
+      "url": "https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/cobresal-se-mantuvo-fuera-de-zona-de-descenso-tras-agonico-empate-con-la/2026-10-10/170922.html"
+    },
+    "body": [
+      "Universidad de Concepción visitó a Cobresal el sábado 10 de octubre, a las 15:00, en el Estadio El Cobre de El Salvador. Cristián Muñoz paró un 4–3–3. El gráfico de TNT Sports es la fuente del once y del esquema. Transfermarkt lo describe como un 4–1–4–1. Aquí manda el gráfico. TyC Sports nombra a los mismos once. El partido terminó 1–1.",
+      "Bajo los tres palos estuvo Jorge Broun, el 1. La línea de cuatro, en el orden impreso, fue Yerco Oyanedel (15), Moisés González (17), Miguel Barbieri (3) y Benjamín Sáez (32). El gráfico escribe Yerco. El plantel lista a Yerko Oyanedel. El gráfico imprime Moisés González. El plantel de ESPN lo traía como Moises Torres, con el 17. TyC escribe Miguel Ángel Barbieri y Harold Salgado. El gráfico imprime Miguel Barbieri y Harol Salgado. La franja de tres no sale en una sola altura: Jeison Fuentealba (10) va más arriba, y Facundo Mater (8) y Bryan Ogaz (16) más abajo. Arriba quedaron Tomás Roco (26), Cecilio Waterman (18) y Harol Salgado (25). Waterman va más alto, dentro del arco del gráfico.",
+      "El banco que mostró la transmisión fue José Tomás Sanhueza, Esteban Páez, Iam González, Antonio Díaz, Luis Rojas, Jorge Espejo, Rogelio Funes Mori, Diego Sabando y Francisco Herrera. El gráfico escribe José Tomás. El plantel abrevia a José Sanhueza y, en el 2, traía solo el apellido Páez. El plantel anota a Francisco Herrera como arquero.",
+      "El minuto de esta redacción sigue a la planilla de resultados de Cooperativa: Luis Rojas al 88 y Guillermo Pacheco, de Cobresal, al 90+3. La crónica de Cooperativa mantiene el 88, con una habilitación de Iam González, y sitúa el empate al 90+5, un zurdazo de Pacheco tras un córner. La Nación escribe el empate a los 95. Rojas e Iam González están en el banco de este gráfico, no en el once. La Nación anota una roja de Cobresal, la de Rodrigo Sandoval, a los 61. Esta nota no publica las otras tarjetas ni los minutos de los cambios. El árbitro fue Gastón Philippe, según La Nación.",
+      "La UdeC sigue 15ª, con 23 puntos y diferencia de −22, en zona de descenso. Cobresal quedó 14°, con 25. En Cancha subió esas cifras a 24 y 26. En la tabla de esta redacción no. El Mostrador anotó que un triunfo del campanil lo sacaba de la zona roja."
+    ]
+  },
+  {
+    "id": "el-cobre-hinchada-rosa-oct10",
+    "clubIds": ["cobresal"],
+    "category": "Liga de Primera",
+    "title": "En El Cobre se vio la tribuna naranja y al grupo de rosa y blanco",
+    "excerpt": "La hinchada agitó banderas naranjas. En una espalda se lee Cocho Yerko y el 53. El replay también muestra al grupo con la camiseta rosa y blanca de Apuestas Royal, y un plano con el tablero en 0–0.",
+    "image": "/assets/news-oct2026/cobresal-hinchada-oct10.jpg",
+    "credit": "Cuadro aportado de la transmisión TNT Sports · hinchada de Cobresal · Estadio El Cobre, 10/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "date": "14 OCT 2026",
+    "type": "Crónica de la Fecha",
+    "source": {
+      "label": "TNT Sports · fecha 24, 10/10/2026",
+      "url": "https://tntsports.cl/"
+    },
+    "body": [
+      "El replay de TNT Sports del 1–1 entre Cobresal y Universidad de Concepción, jugado el sábado 10 de octubre en el Estadio El Cobre, deja varios planos aparte de las pizarras.",
+      "En la tribuna se agitan banderas naranjas, verdes y blancas. En la espalda de una camiseta blanca se lee Cocho Yerko y, debajo, el 53. En la manga se alcanza a leer Rodas. El plano no alcanza para ponerle nombre a esa persona.",
+      "En el césped, el grupo posa con una camiseta de rayas rosas y blancas. En el pecho se lee Apuestas Royal. Uno va de arquero, de gris. El cuadro no alcanza para asignar un dorsal. Tampoco alcanza para describir una campaña más allá de lo que está impreso.",
+      "En la banda, con chaqueta naranja y negra y una gorra oscura, aparece el técnico que el gráfico nombra Gustavo Huerta. El tablero de ese plano marca CSL 0, UDC 0. Otro cuadro, más abierto, muestra el mismo 0–0, con la visita de amarillo y Cobresal de blanco, delante de los globos de Betano, Codelco, Unimarc, Grupo Avanza y TEC. En un lienzo se lee Hazte socio y socia. Cooperativa dice que el primer tiempo terminó sin goles. El resultado final de esta redacción sigue en 1–1."
+    ]
+  },
+  {
     "id": "colo-colo-once-aportada",
     "clubIds": ["colo-colo"],
     "category": "Primer equipo",

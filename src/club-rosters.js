@@ -1340,7 +1340,8 @@ export const clubRosters = {
   },
   "cobresal": {
     "season": 2026,
-    "reviewedAt": "2026-10-08",
+    "reviewedAt": "2026-10-14",
+    "manager": "Gustavo Huerta",
     "source": "ESPN · plantel temporada 2026",
     "sourceUrl": "https://www.espn.cl/futbol/equipo/plantel/_/id/4133",
     "players": [
@@ -1348,11 +1349,11 @@ export const clubRosters = {
         "id": "cobresal-289049",
         "name": "Matías Olguín",
         "short": "M. Olguín",
-        "role": "DFC",
+        "role": "POR",
         "number": "36",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 10/10/2026 lo pone bajo los tres palos. ESPN lo lista como defensor",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/289049/matias-olguin"
       },
       {
@@ -1423,7 +1424,7 @@ export const clubRosters = {
       },
       {
         "id": "cobresal-215531",
-        "name": "Victor Campos",
+        "name": "Víctor Campos",
         "short": "V. Campos",
         "role": "DFC",
         "number": "43",
@@ -1478,13 +1479,13 @@ export const clubRosters = {
       },
       {
         "id": "cobresal-301762",
-        "name": "Aaron Astullido",
-        "short": "A. Astullido",
+        "name": "Aaron Astudillo",
+        "short": "A. Astudillo",
         "role": "DFC",
         "number": "22",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 10/10/2026 escribe Astudillo. ESPN lo lista como Astullido",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/301762/aaron-astullido"
       },
       {
@@ -1568,11 +1569,11 @@ export const clubRosters = {
         "id": "cobresal-268764",
         "name": "Janpol Morales",
         "short": "J. Morales",
-        "role": "MED",
+        "role": "DEL",
         "number": "39",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 10/10/2026 lo imprime en la línea de tres de arriba. ESPN lo lista como volante",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/268764/janpol-morales"
       },
       {
@@ -1610,7 +1611,7 @@ export const clubRosters = {
       },
       {
         "id": "cobresal-394551",
-        "name": "Benjamin Valenzuela",
+        "name": "Benjamín Valenzuela",
         "short": "B. Valenzuela",
         "role": "MED",
         "number": "13",
@@ -1687,13 +1688,13 @@ export const clubRosters = {
       },
       {
         "id": "cobresal-272821",
-        "name": "Stefan Pino",
+        "name": "Steffan Pino",
         "short": "S. Pino",
         "role": "DEL",
         "number": "8",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 10/10/2026 escribe Steffan. ESPN lo lista como Stefan",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/272821/stefan-pino"
       },
       {
@@ -1711,22 +1712,22 @@ export const clubRosters = {
         "id": "cobresal-303538",
         "name": "César Yanis",
         "short": "C. Yanis",
-        "role": "DEL",
+        "role": "MED",
         "number": "7",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 10/10/2026 lo imprime entre los tres volantes. ESPN lo lista como delantero",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/303538/cesar-yanis"
       },
       {
         "id": "cobresal-309472",
-        "name": "Franco Farías",
-        "short": "F. Farías",
+        "name": "Franco Frías",
+        "short": "F. Frías",
         "role": "DEL",
         "number": "32",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 10/10/2026 escribe Franco Frías. ESPN lo lista como Franco Farías",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/309472/franco-farias"
       },
       {
@@ -3947,7 +3948,8 @@ export const clubRosters = {
   },
   "u-de-concepcion": {
     "season": 2026,
-    "reviewedAt": "2026-10-08",
+    "reviewedAt": "2026-10-14",
+    "manager": "Cristián Muñoz",
     "source": "ESPN · plantel temporada 2026",
     "sourceUrl": "https://www.espn.cl/futbol/equipo/plantel/_/id/5362",
     "players": [
@@ -3964,13 +3966,13 @@ export const clubRosters = {
       },
       {
         "id": "u-de-concepcion-286861",
-        "name": "Jose Sanhueza",
+        "name": "José Tomás Sanhueza",
         "short": "J. Sanhueza",
         "role": "POR",
         "number": "13",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 10/10/2026 escribe José Tomás Sanhueza. ESPN lo lista como Jose Sanhueza",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/286861/jose-sanhueza"
       },
       {
@@ -4030,13 +4032,13 @@ export const clubRosters = {
       },
       {
         "id": "u-de-concepcion-256113",
-        "name": "Moises Torres",
-        "short": "M. Torres",
+        "name": "Moisés González",
+        "short": "M. González",
         "role": "DFC",
         "number": "17",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 10/10/2026 imprime Moisés González, el 17. ESPN lo lista como Moises Torres",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/256113/moises-torres"
       },
       {
@@ -4184,13 +4186,13 @@ export const clubRosters = {
       },
       {
         "id": "u-de-concepcion-399488",
-        "name": "Páez",
-        "short": "P. Páez",
+        "name": "Esteban Páez",
+        "short": "E. Páez",
         "role": "MED",
         "number": "2",
         "rating": 75,
         "points": 75,
-        "note": "Plantel 2026",
+        "note": "El gráfico de TNT del 10/10/2026 escribe Esteban Páez. ESPN lo lista solo como Páez",
         "sourceUrl": "https://www.espn.com/soccer/player/_/id/399488/paez"
       },
       {

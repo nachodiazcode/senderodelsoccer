@@ -1128,6 +1128,26 @@ function HomePage({ saved, onSave, favoriteTeam }) {
           alt: 'Once de O’Higgins con camiseta amarilla y negra y el arquero de rojo, formado en el pasto',
           caption: 'Cuadro de la transmisión TNT Sports · 10/10/2026',
         }
+    : activeTeam.id === 'cobresal'
+      ? {
+          title: 'La pizarra de El Cobre: Huerta salió 4–3–3 y empató 1–1',
+          copy: 'Olguín; Castillo, Sandoval, Tiznado y Pacheco; Villagrán, Fuentes y Yanis; Brea, Espinoza y Morales. Cooperativa anota el 0–1 de Luis Rojas al 88 y el empate de Pacheco al 90+3. Cobresal sigue 14°, con 25.',
+          to: '/articulo/pizarra-cobresal-4-3-3-cobre',
+          cta: 'Ver el 4–3–3 minero',
+          image: '/assets/news-oct2026/cobresal-once-oct10.jpg',
+          alt: 'Grupo de Cobresal con camiseta de rayas rosas y blancas y el arquero de gris, posado en el pasto',
+          caption: 'Cuadro de la transmisión TNT Sports · 10/10/2026',
+        }
+    : activeTeam.id === 'u-de-concepcion'
+      ? {
+          title: 'La pizarra de El Cobre: Muñoz salió 4–3–3 y se quedó en 23',
+          copy: 'Broun; Oyanedel, González, Barbieri y Sáez; Mater, Fuentealba y Ogaz; Roco, Waterman y Salgado. Rojas, que el gráfico deja en el banco, adelantó al 88. Pacheco empató al 90+3. La UdeC sigue 15ª, en zona de descenso.',
+          to: '/articulo/pizarra-udec-4-3-3-cobre',
+          cta: 'Ver el 4–3–3 del campanil',
+          image: '/assets/news-oct2026/cobre-cancha-oct10.jpg',
+          alt: 'Plano abierto del Estadio El Cobre con el tablero en CSL 0, UDC 0',
+          caption: 'Cuadro de la transmisión TNT Sports · 10/10/2026',
+        }
       : {
           title: 'El golpe del campeonato: Coquimbo 5 – 2 Colo-Colo',
           copy: 'Coquimbo goleó 5–2 al líder en el puerto y la U cerró el lunes con un 6–0 a Ñublense. Colo-Colo sigue primero con 54 puntos, ahora a nueve de los azules. La UC–Audax sigue suspendido.',
@@ -1484,6 +1504,44 @@ const clubDefaultSetups = {
       'colo-colo-376396',
       'colo-colo-141825',
       'colo-colo-202515',
+    ],
+  },
+  cobresal: {
+    formationId: '4-3-3',
+    manager: 'Gustavo Huerta',
+    badge: 'Once oficial Fecha 24 · TNT Sports',
+    broadcastImg: '/assets/news-oct2026/cobresal-formacion-oct10.jpg',
+    playerIds: [
+      'cobresal-289049',
+      'cobresal-242607',
+      'cobresal-301555',
+      'cobresal-258627',
+      'cobresal-142335',
+      'cobresal-302187',
+      'cobresal-199110',
+      'cobresal-303538',
+      'cobresal-268186',
+      'cobresal-320600',
+      'cobresal-268764',
+    ],
+  },
+  'u-de-concepcion': {
+    formationId: '4-3-3',
+    manager: 'Cristián Muñoz',
+    badge: 'Once oficial Fecha 24 · TNT Sports',
+    broadcastImg: '/assets/news-oct2026/udec-formacion-oct10.jpg',
+    playerIds: [
+      'u-de-concepcion-68093',
+      'u-de-concepcion-259041',
+      'u-de-concepcion-256113',
+      'u-de-concepcion-217120',
+      'u-de-concepcion-417683',
+      'u-de-concepcion-236963',
+      'u-de-concepcion-315665',
+      'u-de-concepcion-320703',
+      'u-de-concepcion-364345',
+      'u-de-concepcion-155913',
+      'u-de-concepcion-320534',
     ],
   },
 };

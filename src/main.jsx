@@ -1130,22 +1130,22 @@ function HomePage({ saved, onSave, favoriteTeam }) {
         }
     : activeTeam.id === 'cobresal'
       ? {
-          title: 'La pizarra de El Cobre: Huerta salió 4–3–3 y empató 1–1',
-          copy: 'Olguín; Castillo, Sandoval, Tiznado y Pacheco; Villagrán, Fuentes y Yanis; Brea, Espinoza y Morales. Cooperativa anota el 0–1 de Luis Rojas al 88 y el empate de Pacheco al 90+3. Cobresal sigue 14°, con 25.',
-          to: '/articulo/pizarra-cobresal-4-3-3-cobre',
-          cta: 'Ver el 4–3–3 minero',
-          image: '/assets/news-oct2026/cobresal-once-oct10.jpg',
-          alt: 'Grupo de Cobresal con camiseta de rayas rosas y blancas y el arquero de gris, posado en el pasto',
+          title: 'El Cobre se quedó 0–1 y Pacheco empató al 90+3',
+          copy: 'El plano abierto marca CSL 0, UDC 1, con la visita de amarillo y Cobresal de blanco. Cooperativa anota el gol de Luis Rojas al 88 y el empate de Pacheco al 90+3. Cobresal sigue 14°, con 25.',
+          to: '/articulo/el-cobre-0-1-oct10',
+          cta: 'Ver el 0–1 de El Cobre',
+          image: '/assets/news-oct2026/cobre-0-1-oct10.jpg',
+          alt: 'Plano abierto del Estadio El Cobre con el tablero en CSL 0, UDC 1',
           caption: 'Cuadro de la transmisión TNT Sports · 10/10/2026',
         }
     : activeTeam.id === 'u-de-concepcion'
       ? {
-          title: 'La pizarra de El Cobre: Muñoz salió 4–3–3 y se quedó en 23',
-          copy: 'Broun; Oyanedel, González, Barbieri y Sáez; Mater, Fuentealba y Ogaz; Roco, Waterman y Salgado. Rojas, que el gráfico deja en el banco, adelantó al 88. Pacheco empató al 90+3. La UdeC sigue 15ª, en zona de descenso.',
-          to: '/articulo/pizarra-udec-4-3-3-cobre',
-          cta: 'Ver el 4–3–3 del campanil',
-          image: '/assets/news-oct2026/cobre-cancha-oct10.jpg',
-          alt: 'Plano abierto del Estadio El Cobre con el tablero en CSL 0, UDC 0',
+          title: 'La tribuna amarilla se paró en el 0–1 de El Cobre',
+          copy: 'En una polera se lee Los del Foro y en otra camiseta, Histórica del Sur. El tablero marca CSL 0, UDC 1. Rojas, que el gráfico deja en el banco, adelantó al 88. Pacheco empató al 90+3.',
+          to: '/articulo/el-cobre-0-1-oct10',
+          cta: 'Ver el 0–1 del campanil',
+          image: '/assets/news-oct2026/udec-hinchada-0-1-oct10.jpg',
+          alt: 'Hinchada de amarillo y azul en las graderías de El Cobre, con el tablero en CSL 0, UDC 1',
           caption: 'Cuadro de la transmisión TNT Sports · 10/10/2026',
         }
       : {

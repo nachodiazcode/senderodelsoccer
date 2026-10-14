@@ -1,5 +1,29 @@
 export const articles = [
   {
+    "id": "el-cobre-0-1-oct10",
+    "clubIds": ["u-de-concepcion", "cobresal"],
+    "category": "Liga de Primera",
+    "title": "La tribuna amarilla se paró en el 0–1 de El Cobre",
+    "excerpt": "El replay deja el tablero en CSL 0, UDC 1 y un plano con el bug de GOL. En la gradería se lee Los del Foro y, en otra camiseta, Histórica del Sur. El final de esta redacción sigue en 1–1.",
+    "image": "/assets/news-oct2026/cobre-gol-0-1-oct10.jpg",
+    "credit": "Cuadro aportado de la transmisión TNT Sports · el 0–1 de Universidad de Concepción · Estadio El Cobre, 10/10/2026",
+    "creditUrl": "https://tntsports.cl/",
+    "date": "14 OCT 2026",
+    "type": "Crónica de la Fecha",
+    "source": {
+      "label": "TNT Sports y Cooperativa · fecha 24, 10/10/2026",
+      "url": "https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/los-resultados-de-la-fecha-24-de-la-liga-de-primera-2026/2026-10-10/130440.html"
+    },
+    "body": [
+      "El replay de TNT Sports del partido entre Cobresal y Universidad de Concepción, el sábado 10 de octubre a las 15:00 en el Estadio El Cobre, deja tres planos del 0–1. El resultado final de esta redacción sigue en 1–1.",
+      "En la gradería de cemento, con los escalones naranjas y blancos, hay gente de amarillo y azul. En una polera se lee Los del Foro. En otra camiseta se lee Histórica del Sur. Hay un globo azul y otro amarillo. El tablero de ese plano marca CSL 0, UDC 1. El cuadro no alcanza para ponerle nombre a nadie.",
+      "Un plano más abierto repite el mismo 0–1. La visita va de amarillo y Cobresal, de blanco. Al fondo se ven los globos de Betano, Unimarc, Codelco y TEC, y la tribuna de franjas naranjas y blancas.",
+      "El tercer cuadro trae el bug de GOL. El arquero va de verde. Hay una camiseta blanca en el piso, junto a la línea, y camisetas amarillas con el 2, el 10 y el 20 cerca del área. Más a la derecha se ve un 7 amarillo. El plano no imprime un minuto ni un nombre. El gráfico del once anota a Luis Rojas con el 20 y a Iam González con el 7, los dos en el banco de la UdeC, y a Jeison Fuentealba con el 10 en el once. Esta nota no le asigna esos dorsales a una cara.",
+      "En el perímetro de ese cuadro se leen Apuestas Royal, Coolbet, JugaBet, 1XBET y Canchas Patricio Bustamante. El minuto de esta redacción sigue a la planilla de resultados de Cooperativa: Luis Rojas al 88, tras una habilitación de Iam González, y Guillermo Pacheco al 90+3. La crónica de Cooperativa corre ese empate al 90+5. La Nación lo escribe a los 95. Estos planos no son el pitazo final.",
+      "Universidad de Concepción sigue 15ª, con 23 puntos, en zona de descenso. Cobresal quedó 14°, con 25. En Cancha escribió 24 y 26. En la tabla de esta redacción no."
+    ]
+  },
+  {
     "id": "pizarra-cobresal-4-3-3-cobre",
     "clubIds": ["cobresal", "u-de-concepcion"],
     "category": "Análisis Táctico",

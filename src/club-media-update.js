@@ -88,20 +88,20 @@ export const updatedClubMedia = {
     "sourceImageUrl": "/assets/news-oct2026/colo-colo-once-aportada.jpg"
   },
   "cobresal": {
-    "image": "/assets/news-oct2026/cobresal-once-oct10.jpg",
-    "alt": "Grupo de Cobresal con camiseta de rayas rosas y blancas y Apuestas Royal en el pecho, y un arquero de gris, posado en el pasto",
-    "caption": "FECHA 24 · EL GRUPO DE ROSA Y BLANCO",
+    "image": "/assets/news-oct2026/cobre-0-1-oct10.jpg",
+    "alt": "Plano abierto del Estadio El Cobre con Universidad de Concepción de amarillo y Cobresal de blanco. El tablero marca CSL 0, UDC 1",
+    "caption": "FECHA 24 · EL COBRE EN 0–1",
     "credit": "Cuadro aportado de la transmisión TNT Sports · 10/10/2026",
     "creditUrl": "https://tntsports.cl/",
-    "sourceImageUrl": "/assets/news-oct2026/cobresal-once-oct10.jpg"
+    "sourceImageUrl": "/assets/news-oct2026/cobre-0-1-oct10.jpg"
   },
   "u-de-concepcion": {
-    "image": "/assets/news-oct2026/cobre-cancha-oct10.jpg",
-    "alt": "Plano abierto del Estadio El Cobre con Cobresal de blanco y Universidad de Concepción de amarillo. El tablero marca CSL 0, UDC 0",
-    "caption": "FECHA 24 · EL COBRE",
+    "image": "/assets/news-oct2026/udec-hinchada-0-1-oct10.jpg",
+    "alt": "Hinchada de amarillo y azul en las graderías naranjas de El Cobre. El tablero de TNT Sports marca CSL 0, UDC 1",
+    "caption": "FECHA 24 · LA TRIBUNA EN EL 0–1",
     "credit": "Cuadro aportado de la transmisión TNT Sports · 10/10/2026",
     "creditUrl": "https://tntsports.cl/",
-    "sourceImageUrl": "/assets/news-oct2026/cobre-cancha-oct10.jpg"
+    "sourceImageUrl": "/assets/news-oct2026/udec-hinchada-0-1-oct10.jpg"
   },
   "deportes-concepcion": {
     "image": "/assets/news-oct2026/concepcion-hinchada-oct11.jpg",

@@ -1,6 +1,8 @@
 const primeraClubs = ['colo-colo', 'u-de-chile', 'u-catolica', 'everton', 'palestino', 'deportes-limache', 'huachipato', 'coquimbo', 'deportes-concepcion', 'nublense', 'la-serena', 'audax', 'ohiggins', 'cobresal', 'u-de-concepcion', 'la-calera'];
 
 export const newsFeed = [
+  {"id":"udec-tribuna-0-1-cobre-oct14","headline":"La tribuna amarilla se paró en el 0–1 de El Cobre","summary":"En una polera se lee Los del Foro y en otra camiseta, Histórica del Sur. El tablero marca CSL 0, UDC 1. Cooperativa anota el gol de Luis Rojas al 88. Pacheco empató al 90+3.","source":"TNT Sports / Cooperativa","sourceUrl":"https://elsenderodelsoccer.netlify.app/#/articulo/el-cobre-0-1-oct10","publishedAt":"2026-10-14T04:40:00-03:00","publishedLabel":"14 OCT 2026 · EL 0–1","topic":"Liga de Primera","clubIds":["u-de-concepcion","cobresal"],"image":"/assets/news-oct2026/udec-hinchada-0-1-oct10.jpg","imageAlt":"Hinchada de amarillo y azul en las graderías naranjas de El Cobre. El tablero de TNT Sports marca CSL 0, UDC 1","imageClubIds":["u-de-concepcion"]},
+  {"id":"cobre-plano-0-1-oct14","headline":"El Cobre quedó en 0–1 antes del empate de Pacheco","summary":"El plano abierto muestra a la visita de amarillo y a Cobresal de blanco, con el tablero en CSL 0, UDC 1. Cooperativa anota el 0–1 de Luis Rojas al 88 y el empate de Pacheco al 90+3.","source":"TNT Sports / Cooperativa","sourceUrl":"https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/los-resultados-de-la-fecha-24-de-la-liga-de-primera-2026/2026-10-10/130440.html","publishedAt":"2026-10-14T04:30:00-03:00","publishedLabel":"14 OCT 2026 · EL 0–1","topic":"Liga de Primera","clubIds":["cobresal","u-de-concepcion"],"image":"/assets/news-oct2026/cobre-0-1-oct10.jpg","imageAlt":"Plano abierto del Estadio El Cobre con Universidad de Concepción de amarillo y Cobresal de blanco. El tablero marca CSL 0, UDC 1","imageClubIds":["cobresal"]},
   {"id":"cobresal-4-3-3-cobre-oct14","headline":"Huerta paró un 4–3–3 y Pacheco empató en el descuento de El Cobre","summary":"Olguín; Castillo, Sandoval, Tiznado y Pacheco; Villagrán, Fuentes y Yanis; Brea, Espinoza y Morales. Cooperativa anota el 0–1 de Luis Rojas al 88 y el empate de Pacheco al 90+3. Cobresal sigue 14°, con 25.","source":"TNT Sports / Cooperativa","sourceUrl":"https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/los-resultados-de-la-fecha-24-de-la-liga-de-primera-2026/2026-10-10/130440.html","publishedAt":"2026-10-14T03:30:00-03:00","publishedLabel":"14 OCT 2026 · EL 4–3–3","topic":"Táctica y Análisis","clubIds":["cobresal","u-de-concepcion"],"image":"/assets/news-oct2026/cobresal-once-oct10.jpg","imageAlt":"Grupo de Cobresal con camiseta de rayas rosas y blancas y Apuestas Royal en el pecho, y un arquero de gris, posado en el pasto","imageClubIds":["cobresal"]},
   {"id":"udec-4-3-3-cobre-oct14","headline":"Muñoz paró un 4–3–3 y la UdeC se quedó en 23, en la zona roja","summary":"Broun; Oyanedel, González, Barbieri y Sáez; Mater, Fuentealba y Ogaz; Roco, Waterman y Salgado. Rojas, que el gráfico deja en el banco, adelantó al 88. Pacheco empató al 90+3. La UdeC sigue 15ª.","source":"TNT Sports / Cooperativa","sourceUrl":"https://www.cooperativa.cl/noticias/deportes/futbol/liga-de-primera/cobresal-se-mantuvo-fuera-de-zona-de-descenso-tras-agonico-empate-con-la/2026-10-10/170922.html","publishedAt":"2026-10-14T03:20:00-03:00","publishedLabel":"14 OCT 2026 · EL 4–3–3","topic":"Táctica y Análisis","clubIds":["u-de-concepcion","cobresal"],"image":"/assets/news-oct2026/cobre-cancha-oct10.jpg","imageAlt":"Plano abierto del Estadio El Cobre con Cobresal de blanco y Universidad de Concepción de amarillo. El tablero marca CSL 0, UDC 0","imageClubIds":["u-de-concepcion"]},
   {"id":"cobre-hinchada-rosa-oct14","headline":"En El Cobre se vio la tribuna naranja y al grupo de rosa y blanco","summary":"En una espalda se lee Cocho Yerko y el 53, y en la manga, Rodas. El plano no alcanza para ponerle nombre. En el césped, el grupo posa con rayas rosas y blancas y Apuestas Royal. El arquero va de gris.","source":"TNT Sports","sourceUrl":"https://elsenderodelsoccer.netlify.app/#/articulo/el-cobre-hinchada-rosa-oct10","publishedAt":"2026-10-14T03:10:00-03:00","publishedLabel":"14 OCT 2026 · EN EL COBRE","topic":"Liga de Primera","clubIds":["cobresal"],"image":"/assets/news-oct2026/cobresal-hinchada-oct10.jpg","imageAlt":"Hinchada de Cobresal con banderas naranjas en El Cobre. En una espalda se lee Cocho Yerko y el 53","imageClubIds":["cobresal"]},
@@ -336,12 +338,24 @@ export const newsFeed = [
   },
 ];
 
-export const feedUpdatedAt = '2026-10-14T03:40:00-03:00';
+export const feedUpdatedAt = '2026-10-14T04:50:00-03:00';
 
 // Cuando una nota cubre un partido entre dos clubes, la portada la cuenta desde
 // el equipo elegido. Así el radar no termina mostrando titulares escritos para la U
 // dentro de la experiencia de Colo-Colo, Everton u otro club.
 const teamNewsVariants = {
+  'udec-tribuna-0-1-cobre-oct14': {
+    cobresal: {
+      headline: 'Cobresal se quedó 0–1 y Pacheco empató al 90+3',
+      summary: 'El replay marca CSL 0, UDC 1. Cooperativa anota el gol de Luis Rojas al 88, tras una habilitación de Iam González, y el empate de Guillermo Pacheco al 90+3. Los mineros siguen 14°, con 25.',
+    },
+  },
+  'cobre-plano-0-1-oct14': {
+    'u-de-concepcion': {
+      headline: 'La UdeC se puso 0–1 en El Cobre y el final fue 1–1',
+      summary: 'El plano deja a la visita de amarillo delante del arco, con el tablero en CSL 0, UDC 1. Rojas adelantó al 88. Pacheco empató al 90+3. El campanil sigue 15°, con 23.',
+    },
+  },
   'cobresal-4-3-3-cobre-oct14': {
     'u-de-concepcion': {
       headline: 'La UdeC se quedó en 23 ante el 4–3–3 de Huerta',

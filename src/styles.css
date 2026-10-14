@@ -51,6 +51,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .team-picker-credit { display: block; margin-top: 18px; color: var(--muted); font-size: 10px; }
 .team-picker-credit a { color: var(--blue); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
 
+.rosa-bar { background: #e23d78; color: #fff; }
+.rosa-bar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; padding: 9px 0; text-align: center; }
+.rosa-ribbon { width: 18px; height: 18px; flex: 0 0 auto; }
+.rosa-bar p { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.35; }
+.rosa-bar strong { font-weight: 800; }
+.rosa-links { display: flex; flex: 0 0 auto; gap: 8px; }
+.rosa-links a { padding: 4px 10px; border: 1px solid rgba(255,255,255,.75); border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.rosa-links a:hover { background: rgba(255,255,255,.16); }
 .topline { background: #14233a; color: #c3cede; font-size: 9px; font-weight: 600; letter-spacing: .13em; }
 .topline .shell { display: flex; justify-content: space-between; padding: 10px 0; }
 .topline b { color: var(--red); margin: 0 8px; }
@@ -777,6 +785,8 @@ footer { padding-top: 40px; background: #08111f; color: white; }
 
 @media (max-width: 760px) {
   .shell { width: calc(100% - 32px); }
+  .rosa-bar-inner { flex-wrap: wrap; gap: 8px; padding: 10px 0; }
+  .rosa-bar p { font-size: 12px; }
   .topline .shell span:last-child { display: none; }
   .header-row { min-height: 78px; }
   .brand { gap: 7px; }

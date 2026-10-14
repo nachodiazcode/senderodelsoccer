@@ -1,5 +1,23 @@
 export const articles = [
   {
+    "id": "colo-colo-once-aportada",
+    "clubIds": ["colo-colo"],
+    "category": "Primer equipo",
+    "title": "El grupo albo posó de blanco, con JugaBet y el arquero de amarillo",
+    "excerpt": "La foto aportada muestra a Colo-Colo en dos filas, con la camiseta blanca de adidas, Jetour y JugaBet. El arquero va de amarillo. El plano no nombra caras ni el estadio.",
+    "image": "/assets/news-oct2026/colo-colo-once-aportada.jpg",
+    "credit": "Foto aportada a El Sendero del Soccer · grupo de Colo-Colo con la camiseta blanca, Jetour y JugaBet, y el arquero de amarillo",
+    "date": "14 OCT 2026",
+    "type": "Foto",
+    "source": {
+      "label": "Foto aportada a El Sendero del Soccer"
+    },
+    "body": [
+      "La foto que llegó a la redacción muestra al grupo de Colo-Colo posado en dos filas. La camiseta blanca es la de adidas. En el pecho se leen Jetour y JugaBet, con el rayo negro, y el escudo del Cacique. El arquero va de amarillo: JugaBet también está en su camiseta y en el short se lee Philips TV & Au. En el borde de un short blanco se alcanza a ver un dorsal cortado. El plano no alcanza para asignar ese número a un nombre, ni para ponerle nombre a una cara.",
+      "Detrás hay humo, un vidrio y gente. El plano no alcanza para nombrar el estadio. La foto no trae fecha ni rival, así que esta nota no la presenta como el grupo del 2–5 en Coquimbo ni como el de la Copa Chile. El 3–4–3 de la fecha 24, con Vidal de líbero, sigue en su crónica y en la pizarra de Soy DT."
+    ]
+  },
+  {
     "id": "pizarra-huachipato-3-5-2-fecha24",
     "clubIds": ["huachipato", "ohiggins"],
     "category": "Análisis Táctico",

@@ -1,4 +1,4 @@
-// Portadas de club al 14 de octubre de 2026. La U es del 6–0 en El Teniente. Coquimbo, Colo-Colo, Limache, Palestino, Everton, La Serena, Deportes Concepción, Unión La Calera, Huachipato y O’Higgins usan cuadros de la fecha 24. El resto conserva la foto de archivo del 8 de octubre, con su fuente.
+// Portadas de club al 14 de octubre de 2026. La U es del 6–0 en El Teniente. Coquimbo, Limache, Palestino, Everton, La Serena, Deportes Concepción, Unión La Calera, Huachipato y O’Higgins usan cuadros de la fecha 24. Colo-Colo usa la foto aportada del grupo albo, sin fecha de partido. El resto conserva la foto de archivo del 8 de octubre, con su fuente.
 export const updatedClubMedia = {
   "everton": {
     "image": "/assets/news-oct2026/everton-once-oct11.jpg",
@@ -81,12 +81,11 @@ export const updatedClubMedia = {
     "sourceImageUrl": "/assets/news-oct2026/coq-cc-festejo-oct11.jpg"
   },
   "colo-colo": {
-    "image": "/assets/news-oct2026/vidal-de-central.webp",
-    "alt": "Arturo Vidal como líbero en la innovadora formación 3-4-3 de Fernando Ortiz ante Coquimbo Unido",
-    "caption": "FECHA 24 · LÍNEA DE TRES CON VIDAL",
-    "credit": "Foto: DaleAlbo / TNT Sports",
-    "creditUrl": "https://tntsports.cl/",
-    "sourceImageUrl": "/assets/news-oct2026/vidal-de-central.webp"
+    "image": "/assets/news-oct2026/colo-colo-once-aportada.jpg",
+    "alt": "Grupo de Colo-Colo con la camiseta blanca de adidas, Jetour y JugaBet, y el arquero de amarillo, posado en dos filas",
+    "caption": "EL GRUPO ALBO",
+    "credit": "Foto aportada a El Sendero del Soccer",
+    "sourceImageUrl": "/assets/news-oct2026/colo-colo-once-aportada.jpg"
   },
   "deportes-concepcion": {
     "image": "/assets/news-oct2026/concepcion-hinchada-oct11.jpg",

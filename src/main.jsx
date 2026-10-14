@@ -826,7 +826,10 @@ function SourceMark({ source }) {
 
 function MediaCredit({ media }) {
   if (!media?.credit) return null;
-  return <small className="media-attribution"><a href={media.creditUrl} target="_blank" rel="noreferrer">{media.credit}</a>{media.licenseUrl && <><span> · </span><a href={media.licenseUrl} target="_blank" rel="noreferrer">{media.licenseLabel || 'Licencia'}</a><span> · imagen adaptada</span></>}</small>;
+  const credit = media.creditUrl
+    ? <a href={media.creditUrl} target="_blank" rel="noreferrer">{media.credit}</a>
+    : <span>{media.credit}</span>;
+  return <small className="media-attribution">{credit}{media.licenseUrl && <><span> · </span><a href={media.licenseUrl} target="_blank" rel="noreferrer">{media.licenseLabel || 'Licencia'}</a><span> · imagen adaptada</span></>}</small>;
 }
 
 function NewsRadar({ team }) {

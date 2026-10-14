@@ -402,8 +402,8 @@ export const articles = [
     "title": "Seis goles en El Teniente: la U se acerca a nueve puntos y Ñublense se queda sin técnico",
     "excerpt": "Guerrero, Arce, Reyna, Vargas y Hormazábal cerraron la fecha 24. El directorio chillanejo desvinculó a Juan José Ribera después del 0–6.",
     "image": "/assets/news-oct2026/u-nublense-vargas-oct12.jpg",
-    "credit": "Foto aportada a El Sendero del Soccer · Eduardo Vargas, Universidad de Chile vs Ñublense · El Teniente, 12/10/2026",
-    "creditUrl": "https://www.emol.com/noticias/Deportes/2026/10/12/1213935/udechile-nublense-campeonato-nacional-goles.html",
+    "credit": "Eduardo Vargas celebra el 5–0 ante Ñublense en El Teniente, 12/10/2026 · Foto: Universidad de Chile (canales oficiales)",
+    "creditUrl": "https://www.udechile.cl/",
     "date": "13 OCT 2026",
     "type": "Crónica de la Fecha",
     "source": {

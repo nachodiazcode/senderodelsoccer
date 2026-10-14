@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { articles } from './content';
 import { ascensoStandings2026, terceraAStandings2026 } from './leagues';
@@ -7,10 +7,15 @@ import { auth, createUserWithEmailAndPassword, googleProvider, isFirebaseConfigu
 import './styles.css';
 import { updatedClubMedia } from './club-media-update';
 import { clubRosters, fitRosterLineup } from './club-rosters';
+import GeneralHomePage, { TeamsPage } from './GeneralHomePage';
+import GeneralNewsPage from './GeneralNewsPage';
+import { clubDestination, getClubRoute, selectVariedStories } from './navigation';
+
+const ClubRouteContext = createContext(null);
 
 const navItems = [
   ['/', 'Inicio'],
-  ['/datos', 'Equipos'],
+  ['/equipos', 'Equipos'],
   ['/memoria', 'El Club'],
   ['/actualidad', 'Noticias'],
   ['/soy-dt', 'Soy DT'],
@@ -107,6 +112,18 @@ const clubMedia = {
   },
 };
 
+// La portada general usa estas fotos limpias, sin los sellos de la transmisión.
+const commons = (file) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replaceAll(' ', '_'))}`;
+const bySa4 = { licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', licenseLabel: 'CC BY-SA 4.0' };
+const clubCoverMedia = {
+  ...clubMedia,
+  'u-de-chile': { image: '/assets/news-oct2026/u-nublense-abrazo-oct12.jpg', alt: 'Jugadores de Universidad de Chile se abrazan tras un gol ante Ñublense en El Teniente, con la tribuna llena al fondo', caption: 'EL ABRAZO · EL TENIENTE', credit: 'Foto: Universidad de Chile (canales oficiales)', creditUrl: 'https://www.udechile.cl/' },
+  'colo-colo': { image: '/assets/club-media/hero-colo-colo.webp', alt: 'La Garra Blanca agita banderas blancas y negras en el Estadio Monumental', caption: 'LA GARRA BLANCA · MONUMENTAL', credit: 'Foto: Carlos Figueroa', creditUrl: commons('Colo Colo - Huachipato, 2018-03-03 - Garra Blanca - 01.jpg'), ...bySa4 },
+  'u-catolica': { image: '/assets/club-media/hero-u-catolica.webp', alt: 'Los Cruzados despliegan lienzos azules y blancos en la tribuna de Universidad Católica', caption: 'LOS CRUZADOS', credit: 'Foto: Carlos Figueroa', creditUrl: commons('Los Cruzados Universidad Católica v Coquimbo Unido 20230723 01.jpg'), ...bySa4 },
+  cobresal: { image: '/assets/club-media/hero-cobresal.webp', alt: 'Formación de Cobresal antes de un partido ante Everton en Sausalito', caption: 'EL ONCE MINERO', credit: 'Foto: Carlos Figueroa', creditUrl: commons('Formación Cobresal Everton v Cobresal 20230828 01.jpg'), ...bySa4 },
+  audax: { image: '/assets/club-media/hero-audax.webp', alt: 'Hinchada de Audax Italiano con los lienzos de Los Tanos en La Florida', caption: 'LOS TANOS · LA FLORIDA', credit: 'Foto: Carlos Figueroa', creditUrl: commons('Hinchada Audax Italiano Audax Italiano v Curicó Unido 20230724 01.jpg'), ...bySa4 },
+  nublense: { image: '/assets/club-media/hero-nublense.webp', alt: 'Hinchas de Ñublense agitan banderines rojos en Chillán', caption: 'LA HINCHADA · CHILLÁN', credit: 'Foto: autor desconocido', creditUrl: commons('Chillán - 2008 - Hinchas de Ñublense con banderines.jpg'), licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', licenseLabel: 'CC BY-SA 3.0' },
+};
 Object.assign(clubMedia, updatedClubMedia);
 
 // Identidad breve basada en referencias de los clubes y la ANFP; el resto del tono es copy editorial.
@@ -643,8 +660,9 @@ function firebaseAuthError(error) {
   return messages[error?.code] || 'No pudimos completar el acceso. Vuelve a intentarlo.';
 }
 
-function RouteLink({ to, children, className = '', onClick }) {
-  return <a href={`#${to}`} className={className} onClick={() => onClick?.()}>{children}</a>;
+function RouteLink({ to, children, className = '', onClick, ...props }) {
+  const clubId = useContext(ClubRouteContext);
+  return <a {...props} href={`#${clubDestination(to, clubId)}`} className={className} onClick={onClick}>{children}</a>;
 }
 
 function TeamCrest({ team, className = 'team-crest' }) {
@@ -652,14 +670,14 @@ function TeamCrest({ team, className = 'team-crest' }) {
 }
 
 function AppLoading({ team }) {
-  return <div className="app-loading" role="status" aria-live="polite" aria-label={`Preparando El Sendero del Soccer para ${team?.name || 'tu club'}`}>
+  return <div className="app-loading" role="status" aria-live="polite" aria-label={team ? `Preparando El Sendero del Soccer para ${team.name}` : 'Preparando El Sendero del Soccer'}>
     <div className="app-loading-glow" />
     <div className="app-loading-card">
       <div className="app-loading-brand"><span className="app-loading-ball" aria-hidden="true">⚽</span><span>EL SENDERO <em>DEL SOCCER</em></span></div>
-      <div className="app-loading-crest"><TeamCrest team={team} className="team-crest" /></div>
-      <span className="eyebrow">TU CLUB · TU SENDERO</span>
-      <h1>Vistiendo<br /><em>el Sendero.</em></h1>
-      <p>Ahora con los colores de {team?.name || 'tu equipo'}.</p>
+      {team && <div className="app-loading-crest"><TeamCrest team={team} className="team-crest" /></div>}
+      <span className="eyebrow">{team ? 'TU CLUB · TU SENDERO' : 'EL FÚTBOL CHILENO · UN SOLO SENDERO'}</span>
+      <h1>{team ? 'Vistiendo' : 'Abriendo'}<br /><em>el Sendero.</em></h1>
+      <p>{team ? `Ahora con los colores de ${team.name}.` : 'Noticias, clubes y partidos en un mismo lugar.'}</p>
       <div className="app-loading-ball-spinner" aria-hidden="true"><span>⚽</span></div>
       <div className="app-loading-progress" aria-hidden="true"><span /></div>
       <small>FÚTBOL · ANÁLISIS · NOTICIAS</small>
@@ -685,8 +703,25 @@ function Brand() {
   return <RouteLink to="/" className="brand" aria-label="El Sendero del Soccer · Inicio"><span className="brand-ball" aria-hidden="true">⚽</span><span><small>FÚTBOL · ANÁLISIS · NOTICIAS</small><strong>EL SENDERO <em>DEL SOCCER</em></strong></span></RouteLink>;
 }
 
-function TeamPicker({ selectedTeam, onSelect }) {
-  return <div className="team-onboarding" role="dialog" aria-modal="true" aria-labelledby="team-picker-title"><div className="team-picker-card"><span className="eyebrow">PERSONALIZA TU EXPERIENCIA</span><h1 id="team-picker-title">¿Cuál es tu<br /><em>equipo favorito?</em></h1><p>Elegiremos los colores del sitio según tu club. Puedes cambiarlo cuando quieras.</p><div className="team-grid">{teamChoices.map((team) => <button key={team.id} className={`team-option ${selectedTeam?.id === team.id ? 'selected' : ''}`} onClick={() => onSelect(team.id)} style={{ '--team-primary': team.primary, '--team-navy': team.navy, '--team-light': team.light, '--team-accent': team.accent }}><TeamCrest team={team} className="team-mark" /><span>{team.name}</span></button>)}</div><small className="team-picker-credit">Escudos de clubes: <a href="https://www.footylogos.com/es/competition/liga-de-primera-chile" target="_blank" rel="noreferrer">FootyLogos.com ↗</a></small></div></div>;
+function TeamPicker({ selectedTeam, onSelect, onClose }) {
+  useEffect(() => {
+    const previousFocus = document.activeElement;
+    const dialog = document.querySelector('.team-onboarding');
+    const controls = Array.from(dialog?.querySelectorAll('button, a[href]') || []);
+    controls[0]?.focus();
+    const handleKey = event => {
+      if (event.key === 'Escape') onClose();
+      if (event.key !== 'Tab' || !controls.length) return;
+      const first = controls[0], last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', handleKey);
+    return () => { document.removeEventListener('keydown', handleKey); document.body.style.overflow = previousOverflow; previousFocus?.focus?.(); };
+  }, []);
+  return <div className="team-onboarding" role="dialog" aria-modal="true" aria-labelledby="team-picker-title"><div className="team-picker-card"><button className="team-picker-close" onClick={onClose} aria-label="Cerrar selección de equipo">×</button><span className="eyebrow">PERSONALIZA TU EXPERIENCIA</span><h1 id="team-picker-title">¿Cuál es tu<br /><em>equipo favorito?</em></h1><p>Guardaremos tu equipo favorito y abriremos su portada. El inicio reúne a todos los clubes.</p><div className="team-grid">{teamChoices.map((team) => <button key={team.id} className={`team-option ${selectedTeam?.id === team.id ? 'selected' : ''}`} onClick={() => onSelect(team.id)} style={{ '--team-primary': team.primary, '--team-navy': team.navy, '--team-light': team.light, '--team-accent': team.accent }}><TeamCrest team={team} className="team-mark" /><span>{team.name}</span></button>)}</div><small className="team-picker-credit">Escudos de clubes: <a href="https://www.footylogos.com/es/competition/liga-de-primera-chile" target="_blank" rel="noreferrer">FootyLogos.com ↗</a></small></div></div>;
 }
 
 function MatchdayStrip({ team }) {
@@ -710,10 +745,15 @@ function RosaBar() {
   return <div className="rosa-bar"><div className="shell rosa-bar-inner"><svg className="rosa-ribbon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 13.2c-1.4-3.6-5.2-6-8.2-4.6-3.2 1.5-3.6 5.5-1.5 8.4 1.3 1.8 4 3.4 7 5.6L9.2 29 16 25.2 22.8 29l-4.1-6.4c3-2.2 5.7-3.8 7-5.6 2.1-2.9 1.7-6.9-1.5-8.4-3-1.4-6.8 1-8.2 4.6Z" /></svg><p><strong>El Sendero del Soccer</strong> se suma a la campaña de concientización del cáncer de mama.</p><span className="rosa-links"><RouteLink to="/articulo/pizarra-everton-4-5-1-sausalito">Sausalito</RouteLink><RouteLink to="/articulo/cap-acereros-chequeare-oct10">El lienzo del CAP</RouteLink></span></div></div>;
 }
 
-function Header({ route, favoriteTeam, onChooseTeam }) {
+function GeneralMatchdayStrip({ clubScoped, team }) {
+  if (clubScoped && team) return <MatchdayStrip team={team} />;
+  return <aside className="matchday-strip general-matchday-strip" aria-label="Fútbol chileno"><div className="shell matchday-inner"><div className="matchday-live"><span className="live-pulse" />EL FÚTBOL CHILENO</div><div className="matchday-competition">PRIMERA · ASCENSO · COPA CHILE</div><div className="matchday-meta">TODOS LOS CLUBES. UN SOLO SENDERO.</div><RouteLink to="/datos" className="matchday-action">PARTIDOS Y TABLA <span>↗</span></RouteLink></div></aside>;
+}
+
+function Header({ route, favoriteTeam, onChooseTeam, clubScoped }) {
   const [open, setOpen] = useState(false);
   const edition = new Intl.DateTimeFormat('es-CL', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date()).replace('.', '').toUpperCase();
-  return <><RosaBar /><div className="topline"><div className="shell"><span>EL CLUB DE TODOS · MÁS QUE UNA PASIÓN</span><span>SANTIAGO, CHILE <b>•</b> EDICIÓN {edition}</span></div></div><header className="site-header"><div className="shell header-row"><Brand /><button className="menu-toggle" aria-label="Abrir navegación" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? '×' : '☰'}</button><nav className={open ? 'open' : ''} aria-label="Principal">{navItems.map(([path, label]) => <RouteLink key={`${path}-${label}`} to={path} className={`${route === path ? 'active ' : ''}${path === '/soy-dt' ? 'nav-dt' : ''}`} onClick={() => setOpen(false)}>{label}</RouteLink>)}<button className="mobile-team-switch" onClick={() => { setOpen(false); onChooseTeam(); }}>Mi equipo: {favoriteTeam?.name || 'Elegir'}</button></nav><div className="header-actions"><button className="team-switch" onClick={onChooseTeam} aria-label={`Cambiar mi equipo favorito: ${favoriteTeam?.name || 'elegir equipo'}`}><TeamCrest team={favoriteTeam || { id: 'u-de-chile' }} className="header-crest" /><small>{favoriteTeam?.name || 'Mi equipo'}</small></button><RouteLink to="/actualidad" className="header-search" aria-label="Buscar noticias"><span>⌕</span><small>BUSCAR</small></RouteLink></div></div></header><MatchdayStrip team={favoriteTeam} /><MobileBottomNav route={route} favoriteTeam={favoriteTeam} onChooseTeam={onChooseTeam} /></>;
+  return <><RosaBar /><div className="topline"><div className="shell"><span>EL CLUB DE TODOS · MÁS QUE UNA PASIÓN</span><span>SANTIAGO, CHILE <b>•</b> EDICIÓN {edition}</span></div></div><header className="site-header"><div className="shell header-row"><Brand /><button className="menu-toggle" aria-label="Abrir navegación" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? '×' : '☰'}</button><nav className={open ? 'open' : ''} aria-label="Principal">{navItems.filter(([path]) => favoriteTeam || !['/memoria', '/escuelas', '/abonos', '/tienda'].includes(path)).map(([path, label]) => <RouteLink key={`${path}-${label}`} to={path} aria-current={route === path ? 'page' : undefined} className={`${route === path ? 'active ' : ''}${path === '/soy-dt' ? 'nav-dt' : ''}`} onClick={() => setOpen(false)}>{label}</RouteLink>)}<button className="mobile-team-switch" onClick={() => { setOpen(false); onChooseTeam(); }}>Mi equipo: {favoriteTeam?.name || 'Elegir'}</button>{clubScoped && <a className="mobile-general-link" href="#/" onClick={() => setOpen(false)}>← Volver al Sendero general</a>}</nav><div className="header-actions">{clubScoped && <a className="back-to-general" href="#/" aria-label="Volver a la portada general de todos los equipos" title="Volver a la portada general"><span aria-hidden="true">←</span><small>Todo el fútbol</small></a>}<button className="team-switch" onClick={onChooseTeam} aria-label={`Cambiar mi equipo favorito: ${favoriteTeam?.name || 'elegir equipo'}`}>{favoriteTeam ? <TeamCrest team={favoriteTeam} className="header-crest" /> : <span className="neutral-team-mark" aria-hidden="true">⚽</span>}<small>{favoriteTeam?.name || 'Mi equipo'}</small></button><RouteLink to="/actualidad" className="header-search" aria-label="Buscar noticias"><span>⌕</span><small>BUSCAR</small></RouteLink></div></div></header><GeneralMatchdayStrip clubScoped={clubScoped} team={favoriteTeam} /><MobileBottomNav route={route} favoriteTeam={favoriteTeam} onChooseTeam={onChooseTeam} /></>;
 }
 
 function BottomNavIcon({ name }) {
@@ -733,16 +773,16 @@ function MobileBottomNav({ route, favoriteTeam, onChooseTeam }) {
     ['/datos', 'Tabla', 'table'],
     ['/soy-dt', 'Soy DT', 'tactics'],
   ];
-  const team = favoriteTeam || { id: 'u-de-chile', name: 'Mi equipo' };
+  const team = favoriteTeam;
   return <div className="mobile-bottom-nav" role="navigation" aria-label="Navegación rápida">
     {shortcuts.map(([path, label, icon]) => <RouteLink key={path} to={path} className={`bottom-nav-item ${route === path ? 'active' : ''}`}><BottomNavIcon name={icon} /><span>{label}</span></RouteLink>)}
-    <button className="bottom-nav-item bottom-team-item" onClick={onChooseTeam} aria-label={`Cambiar mi equipo favorito: ${team.name}`}><TeamCrest team={team} className="bottom-team-crest" /><span>Mi club</span></button>
+    <button className="bottom-nav-item bottom-team-item" onClick={onChooseTeam} aria-label={`Cambiar mi equipo favorito: ${team?.name || 'elegir equipo'}`}>{team ? <TeamCrest team={team} className="bottom-team-crest" /> : <span className="neutral-team-mark" aria-hidden="true">⚽</span>}<span>Mi club</span></button>
   </div>;
 }
 
 function Footer({ favoriteTeam }) {
-  const team = favoriteTeam || teamChoices[0];
-  const directory = clubDirectory[team.id] || {};
+  const team = favoriteTeam;
+  const directory = clubDirectory[team?.id] || {};
   const shortNames = { Instagram: 'IG', X: 'X', YouTube: 'YT' };
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -765,9 +805,9 @@ function Footer({ favoriteTeam }) {
           </div>
         </div>
         <div className="footer-column fc-footer-col">
-          <h4 className="footer-heading">Club Oficial</h4>
+          <h4 className="footer-heading">{team ? 'Tu club' : 'Todos los clubes'}</h4>
           <div className="footer-team-links fc-team-links">
-            <a className="footer-team-site fc-team-btn" href={directory.site} target="_blank" rel="noreferrer">
+            {team ? <><RouteLink to={`/equipo/${team.id}`} className="inline-link">Abrir la portada de {team.mark} →</RouteLink><a className="footer-team-site fc-team-btn" href={directory.site} target="_blank" rel="noreferrer">
               <TeamCrest team={team} className="fc-footer-crest" />
               <span>{team.name} · Sitio Oficial ↗</span>
             </a>
@@ -779,7 +819,7 @@ function Footer({ favoriteTeam }) {
                   </a>
                 ))}
               </div>
-            )}
+            )}</> : <><RouteLink to="/equipos" className="footer-team-site fc-team-btn">Explorar los 16 equipos ↗</RouteLink><RouteLink to="/actualidad" className="inline-link">Noticias del fútbol chileno →</RouteLink></>}
           </div>
         </div>
       </div>
@@ -921,16 +961,18 @@ function ScorePanel({ compact = false }) {
 function ClubHero({ team, storyCount }) {
   const snapshot = clubSnapshots[team.id];
   const media = clubMedia[team.id];
+  // frame "completa": la foto ya trae su escudo y llena la portada, sin escudo ni crédito encima.
+  const isFullPhoto = media?.frame === 'completa';
   const showWholeTeam = media?.frame === 'equipo' || media?.image?.includes('formacion');
   const profile = clubProfiles[team.id];
   return <section className="club-hero" aria-label={`Portada de ${team.name}`}>
     <div className="shell club-hero-grid">
-      <div className={`club-cover ${media ? 'has-photo' : 'crest-cover'}`}>
+      <div className={`club-cover ${media ? 'has-photo' : 'crest-cover'}${isFullPhoto ? ' is-full-photo' : ''}`}>
         {media ? <img className={`club-cover-image${showWholeTeam ? ' is-team' : ''}`} src={media.image} alt={media.alt} fetchPriority="high" /> : <div className="club-cover-fallback" aria-hidden="true"><span>EL SENDERO</span><TeamCrest team={team} className="club-cover-fallback-crest" /><b>{team.mark}</b></div>}
         <div className="club-cover-shade" aria-hidden="true" />
         <div className="club-cover-top"><span>EL SENDERO <i>·</i> {profile?.identity || 'CLUB'}</span><span>TEMPORADA 2026</span></div>
-        <TeamCrest team={team} className="club-cover-crest" />
-        {media?.credit && <div className="club-cover-credit"><span>{media.credit}</span>{media.creditUrl && <><span>·</span><a href={media.creditUrl} target="_blank" rel="noreferrer">Fuente</a></>}{media.licenseUrl && <><span>·</span><a href={media.licenseUrl} target="_blank" rel="noreferrer">{media.licenseLabel || 'Licencia'}</a><span>· adaptación WebP</span></>}</div>}
+        {!isFullPhoto && <TeamCrest team={team} className="club-cover-crest" />}
+        {media?.credit && !isFullPhoto && <div className="club-cover-credit"><span>{media.credit}</span>{media.creditUrl && <><span>·</span><a href={media.creditUrl} target="_blank" rel="noreferrer">Fuente</a></>}{media.licenseUrl && <><span>·</span><a href={media.licenseUrl} target="_blank" rel="noreferrer">{media.licenseLabel || 'Licencia'}</a><span>· adaptación WebP</span></>}</div>}
         <div className="club-cover-caption"><span>{media?.caption || profile?.coverCaption || 'TU CLUB · TU CASA'}</span><b>{snapshot?.city || 'CHILE'}</b></div>
       </div>
       <div className="club-hero-copy">
@@ -1028,14 +1070,14 @@ function NewsCard({ article, saved, onSave, featured = false }) {
 }
 
 function SourceNewsCard({ item, team }) {
-  const taggedTeam = team && item.clubIds?.includes(team.id) ? team : teamChoices.find((candidate) => candidate.id === item.perspectiveClubId) || teamChoices.find((candidate) => item.clubIds?.includes(candidate.id));
-  return <article className="source-news-card"><div className="source-news-top"><span>{item.topic}</span><time>{item.publishedLabel}</time></div><a className="source-news-photo" href={item.sourceUrl} target="_blank" rel="noreferrer"><img src={item.image || clubMedia[taggedTeam?.id]?.image} alt={item.imageAlt || clubMedia[taggedTeam?.id]?.alt || item.headline} loading="lazy" /></a><MediaCredit media={clubMedia[taggedTeam?.id]} /><div className="source-news-main">{taggedTeam && <TeamCrest team={taggedTeam} className="source-news-crest" />}<div><h3>{item.headline}</h3><p>{item.summary}</p></div></div><div className="source-news-footer"><span><SourceMark source={item.source} /> Resumen editorial · {item.source}</span><a href={item.sourceUrl} target="_blank" rel="noreferrer">Leer la fuente ↗</a></div></article>;
+  const taggedTeam = team && item.clubIds?.includes(team.id) ? team : teamChoices.find((candidate) => candidate.id === (item.perspectiveClubId || item.imageClubIds?.[0] || item.clubIds?.[0]));
+  return <article className="source-news-card"><div className="source-news-top"><span>{item.topic}</span><time>{item.publishedLabel}</time></div><a className="source-news-photo" href={item.sourceUrl} target="_blank" rel="noreferrer"><img src={item.image || clubMedia[taggedTeam?.id]?.image} alt={item.image ? item.imageAlt || item.headline : clubMedia[taggedTeam?.id]?.alt || item.headline} loading="lazy" /></a><MediaCredit media={item.image ? { credit: `Fuente de imagen: ${item.source}`, creditUrl: item.sourceUrl } : clubMedia[taggedTeam?.id]} /><div className="source-news-main">{taggedTeam && <TeamCrest team={taggedTeam} className="source-news-crest" />}<div><h3>{item.headline}</h3><p>{item.summary}</p></div></div><div className="source-news-footer"><span><SourceMark source={item.source} /> Resumen editorial · {item.source}</span><a href={item.sourceUrl} target="_blank" rel="noreferrer">Leer la fuente ↗</a></div></article>;
 }
 
 function FixtureCard({ fixture, featured = false }) {
   const when = new Intl.DateTimeFormat('es-CL', { weekday: 'short', day: '2-digit', month: 'short' }).format(new Date(`${fixture.date}T12:00:00`)).replace('.', '').toUpperCase();
-  const badge = fixture.status === 'live' ? `EN CANCHA · ${fixture.minute}′` : fixture.status === 'cutoff' ? 'AL CORTE 18:00' : fixture.status === 'scheduled' ? 'PROGRAMADO' : 'FINAL';
-  return <article className={`schedule-day ${featured ? 'is-focus' : ''} ${fixture.status === 'live' || fixture.status === 'cutoff' ? 'is-cutoff' : ''}`}><h3>{when}<span>{badge} · {fixture.leg}</span></h3><div className="schedule-match"><span>{fixture.home}</span><b>{fixture.score || fixture.time}</b><span>{fixture.away}</span></div><small className="schedule-venue">{fixture.venue}{fixture.detail ? ` · ${fixture.detail}` : ''}</small></article>;
+  const badge = fixture.status === 'live' ? `EN CANCHA · ${fixture.minute}′` : fixture.status === 'cutoff' ? 'AL CORTE 18:00' : fixture.status === 'scheduled' ? 'PROGRAMADO' : fixture.status === 'suspended' ? 'SUSPENDIDO' : 'FINAL';
+  return <article className={`schedule-day ${featured ? 'is-focus' : ''} ${fixture.status === 'live' || fixture.status === 'cutoff' ? 'is-cutoff' : ''}`}><h3>{when}<span>{badge}{(fixture.leg || fixture.round) && ` · ${fixture.leg || fixture.round}`}</span></h3><div className="schedule-match"><span>{fixture.home}</span><b>{fixture.score || fixture.time}</b><span>{fixture.away}</span></div><small className="schedule-venue">{fixture.venue}{fixture.detail ? ` · ${fixture.detail}` : ''}</small></article>;
 }
 
 function ClubCupBoard({ team }) {
@@ -1060,7 +1102,7 @@ function HomePage({ saved, onSave, favoriteTeam }) {
         cta: 'Leer la crónica del 6–0',
         image: '/assets/news-oct2026/u-nublense-festejo-oct12.jpg',
         alt: 'Universidad de Chile celebra el 6-0 ante Ñublense en El Teniente',
-        caption: 'Foto aportada a El Sendero · El Teniente, 12/10/2026',
+        caption: 'Foto: Universidad de Chile (canales oficiales) · El Teniente, 12/10/2026',
       }
     : activeTeam.id === 'la-serena'
       ? {
@@ -1089,8 +1131,8 @@ function HomePage({ saved, onSave, favoriteTeam }) {
           to: '/articulo/pizarra-limache-4-3-3-quillota',
           cta: 'Ver el 4–3–3 de Limache',
           image: '/assets/news-oct2026/limache-once-oct11.jpg',
-          alt: 'Once de Deportes Limache con camiseta de franjas rojas y azules y el arquero de verde, posado en el pasto',
-          caption: 'Cuadro de la transmisión TNT Sports · 11/10/2026',
+          alt: 'Once de Deportes Limache con camiseta de franjas rojas y azules y el arquero de verde, posado en el pasto con la tribuna llena de fondo',
+          caption: 'Imagen editada a partir de la transmisión TNT Sports · 11/10/2026',
         }
     : activeTeam.id === 'palestino'
       ? {
@@ -1408,17 +1450,17 @@ function Fecha24ScheduleSection({ team }) {
 }
 
 function DataPage({ favoriteTeam }) {
-  const activeTeam = favoriteTeam || teamChoices.find((item) => item.id === 'u-de-chile');
+  const activeTeam = favoriteTeam;
   const [league, setLeague] = useState('primera');
-  const activeStanding = leagueStandings2026.find((club) => club.id === activeTeam.id);
-  const teamCupSchedule = fixturesForTeam(activeTeam);
+  const activeStanding = leagueStandings2026.find((club) => club.id === activeTeam?.id);
+  const teamCupSchedule = activeTeam ? fixturesForTeam(activeTeam) : [];
   const ties = copaChileFixtures.reduce((groups, fixture) => {
     const group = groups.find((item) => item.tie === fixture.tie);
     if (group) group.matches.push(fixture);
     else groups.push({ tie: fixture.tie, matches: [fixture] });
     return groups;
   }, []);
-  return <div className="page shell data-page"><div className="page-heading data-heading"><span className="eyebrow">TRES CATEGORÍAS · CHILE</span><h1>De la Primera<br />a la Tercera A.</h1><p>La Primera ya estaba. Ahora también están el Ascenso y la Tercera A, el torneo donde juegan Lautaro de Buin y Rodelindo Román. {activeTeam.name} sigue marcado en la Primera.</p></div><Fecha24ScheduleSection team={activeTeam} /><section className="standings-panel"><div className="league-switch" role="tablist" aria-label="Elegir categoría"><button type="button" role="tab" aria-selected={league === 'primera'} onClick={() => setLeague('primera')}>Primera</button><button type="button" role="tab" aria-selected={league === 'ascenso'} onClick={() => setLeague('ascenso')}>Ascenso</button><button type="button" role="tab" aria-selected={league === 'tercera'} onClick={() => setLeague('tercera')}>Tercera A</button></div><div className="standings-heading"><div><span className="eyebrow">{league === 'primera' ? 'LIGA DE PRIMERA 2026' : league === 'ascenso' ? 'LIGA DE ASCENSO 2026' : 'TERCERA A · ANFA 2026'}</span><h2>{league === 'primera' ? 'La categoría grande.' : league === 'ascenso' ? 'La B profesional.' : 'Lautaro, Rodelindo y el resto.'}</h2></div><span className="standings-cut">{league === 'primera' ? 'CORTE · 13 OCT · FECHA 24' : league === 'ascenso' ? 'CORTE · 26 SEP' : 'CORTE · 27 SEP'}</span></div><p className="league-blurb">{league === 'primera' ? 'Es la Liga de Primera 2026 al cierre de la fecha 24. Colo-Colo lidera con 54 puntos pese al 2–5 en Coquimbo. La U es escolta con 45, después del 6–0 a Ñublense. La UC tiene 42 y el partido con Audax suspendido. Everton es cuarto con 39. Abajo, la UdeC (23) y La Calera (18) ocupan la zona de descenso.' : league === 'ascenso' ? 'Esta es la categoría profesional de abajo, la Liga de Ascenso. Cobreloa quedó líder con 45 puntos después de ganarle a Santiago Wanderers. El último desciende a la Segunda División profesional.' : 'Lautaro de Buin va segundo, con 43 puntos y un partido menos que Malleco Unido. Rodelindo Román va décimo, con 24. El campeón de esta Tercera A sube a la Segunda División profesional. No es esa Segunda: es la categoría de más abajo, la que casi no aparece en la portada de los medios grandes.'}</p>{league === 'primera' ? <CategoryTable rows={leagueStandings2026} favoriteId={activeTeam.id} /> : league === 'ascenso' ? <CategoryTable rows={ascensoStandings2026} /> : <CategoryTable rows={terceraAStandings2026} />}<div className="standings-footer">{league === 'primera' ? <span>{activeTeam.name}: <b>{activeStanding?.position}°</b> · {activeStanding?.points} puntos · {activeStanding?.played} PJ</span> : <span>{league === 'ascenso' ? 'Cobreloa asciende directo. De Wanderers a Unión Española entran a la liguilla. Rangers desciende. Curicó figura con 24 puntos en la tabla oficial.' : 'Malleco Unido asciende directo. Lautaro de Buin pelea los playoffs desde el segundo lugar.'}</span>}{league === 'primera' ? <a href="https://www.campeonatochileno.cl/ligas/liga-de-primera-mercado-libre/" target="_blank" rel="noreferrer">Ver tabla en Campeonato Chileno ↗</a> : league === 'ascenso' ? <a href="https://www.campeonatochileno.cl/ligas/liga-de-ascenso-caixun" target="_blank" rel="noreferrer">Ver el Ascenso oficial ↗</a> : <a href="https://cf3.cl/torneo/tabla/tercera-a" target="_blank" rel="noreferrer">Ver la Tercera A en CF3 ↗</a>}</div></section><section className="cup-schedule"><div className="source-news-heading"><div><span className="eyebrow">COPA CHILE COCA-COLA ZERO AZÚCAR · 2026</span><h2>{teamCupSchedule.length ? `La llave de ${activeTeam.name}, en Copa Chile.` : `${activeTeam.name} no tiene cruces en este cuadro.`}</h2></div><a href="https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/" target="_blank" rel="noreferrer">Programación oficial ↗</a></div><div className="schedule-days">{ties.map((group) => {
+  return <div className="page shell data-page"><div className="page-heading data-heading"><span className="eyebrow">TRES CATEGORÍAS · CHILE</span><h1>De la Primera<br />a la Tercera A.</h1><p>La Primera ya estaba. Ahora también están el Ascenso y la Tercera A, el torneo donde juegan Lautaro de Buin y Rodelindo Román. {activeTeam ? `${activeTeam.name} sigue marcado en la Primera.` : 'Resultados, posiciones y programación para seguir a todos los clubes.'}</p></div><Fecha24ScheduleSection team={activeTeam} /><section className="standings-panel"><div className="league-switch" role="tablist" aria-label="Elegir categoría"><button type="button" role="tab" aria-selected={league === 'primera'} onClick={() => setLeague('primera')}>Primera</button><button type="button" role="tab" aria-selected={league === 'ascenso'} onClick={() => setLeague('ascenso')}>Ascenso</button><button type="button" role="tab" aria-selected={league === 'tercera'} onClick={() => setLeague('tercera')}>Tercera A</button></div><div className="standings-heading"><div><span className="eyebrow">{league === 'primera' ? 'LIGA DE PRIMERA 2026' : league === 'ascenso' ? 'LIGA DE ASCENSO 2026' : 'TERCERA A · ANFA 2026'}</span><h2>{league === 'primera' ? 'La categoría grande.' : league === 'ascenso' ? 'La B profesional.' : 'Lautaro, Rodelindo y el resto.'}</h2></div><span className="standings-cut">{league === 'primera' ? 'CORTE · 13 OCT · FECHA 24' : league === 'ascenso' ? 'CORTE · 26 SEP' : 'CORTE · 27 SEP'}</span></div><p className="league-blurb">{league === 'primera' ? 'Es la Liga de Primera 2026 al cierre de la fecha 24. Colo-Colo lidera con 54 puntos pese al 2–5 en Coquimbo. La U es escolta con 45, después del 6–0 a Ñublense. La UC tiene 42 y el partido con Audax suspendido. Everton es cuarto con 39. Abajo, la UdeC (23) y La Calera (18) ocupan la zona de descenso.' : league === 'ascenso' ? 'Esta es la categoría profesional de abajo, la Liga de Ascenso. Cobreloa quedó líder con 45 puntos después de ganarle a Santiago Wanderers. El último desciende a la Segunda División profesional.' : 'Lautaro de Buin va segundo, con 43 puntos y un partido menos que Malleco Unido. Rodelindo Román va décimo, con 24. El campeón de esta Tercera A sube a la Segunda División profesional. No es esa Segunda: es la categoría de más abajo, la que casi no aparece en la portada de los medios grandes.'}</p>{league === 'primera' ? <CategoryTable rows={leagueStandings2026} favoriteId={activeTeam?.id} /> : league === 'ascenso' ? <CategoryTable rows={ascensoStandings2026} /> : <CategoryTable rows={terceraAStandings2026} />}<div className="standings-footer">{league === 'primera' && activeTeam ? <span>{activeTeam.name}: <b>{activeStanding?.position}°</b> · {activeStanding?.points} puntos · {activeStanding?.played} PJ</span> : <span>{league === 'primera' ? '16 clubes · tabla de la Liga de Primera al cierre de la fecha 24.' : league === 'ascenso' ? 'Cobreloa asciende directo. De Wanderers a Unión Española entran a la liguilla. Rangers desciende. Curicó figura con 24 puntos en la tabla oficial.' : 'Malleco Unido asciende directo. Lautaro de Buin pelea los playoffs desde el segundo lugar.'}</span>}{league === 'primera' ? <a href="https://www.campeonatochileno.cl/ligas/liga-de-primera-mercado-libre/" target="_blank" rel="noreferrer">Ver tabla en Campeonato Chileno ↗</a> : league === 'ascenso' ? <a href="https://www.campeonatochileno.cl/ligas/liga-de-ascenso-caixun" target="_blank" rel="noreferrer">Ver el Ascenso oficial ↗</a> : <a href="https://cf3.cl/torneo/tabla/tercera-a" target="_blank" rel="noreferrer">Ver la Tercera A en CF3 ↗</a>}</div></section><section className="cup-schedule"><div className="source-news-heading"><div><span className="eyebrow">COPA CHILE COCA-COLA ZERO AZÚCAR · 2026</span><h2>{activeTeam ? (teamCupSchedule.length ? `La llave de ${activeTeam.name}, en Copa Chile.` : `${activeTeam.name} no tiene cruces en este cuadro.`) : 'El cuadro de Copa Chile.'}</h2></div><a href="https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/" target="_blank" rel="noreferrer">Programación oficial ↗</a></div><div className="schedule-days">{ties.map((group) => {
     const featured = group.matches.some((fixture) => teamCupSchedule.some((item) => item.id === fixture.id));
     return <article key={group.tie} className={`schedule-day schedule-tie ${featured ? 'is-focus' : ''}`}><h3>{group.tie}<span>{featured ? 'TU LLAVE' : 'OCTAVOS'}</span></h3>{group.matches.map((fixture) => <div key={fixture.id} className="schedule-leg"><div className="schedule-match"><span>{fixture.leg}</span><b>{fixture.score || fixture.time}</b><span>{fixture.status === 'live' ? `${fixture.minute}′` : fixture.status === 'cutoff' ? 'AL CORTE' : fixture.status === 'scheduled' ? 'PROGRAMADO' : 'FINAL'}</span></div><small className="schedule-venue">{fixture.home} – {fixture.away} · {fixture.venue}{fixture.detail ? ` · ${fixture.detail}` : ''}</small></div>)}</article>;
   })}</div><p className="data-note">Tabla de Primera actualizada al 13 de octubre de 2026, con el 6–0 de El Teniente incluido. UC–Audax sigue suspendido. En Copa Chile, Coquimbo avanzó a cuartos sobre Cobreloa (4–2 global). La U cayó 2–0 ante Antofagasta en la ida de cuartos y O’Higgins avanzó a semifinales. Colo-Colo–Puerto Montt se reanuda el 20 de octubre. Fuentes: Cooperativa, Emol, AS Chile, ESPN y <a href="https://www.campeonatochileno.cl/" target="_blank" rel="noreferrer">Campeonato Chileno ↗</a>.</p></section></div>;
@@ -1983,9 +2025,14 @@ function App() {
   const [appLoading, setAppLoading] = useState(true);
   const [saved, setSaved, saveError] = useStored('sendero-saved-v1', []);
   const [favoriteTeamId, setFavoriteTeamId] = useStored('sendero-favorite-team-v1', '');
-  const [teamPickerOpen, setTeamPickerOpen] = useState(() => !favoriteTeamId);
+  const [teamPickerOpen, setTeamPickerOpen] = useState(false);
   const favoriteTeam = teamChoices.find((team) => team.id === favoriteTeamId);
-  const loadingTeam = favoriteTeam || teamChoices[0];
+  const clubRoute = getClubRoute(route, teamChoices);
+  const sectionRoute = clubRoute?.section || route;
+  const contextTeam = clubRoute?.team || favoriteTeam;
+  const needsTeam = ['/memoria', '/comunidad', '/soy-dt', '/escuelas', '/abonos', '/tienda'].includes(sectionRoute);
+  const themeTeam = clubRoute?.team || (needsTeam ? favoriteTeam : null);
+  const loadingTeam = themeTeam;
   const articleId = route.startsWith('/articulo/') ? route.slice('/articulo/'.length) : null;
   const article = articles.find((item) => item.id === articleId);
   useEffect(() => { const handleRoute = () => setRoute(getRoute()); window.addEventListener('hashchange', handleRoute); return () => window.removeEventListener('hashchange', handleRoute); }, []);
@@ -2004,7 +2051,7 @@ function App() {
     const minimumTimer = window.setTimeout(finish, reducedMotion ? 100 : 520);
     const fallbackTimer = window.setTimeout(finish, 1400);
     const image = new Image();
-    const imageUrl = clubMedia[loadingTeam.id]?.image;
+    const imageUrl = clubMedia[loadingTeam?.id]?.image;
     const imageReady = new Promise((resolve) => {
       if (!imageUrl) return resolve();
       image.onload = resolve;
@@ -2021,36 +2068,54 @@ function App() {
     };
   }, [appLoading, loadingTeam]);
   useEffect(() => {
-    if (!favoriteTeam) return;
     const root = document.documentElement;
-    root.style.setProperty('--navy', favoriteTeam.navy);
-    root.style.setProperty('--navy-2', favoriteTeam.navy);
-    root.style.setProperty('--blue', favoriteTeam.primary);
-    root.style.setProperty('--blue-light', favoriteTeam.light);
-    root.style.setProperty('--red', favoriteTeam.accent);
-    root.style.setProperty('--gold', favoriteTeam.accent);
-    root.style.setProperty('--club-primary', favoriteTeam.primary);
-    root.style.setProperty('--club-accent', favoriteTeam.accent);
-    root.dataset.favoriteTeam = favoriteTeam.id;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', favoriteTeam.navy);
-  }, [favoriteTeam]);
+    const palette = themeTeam ? {
+      '--navy': themeTeam.navy, '--navy-2': themeTeam.navy, '--blue': themeTeam.primary,
+      '--blue-light': themeTeam.light, '--red': themeTeam.accent, '--gold': themeTeam.accent,
+      '--club-primary': themeTeam.primary, '--club-accent': themeTeam.accent,
+    } : {
+      '--navy': '#142c38', '--navy-2': '#132735', '--blue': '#218c80', '--blue-light': '#9de7dc',
+      '--red': '#46d9bd', '--gold': '#46d9bd', '--club-primary': '#218c80', '--club-accent': '#46d9bd',
+    };
+    Object.entries(palette).forEach(([key, value]) => root.style.setProperty(key, value));
+    root.dataset.siteScope = themeTeam ? 'club' : 'general';
+    if (themeTeam) root.dataset.favoriteTeam = themeTeam.id;
+    else delete root.dataset.favoriteTeam;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeTeam?.navy || '#0a1620');
+  }, [themeTeam]);
   useEffect(() => {
-    const titles = { '/': 'El Sendero del Soccer | Pasión por el juego', '/actualidad': 'Noticias | El Sendero del Soccer', '/datos': 'Partidos | El Sendero del Soccer', '/memoria': 'El Club | El Sendero del Soccer', '/comunidad': 'Comunidad | El Sendero del Soccer', '/escuelas': 'Escuelas | El Sendero del Soccer', '/abonos': 'Abonos | El Sendero del Soccer', '/tienda': 'Tienda | El Sendero del Soccer', '/soy-dt': 'Pizarra del DT | El Sendero del Soccer' };
-    document.title = article ? `${article.title} | El Sendero del Soccer` : titles[route] || 'El Sendero del Soccer';
+    const titles = { '/': 'El Sendero del Soccer | Pasión por el juego', '/actualidad': 'Noticias | El Sendero del Soccer', '/datos': 'Partidos | El Sendero del Soccer', '/equipos': 'Equipos | El Sendero del Soccer', '/memoria': 'El Club | El Sendero del Soccer', '/comunidad': 'Comunidad | El Sendero del Soccer', '/escuelas': 'Escuelas | El Sendero del Soccer', '/abonos': 'Abonos | El Sendero del Soccer', '/tienda': 'Tienda | El Sendero del Soccer', '/soy-dt': 'Pizarra del DT | El Sendero del Soccer' };
+    document.title = article ? `${article.title} | El Sendero del Soccer` : clubRoute ? `${clubRoute.section === '/' ? 'Portada' : navItems.find(([path]) => path === clubRoute.section)?.[1] || 'Partidos'} · ${clubRoute.team.name} | El Sendero del Soccer` : titles[route] || 'El Sendero del Soccer';
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [route, article]);
+  }, [route, article, clubRoute?.team.id]);
   const toggleSave = (id) => setSaved(saved.includes(id) ? saved.filter((item) => item !== id) : [...saved, id]);
+  const openClub = (teamId) => {
+    window.location.hash = needsTeam ? clubDestination(sectionRoute, teamId) : `/equipo/${teamId}`;
+  };
+  const chooseTeam = (teamId) => {
+    setFavoriteTeamId(teamId);
+    setTeamPickerOpen(false);
+    openClub(teamId);
+  };
+  const generalNews = selectVariedStories([...newsFeed].sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt)), 6);
+  const sharedProps = { teams: teamChoices, media: clubMedia, standings: leagueStandings2026, onOpenClub: openClub, TeamCrest, RouteLink };
   let page;
-  if (articleId) page = <ArticlePage article={article} saved={saved.includes(articleId)} onSave={toggleSave} saveError={saveError} favoriteTeam={favoriteTeam} />;
-  else if (route === '/actualidad') page = <NewsPage saved={saved} onSave={toggleSave} saveError={saveError} favoriteTeam={favoriteTeam} />;
-  else if (route === '/datos') page = <DataPage favoriteTeam={favoriteTeam} />;
-  else if (route === '/memoria') page = <MemoryPage key={favoriteTeam?.id} saved={saved} onSave={toggleSave} favoriteTeam={favoriteTeam} />;
-  else if (route === '/comunidad') page = <CommunityPage key={favoriteTeam?.id} favoriteTeam={favoriteTeam} />;
-  else if (['/escuelas', '/abonos', '/tienda'].includes(route)) page = <ClubSectionPage route={route} favoriteTeam={favoriteTeam} />;
-  else if (route === '/soy-dt') page = <ManagerPage key={favoriteTeam?.id} favoriteTeam={favoriteTeam} />;
-  else page = <HomePage saved={saved} onSave={toggleSave} favoriteTeam={favoriteTeam} />;
-  const chooseTeam = (teamId) => { setFavoriteTeamId(teamId); setTeamPickerOpen(false); setAppLoading(true); };
-  return <><a className="skip-link" href="#main">Saltar al contenido</a><Header route={route} favoriteTeam={favoriteTeam} onChooseTeam={() => setTeamPickerOpen(true)} /><main id="main">{page}</main><Footer favoriteTeam={favoriteTeam} />{teamPickerOpen && <TeamPicker selectedTeam={favoriteTeam} onSelect={chooseTeam} />}{appLoading && <AppLoading team={loadingTeam} />}</>;
+  if (articleId) page = <ArticlePage article={article} saved={saved.includes(articleId)} onSave={toggleSave} saveError={saveError} favoriteTeam={contextTeam} />;
+  else if (route.startsWith('/equipo/') && !clubRoute) page = <div className="page shell empty-state"><h1>No encontramos ese club o sección.</h1><RouteLink to="/equipos">Explorar los equipos →</RouteLink></div>;
+  else if (route === '/') page = <GeneralHomePage {...sharedProps} covers={clubCoverMedia} fixtures={{ results: primeraFecha24Fixtures, upcoming: copaChileFixtures.filter(fixture => fixture.status === 'scheduled' && fixture.date >= new Date().toLocaleDateString('en-CA', { timeZone: 'America/Santiago' })).sort((a, b) => `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`)) }} standings={leagueStandings2026} news={generalNews} articles={selectVariedStories(articles, 3)} FixtureCard={FixtureCard} SourceNewsCard={SourceNewsCard} NewsCard={(props) => <NewsCard {...props} saved={saved.includes(props.article.id)} onSave={toggleSave} />} MediaCredit={MediaCredit} />;
+  else if (route === '/equipos') page = <TeamsPage {...sharedProps} />;
+  else if (route === '/actualidad') page = <GeneralNewsPage teams={teamChoices} articles={articles} saved={saved} onSave={toggleSave} saveError={saveError} useNewsFeed={useNewsFeed} SourceNewsCard={SourceNewsCard} NewsCard={NewsCard} NewsLoadingCards={NewsLoadingCards} RouteLink={RouteLink} />;
+  else if (needsTeam && !contextTeam) page = <><div className="shell club-choice-intro"><span className="eyebrow">TU CLUB · TU SENDERO</span><h1>Elige un equipo para {sectionRoute === '/soy-dt' ? 'armar tu once' : 'abrir esta sección'}.</h1></div><TeamsPage {...sharedProps} /></>;
+  else if (clubRoute && sectionRoute === '/') page = <HomePage saved={saved} onSave={toggleSave} favoriteTeam={contextTeam} />;
+  else if (sectionRoute === '/actualidad') page = <NewsPage saved={saved} onSave={toggleSave} saveError={saveError} favoriteTeam={contextTeam} />;
+  else if (sectionRoute === '/datos') page = <DataPage favoriteTeam={clubRoute?.team || favoriteTeam} />;
+  else if (sectionRoute === '/memoria') page = <MemoryPage key={contextTeam?.id} saved={saved} onSave={toggleSave} favoriteTeam={contextTeam} />;
+  else if (sectionRoute === '/comunidad') page = <CommunityPage key={contextTeam?.id} favoriteTeam={contextTeam} />;
+  else if (['/escuelas', '/abonos', '/tienda'].includes(sectionRoute)) page = <ClubSectionPage route={sectionRoute} favoriteTeam={contextTeam} />;
+  else if (sectionRoute === '/soy-dt') page = <ManagerPage key={contextTeam?.id} favoriteTeam={contextTeam} />;
+  else page = <div className="page shell empty-state"><h1>No encontramos esta página.</h1><RouteLink to="/">Volver al inicio →</RouteLink></div>;
+  const scopeId = themeTeam?.id || null;
+  return <><a className="skip-link" href="#main" onClick={event => { event.preventDefault(); document.getElementById('main')?.focus(); }}>Saltar al contenido</a><ClubRouteContext.Provider value={scopeId}><Header route={clubRoute ? sectionRoute === '/' ? '/equipos' : sectionRoute : route} favoriteTeam={contextTeam} onChooseTeam={() => setTeamPickerOpen(true)} clubScoped={Boolean(themeTeam)} /><main id="main" tabIndex="-1">{page}</main><Footer favoriteTeam={themeTeam} /></ClubRouteContext.Provider>{teamPickerOpen && <TeamPicker selectedTeam={favoriteTeam} onSelect={chooseTeam} onClose={() => setTeamPickerOpen(false)} />}{appLoading && <AppLoading team={loadingTeam} />}</>;
 }
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);

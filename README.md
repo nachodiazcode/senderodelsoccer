@@ -8,7 +8,9 @@ Sitio editorial de fútbol chileno con personalización por club, noticias, dato
 
 ## Funcionalidades
 
-- Portada responsive con noticias destacadas.
+- Inicio general con noticias de distintos clubes, resultados, próximos partidos y tabla.
+- Directorio de 16 equipos con búsqueda y portadas propias.
+- Equipo favorito opcional: la portada general conserva su identidad al volver desde un club.
 - Radar de titulares externos alimentado por una API ligera.
 - Buscador en vivo y filtros por categoría.
 - Ticker de noticias y módulo del próximo partido.
@@ -61,7 +63,11 @@ La compilación genera el directorio `dist/`, listo para un hosting estático. `
 
 ```text
 public/assets/   Imágenes y recursos gráficos
-src/main.jsx     Componentes, contenido y filtros
+src/main.jsx     Navegación, componentes y páginas de club
+src/GeneralHomePage.jsx Inicio general y directorio de equipos
+src/GeneralNewsPage.jsx Noticias de todos los clubes con filtros
+src/navigation.js Rutas de club y selección editorial de la portada
+src/general-home.css Estilos de la portada general y directorio
 src/news-feed.js Catálogo y filtros del radar informativo
 src/club-rosters.js Planteles 2026 y selección de once por formación
 src/firebase.js  Inicio de Firebase Authentication
@@ -81,7 +87,16 @@ Los 16 catálogos de temporada de `src/club-rosters.js` se consultaron en ESPN e
 
 Las alineaciones se guardan por club. Las preferencias de la pizarra anterior se recuperan cuando sus jugadores siguen en el catálogo. Los cambios de formación mantienen selecciones compatibles y completan posiciones desde la banca, sin duplicar jugadores ni mezclar clubes.
 
-Ejecuta `npm test` para validar los 16 catálogos, las tres formaciones y la recuperación de alineaciones inválidas.
+Ejecuta `npm test` para validar los catálogos, la recuperación de alineaciones, las rutas de club y la conservación de las fotos en el radar general.
+
+### Recorrido de la portada
+
+- `#/` abre el inicio general sin exigir un equipo favorito.
+- `#/equipos` permite buscar y abrir cualquiera de los 16 clubes.
+- `#/equipo/deportes-concepcion` y `#/equipo/u-de-chile` abren sus portadas.
+- Las secciones de cada club conservan su contexto: `#/equipo/deportes-concepcion/noticias`, `#/equipo/deportes-concepcion/club` y `#/equipo/deportes-concepcion/soy-dt`.
+- `#/actualidad` reúne todas las noticias con un filtro opcional por equipo.
+- Elegir un favorito desde el selector guarda la preferencia. Recorrer otras portadas no la reemplaza.
 
 ## Despliegue en Netlify
 

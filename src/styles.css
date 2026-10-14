@@ -1453,6 +1453,7 @@ nav a.active, nav a.nav-dt.active { background: var(--club-primary); }
 .club-cover-image.is-lineup,
 .club-cover-image.is-team { object-fit: contain; object-position: center center; background: #07111f; }
 .club-hero-grid:hover .club-cover-image { transform: scale(1.025); }
+.club-cover.is-full-photo .club-cover-shade { background: linear-gradient(180deg, rgba(5,12,23,.5) 0%, transparent 16%, transparent 84%, rgba(5,12,23,.5)); }
 .club-hero-grid:hover .club-cover-image.is-lineup,
 .club-hero-grid:hover .club-cover-image.is-team { transform: none; }
 .club-cover:has(.is-lineup) .club-cover-shade,
@@ -3932,4 +3933,50 @@ footer.fc-footer::after {
     grid-template-columns: 1fr;
     padding: 24px 20px;
   }
+}
+
+/* General entry points are independent of the visitor's club preference. */
+html[data-site-scope="general"] body { background: #0a1620; }
+html[data-site-scope="general"] .topline { background: #101f2a; }
+html[data-site-scope="general"] .site-header { background: rgba(10,22,32,.96); }
+html[data-site-scope="general"] .brand em { color: #62dbc4; }
+html[data-site-scope="general"] nav a.active { background: #218c80; }
+.general-matchday-strip .matchday-inner { display: flex; gap: 24px; justify-content: space-between; }
+.general-matchday-strip .live-pulse { animation: none; background: #62dbc4; }
+.neutral-team-mark { display: inline-grid; place-items: center; }
+.team-picker-card { position: relative; }
+.team-picker-close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #cad5df; border-radius: 50%; background: #fff; color: #172235; font-size: 26px; line-height: 1; }
+.club-choice-intro { padding-top: 45px; color: #e8f2f3; }
+.club-choice-intro h1 { max-width: 700px; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.04em; }
+.general-news-team-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 20px; color: #c9d9df; font-size: 12px; font-weight: 700; }
+.general-news-team-filter select { max-width: 100%; padding: 12px 36px 12px 14px; border: 1px solid #36545e; border-radius: 8px; background: #152b36; color: #f0f7f7; font: inherit; }
+.general-news-page .editorial-heading p { color: #acbec6; }
+.general-news-page .editorial-heading h1 { color: #eef5f6; }
+.general-news-page .eyebrow, .general-news-page .inline-link { color: #63dec5; }
+.general-news-page .source-news-heading h2 { color: #eef5f6; }
+.general-news-page .data-note { color: #aabdc5; }
+#main:focus { outline: none; }
+@media (max-width: 760px) {
+  .general-matchday-strip .matchday-inner { gap: 12px; flex-wrap: wrap; padding-block: 12px; }
+  .general-matchday-strip .matchday-competition, .general-matchday-strip .matchday-meta { display: none; }
+  .general-matchday-strip .matchday-action { margin-left: auto; }
+  .general-news-team-filter { align-items: stretch; flex-direction: column; }
+}
+@media (max-width: 760px) {
+  .site-header nav:not(.open) { display: none !important; }
+  .site-header nav.open { display: flex !important; }
+  .general-matchday-strip .matchday-live { display: flex; font-size: 8px; }
+  .general-matchday-strip .matchday-action { font-size: 8px; padding: 9px 12px; }
+}
+
+/* Salida del modo club: vuelve a la portada general de todos los equipos */
+.back-to-general { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px 4px 10px; border: 1px solid color-mix(in srgb, var(--club-primary) 22%, #d9e0ea); border-radius: 999px; background: white; color: var(--navy); text-decoration: none; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.back-to-general span { font-size: 14px; font-weight: 800; line-height: 1; }
+.back-to-general small { font-size: 8px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.back-to-general:hover, .back-to-general:focus-visible { border-color: var(--club-primary); box-shadow: 0 5px 14px rgba(20,35,58,.08); transform: translateY(-1px); }
+.mobile-general-link { display: none; }
+@media (max-width: 980px) {
+  .back-to-general { min-height: 32px; padding: 3px 9px; }
+  .back-to-general small { display: none; }
+  .mobile-general-link { display: block; margin: 8px 13px 0; padding: 11px 13px; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--navy); font-size: 11px; font-weight: 800; text-decoration: none; }
 }

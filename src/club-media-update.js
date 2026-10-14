@@ -17,8 +17,8 @@ export const updatedClubMedia = {
     "image": "/assets/news-oct2026/u-nublense-formacion-oct12.jpg",
     "alt": "Formación de Universidad de Chile antes del 6-0 a Ñublense en El Teniente, el 12 de octubre de 2026",
     "caption": "EL ONCE TITULAR",
-    "credit": "Foto aportada a El Sendero del Soccer · El Teniente, 12/10/2026",
-    "creditUrl": "https://www.emol.com/noticias/Deportes/2026/10/12/1213935/udechile-nublense-campeonato-nacional-goles.html",
+    "credit": "Foto: Universidad de Chile (canales oficiales) · El Teniente, 12/10/2026",
+    "creditUrl": "https://www.udechile.cl/",
     "sourceImageUrl": "/assets/news-oct2026/u-nublense-formacion-oct12.jpg"
   },
   "palestino": {
@@ -31,11 +31,11 @@ export const updatedClubMedia = {
     "sourceImageUrl": "/assets/news-oct2026/palestino-once-oct11.jpg"
   },
   "deportes-limache": {
-    "frame": "equipo",
+    "frame": "completa",
     "image": "/assets/news-oct2026/limache-once-oct11.jpg",
-    "alt": "Once de Deportes Limache con camiseta de franjas rojas y azules y Apuestas Royal, y el arquero de verde, posado en el pasto",
+    "alt": "Once de Deportes Limache con camiseta de franjas rojas y azules y el arquero de verde, posado en el pasto con la tribuna llena de fondo",
     "caption": "FECHA 24 · EL ONCE EN QUILLOTA",
-    "credit": "Cuadro aportado de la transmisión TNT Sports · 11/10/2026",
+    "credit": "Imagen editada a partir de la transmisión TNT Sports · 11/10/2026",
     "creditUrl": "https://tntsports.cl/",
     "sourceImageUrl": "/assets/news-oct2026/limache-once-oct11.jpg"
   },

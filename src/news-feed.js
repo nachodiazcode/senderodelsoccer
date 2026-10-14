@@ -517,7 +517,7 @@ export function personalizeNewsItem(item, clubId = '') {
   const generic = clubId && clubId !== 'u-de-chile' ? nonUniversityGenericNews[item.id] : null;
   const next = variant ? { ...item, ...variant } : generic ? { ...item, ...generic } : { ...item };
   if (clubId) next.perspectiveClubId = clubId;
-  if (next.image && next.imageClubIds && !next.imageClubIds.includes(clubId)) delete next.image;
+  if (clubId && next.image && next.imageClubIds && !next.imageClubIds.includes(clubId)) delete next.image;
   return next;
 }
 

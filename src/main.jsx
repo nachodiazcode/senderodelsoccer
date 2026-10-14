@@ -874,7 +874,7 @@ function NewsRadar({ team }) {
         <div className="radar-lead-art fc-lead-art" aria-hidden="true">
           {leadImage && <img className="radar-lead-photo" src={leadImage} alt="" />}{clubMedia[activeTeam.id]?.credit && <small className="radar-photo-credit">{clubMedia[activeTeam.id].credit}</small>}
           <span className="radar-art-kicker">FC26 HUB · CENTRAL</span>
-          <div>{[activeTeam.id, ...lead.clubIds.filter((clubId) => clubId !== activeTeam.id)].slice(0, 3).map((clubId) => { const crestTeam = teamChoices.find((item) => item.id === clubId); return crestTeam ? <TeamCrest key={clubId} team={crestTeam} className="radar-art-crest" /> : null; })}</div>
+          <div>{(lead.clubIds.filter((clubId) => clubId !== activeTeam.id).length > 1 ? [activeTeam.id] : [activeTeam.id, ...lead.clubIds.filter((clubId) => clubId !== activeTeam.id)]).slice(0, 2).map((clubId) => { const crestTeam = teamChoices.find((item) => item.id === clubId); return crestTeam ? <TeamCrest key={clubId} team={crestTeam} className="radar-art-crest" /> : null; })}</div>
           <b>90<span>′</span></b>
         </div>
       </a>
@@ -921,12 +921,12 @@ function ScorePanel({ compact = false }) {
 function ClubHero({ team, storyCount }) {
   const snapshot = clubSnapshots[team.id];
   const media = clubMedia[team.id];
-  const isLineup = media?.image?.includes('formacion');
+  const showWholeTeam = media?.frame === 'equipo' || media?.image?.includes('formacion');
   const profile = clubProfiles[team.id];
   return <section className="club-hero" aria-label={`Portada de ${team.name}`}>
     <div className="shell club-hero-grid">
       <div className={`club-cover ${media ? 'has-photo' : 'crest-cover'}`}>
-        {media ? <img className={`club-cover-image${isLineup ? ' is-lineup' : ''}`} src={media.image} alt={media.alt} fetchPriority="high" /> : <div className="club-cover-fallback" aria-hidden="true"><span>EL SENDERO</span><TeamCrest team={team} className="club-cover-fallback-crest" /><b>{team.mark}</b></div>}
+        {media ? <img className={`club-cover-image${showWholeTeam ? ' is-team' : ''}`} src={media.image} alt={media.alt} fetchPriority="high" /> : <div className="club-cover-fallback" aria-hidden="true"><span>EL SENDERO</span><TeamCrest team={team} className="club-cover-fallback-crest" /><b>{team.mark}</b></div>}
         <div className="club-cover-shade" aria-hidden="true" />
         <div className="club-cover-top"><span>EL SENDERO <i>·</i> {profile?.identity || 'CLUB'}</span><span>TEMPORADA 2026</span></div>
         <TeamCrest team={team} className="club-cover-crest" />
@@ -1108,8 +1108,8 @@ function HomePage({ saved, onSave, favoriteTeam }) {
           copy: 'Araya; Varas, Grillo, Norman Rodríguez y Ariel Cáceres; Riquelme, Sandoval, Henríquez, Yonatan Rodríguez y Ethan Espinoza; Larrivey. Espinoza abrió al 49 por el segundo palo, tras un centro de Riquelme. Cristopher Díaz empató al 90+6 tras un desborde de Oyarzo.',
           to: '/articulo/pizarra-concepcion-4-5-1-ester-roa',
           cta: 'Ver el 4–5–1 lila',
-          image: '/assets/news-oct2026/concepcion-hinchada-oct11.jpg',
-          alt: 'Hinchada de Deportes Concepción en el Ester Roa durante la fecha 24',
+          image: '/assets/news-oct2026/concepcion-yo-mujer-oct11.jpg',
+          alt: 'Grupo con la camiseta lila de Deportes Concepción sostiene un paño rosado en el que se lee Yo mujer',
           caption: 'Cuadro de la transmisión TNT Sports · 11/10/2026',
         }
     : activeTeam.id === 'la-calera'
@@ -1144,12 +1144,12 @@ function HomePage({ saved, onSave, favoriteTeam }) {
         }
     : activeTeam.id === 'cobresal'
       ? {
-          title: 'El Cobre se quedó 0–1 y Pacheco empató al 90+3',
-          copy: 'El plano abierto marca CSL 0, UDC 1, con la visita de amarillo y Cobresal de blanco. Cooperativa anota el gol de Luis Rojas al 88 y el empate de Pacheco al 90+3. Cobresal sigue 14°, con 25.',
-          to: '/articulo/el-cobre-0-1-oct10',
-          cta: 'Ver el 0–1 de El Cobre',
-          image: '/assets/news-oct2026/cobre-0-1-oct10.jpg',
-          alt: 'Plano abierto del Estadio El Cobre con el tablero en CSL 0, UDC 1',
+          title: 'El once de El Cobre: Huerta empató 1–1 en el descuento',
+          copy: 'El grupo posó con las rayas rosas y blancas y el arquero de gris. Cooperativa anota el gol de Luis Rojas al 88 y el empate de Pacheco al 90+3. Cobresal sigue 14°, con 25.',
+          to: '/articulo/pizarra-cobresal-4-3-3-cobre',
+          cta: 'Ver el 4–3–3 minero',
+          image: '/assets/news-oct2026/cobresal-once-oct10.jpg',
+          alt: 'Grupo de Cobresal con camiseta de rayas rosas y blancas y el arquero de gris, posado en el pasto',
           caption: 'Cuadro de la transmisión TNT Sports · 10/10/2026',
         }
     : activeTeam.id === 'u-de-concepcion'
@@ -1162,14 +1162,54 @@ function HomePage({ saved, onSave, favoriteTeam }) {
           alt: 'Hinchada de amarillo y azul en las graderías de El Cobre, con el tablero en CSL 0, UDC 1',
           caption: 'Cuadro de la transmisión TNT Sports · 10/10/2026',
         }
-      : {
+    : activeTeam.id === 'coquimbo'
+      ? {
           title: 'El golpe del campeonato: Coquimbo 5 – 2 Colo-Colo',
-          copy: 'Coquimbo goleó 5–2 al líder en el puerto y la U cerró el lunes con un 6–0 a Ñublense. Colo-Colo sigue primero con 54 puntos, ahora a nueve de los azules. La UC–Audax sigue suspendido.',
+          copy: 'Johansen hizo dos, Vadalá marcó el tercero y asistió a Pratto. Chandía anotó el cuarto. Correa y Vidal descontaron. Coquimbo quedó con 32 puntos.',
           to: '/articulo/goleada-coquimbo-colo-colo-fecha24',
           cta: 'Leer crónica del 5–2',
           image: '/assets/news-oct2026/coq-cc-festejo-oct11.jpg',
           alt: 'Coquimbo Unido celebra un gol en el 5-2 ante Colo-Colo',
           caption: 'Cuadro de la transmisión TNT Sports · 11/10/2026',
+        }
+    : activeTeam.id === 'colo-colo'
+      ? {
+          title: 'El 2–5 en Coquimbo: Colo-Colo sigue primero con 54',
+          copy: 'Correa empató al 22 y Vidal descontó al 47. Johansen hizo dos, Vadalá el tercero, Chandía el cuarto y Pratto, desde el banco, el quinto. El Cacique conserva nueve puntos de ventaja.',
+          to: '/articulo/goleada-coquimbo-colo-colo-fecha24',
+          cta: 'Leer la crónica del 2–5',
+          image: '/assets/news-oct2026/colo-colo-once-aportada.jpg',
+          alt: 'Grupo de Colo-Colo con la camiseta blanca y el arquero de amarillo, posado en dos filas',
+          caption: 'Foto aportada a El Sendero del Soccer',
+        }
+    : activeTeam.id === 'u-catolica'
+      ? {
+          title: 'La UC sigue tercera con 42: el partido con Audax no se jugó',
+          copy: 'El duelo del sábado 10 en Claro Arena sigue suspendido por el aluvión en Las Condes. La UC tiene 42 puntos y un partido menos. La U quedó en 45.',
+          to: '/datos',
+          cta: 'Ver la fecha 24',
+          image: '/assets/club-media/u-catolica.webp',
+          alt: 'Jugadores de Universidad Católica celebrando en cancha',
+          caption: 'PRIMER EQUIPO',
+        }
+    : activeTeam.id === 'audax'
+      ? {
+          title: 'Audax sigue con 28 puntos y el partido ante la UC pendiente',
+          copy: 'El duelo del sábado 10 en Claro Arena sigue suspendido por el aluvión en Las Condes. Audax está 12° y todavía debe ese partido.',
+          to: '/datos',
+          cta: 'Ver la fecha 24',
+          image: '/assets/club-media/audax.webp',
+          alt: 'Jugadores de Audax Italiano en cancha',
+          caption: 'PRIMER EQUIPO',
+        }
+      : {
+          title: `La fecha 24 de ${activeTeam.name}`,
+          copy: 'El destacado de esta portada es el partido de tu club. La jornada completa, con el suspendido entre la UC y Audax, está en la tabla.',
+          to: '/datos',
+          cta: 'Ver la fecha 24',
+          image: clubMedia[activeTeam.id]?.image,
+          alt: clubMedia[activeTeam.id]?.alt || activeTeam.name,
+          caption: clubMedia[activeTeam.id]?.caption || 'TU CLUB',
         };
 
   return <>
@@ -1337,7 +1377,28 @@ function CategoryTable({ rows, favoriteId }) {
 
 function Fecha24ScheduleSection({ team }) {
   const normTeam = normalizeClubName(team?.name);
-  return <section className="fecha24-panel" aria-label="Fecha 24 de Liga de Primera"><div className="standings-heading"><div><span className="eyebrow">LIGA DE PRIMERA 2026 · FECHA 24</span><h2>Resultados oficiales de la jornada.</h2></div><span className="standings-cut">10–12 OCT 2026</span></div><p className="league-blurb">La fecha 24 ya está cerrada, salvo UC–Audax, suspendido en Las Condes. Coquimbo goleó 5–2 a Colo-Colo, Everton remontó 3–2 a La Serena, Huachipato ganó 2–0 a O’Higgins y la U liquidó 6–0 a Ñublense en El Teniente. Colo-Colo sigue líder con 54 puntos. La U es escolta con 45.</p><div className="fecha24-grid">{primeraFecha24Fixtures.map((match) => {
+  const fecha24Note = {
+    'u-de-chile': 'La U cerró con un 6–0 a Ñublense en El Teniente y quedó con 45 puntos.',
+    nublense: 'Ñublense cayó 0–6 ante la U en El Teniente. Quedó décimo, con 32, y desvinculó a Juan José Ribera.',
+    'la-serena': 'La Serena cayó 2–3 ante Everton en Sausalito y quedó undécima, con 30.',
+    everton: 'Everton remontó 3–2 a La Serena en Sausalito y quedó cuarto, con 39.',
+    'deportes-limache': 'Limache empató 2–2 con Palestino en Quillota y quedó sexto, con 34.',
+    palestino: 'Palestino empató 2–2 en Quillota y sigue quinto, con 37.',
+    'deportes-concepcion': 'Concepción empató 1–1 con La Calera en el Ester Roa y quedó noveno, con 32.',
+    'la-calera': 'La Calera rescató un 1–1 en el Ester Roa y sigue última, con 18.',
+    huachipato: 'Huachipato le ganó 2–0 a O’Higgins en el CAP y quedó séptimo, con 34.',
+    ohiggins: 'O’Higgins cayó 0–2 en el CAP y quedó con 27 puntos.',
+    cobresal: 'Cobresal empató 1–1 con la UdeC en El Cobre y llegó a 25 puntos.',
+    'u-de-concepcion': 'La UdeC empató 1–1 en El Cobre y sigue en zona de descenso, con 23.',
+    coquimbo: 'Coquimbo goleó 5–2 a Colo-Colo en el Sánchez Rumoroso y quedó con 32 puntos.',
+    'colo-colo': 'Colo-Colo cayó 2–5 en Coquimbo y sigue primero, con 54.',
+    'u-catolica': 'La UC no jugó: el partido con Audax sigue suspendido. Tiene 42 puntos y un partido menos.',
+    audax: 'Audax no jugó: el partido con la UC sigue suspendido. Tiene 28 puntos.',
+  }[team?.id];
+  const fecha24Tail = team?.id === 'u-catolica' || team?.id === 'audax'
+    ? 'El resto de la jornada está en las tarjetas.'
+    : 'El resto de la jornada está en las tarjetas. UC–Audax sigue suspendido en Las Condes.';
+  return <section className="fecha24-panel" aria-label="Fecha 24 de Liga de Primera"><div className="standings-heading"><div><span className="eyebrow">LIGA DE PRIMERA 2026 · FECHA 24</span><h2>Resultados oficiales de la jornada.</h2></div><span className="standings-cut">10–12 OCT 2026</span></div><p className="league-blurb">{fecha24Note} {fecha24Tail}</p><div className="fecha24-grid">{primeraFecha24Fixtures.map((match) => {
     const isUserMatch = [match.home, match.away].some((c) => normalizeClubName(c) === normTeam);
     const homeCrest = crestForFixtureClub(match.home);
     const awayCrest = crestForFixtureClub(match.away);

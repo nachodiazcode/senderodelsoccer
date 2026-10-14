@@ -340,7 +340,7 @@ export const newsFeed = [
   },
 ];
 
-export const feedUpdatedAt = '2026-10-14T05:50:00-03:00';
+export const feedUpdatedAt = '2026-10-14T06:20:00-03:00';
 
 // Cuando una nota cubre un partido entre dos clubes, la portada la cuenta desde
 // el equipo elegido. Así el radar no termina mostrando titulares escritos para la U
@@ -474,12 +474,29 @@ const teamNewsVariants = {
   },
   'tabla-liga-sin-cambios-sep27': {
     'colo-colo': { headline: 'Colo-Colo sigue líder tras la semana de Copa Chile', summary: 'No hubo fecha de Liga entre el 23 y el 27 de septiembre. El Cacique conserva el primer lugar con 54 puntos.' },
+    'u-de-chile': { headline: 'La tabla de la U no se movió en la semana de Copa Chile', summary: 'Entre el 23 y el 27 de septiembre no hubo fecha de Liga. Universidad de Chile seguía con 42 puntos.' },
     'u-catolica': { headline: 'Universidad Católica mantiene su lugar de escolta', summary: 'La semana de Copa Chile no movió la tabla. La UC continúa con 42 puntos en la parte alta de la Primera.' },
     everton: { headline: 'Everton mantiene su posición mientras espera la próxima fecha', summary: 'La Liga no tuvo jornada entre el 23 y el 27 de septiembre por la Copa Chile. La tabla conserva su último corte.' },
   },
   'tabla-liga-primera-2026-sep15': {
     'colo-colo': { headline: 'Colo-Colo lidera la Primera con 54 puntos', summary: 'El corte de la tabla mantiene al Cacique en la cima del campeonato.' },
     'u-catolica': { headline: 'La UC comparte el segundo lugar de la Primera', summary: 'Universidad Católica aparece con 42 puntos en el corte publicado el 15 de septiembre.' },
+    'u-de-chile': { headline: 'La U comparte el segundo lugar de la Primera', summary: 'El corte del 15 de septiembre deja a Universidad de Chile con 42 puntos, igualada con Universidad Católica.' },
+  },
+  'palestino-universidad-catolica-fecha-23': {
+    palestino: { headline: 'Palestino cayó ante la UC en La Cisterna', summary: 'Universidad Católica ganó esa fecha 23 con un doblete de Fernando Zampedri. El árabe no sumó en casa.' },
+  },
+  'colo-colo-deportes-concepcion-1-1': {
+    'deportes-concepcion': { headline: 'Concepción rescató un punto en el Monumental', summary: 'El 1–1 de la fecha 23 ante Colo-Colo dejó un punto para el León en su visita a Macul.' },
+  },
+  'huachipato-colo-colo-0-0-sep06': {
+    huachipato: { headline: 'Huachipato empató sin goles en el Ester Roa', summary: 'La fecha 22 dejó un punto para los acereros en el 0–0 ante Colo-Colo.' },
+  },
+  'colo-colo-elimina-audax-sep25': {
+    audax: { headline: 'Audax quedó fuera de la Copa Chile en el Nacional', summary: 'La vuelta terminó 1–0, con el gol de Gedeón Díaz a los 33. Tras el 0–0 de la ida ante Colo-Colo, la serie quedó 1–0.' },
+  },
+  'colo-colo-audax-copa-chile-ida-sep22': {
+    audax: { headline: 'Audax sostuvo el empate en la ida de Copa Chile', summary: 'El primer cruce ante Colo-Colo terminó igualado y la serie siguió abierta para la vuelta en el Nacional.' },
   },
   'la-serena-universidad-chile-fecha-23': {
     'la-serena': { headline: 'Deportes La Serena no pudo sostener el partido ante la U', summary: 'El cuadro granate cayó 0–3 en La Portada por la fecha 23 de la Liga de Primera.' },

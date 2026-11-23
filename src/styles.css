@@ -3923,6 +3923,29 @@ main .club-gallery-heading > a:hover { color: #fff; }
 .club-hero-play { background: var(--gold-gradient); color: #0b2560; }
 .club-cover-crest { box-shadow: 0 0 0 2px rgba(224, 163, 70, .8), 0 6px 18px rgba(4, 15, 48, .4); }
 
+.section-divider { width: 120px; height: 1px; background: var(--gold-line); opacity: .85; box-shadow: 0 0 10px rgba(224, 163, 70, .35); }
+.section-title > div::before { background: linear-gradient(var(--gold-light), var(--gold-amber) 30%, var(--club-primary) 70%); }
+.fc-badge-pill { border-color: rgba(243, 208, 138, .55); box-shadow: inset 0 0 0 1px rgba(224, 163, 70, .12); }
+.fc-badge-pill::before { width: 5px; height: 5px; border-radius: 50%; background: var(--gold-amber); box-shadow: 0 0 6px rgba(224, 163, 70, .7); content: ''; }
+
+main .club-gallery-heading .eyebrow, .club-gallery-more > span, .book-banner .eyebrow { color: var(--gold-light); }
+.club-gallery-grid figure, .club-gallery-more { transition: box-shadow .3s ease, border-color .3s ease; }
+.club-gallery-grid figure:hover, .club-gallery-more:hover { border-color: rgba(243, 208, 138, .75); box-shadow: 0 0 0 1px rgba(243, 208, 138, .45), 0 14px 32px rgba(7, 20, 58, .3), 0 0 22px rgba(224, 163, 70, .18); }
+.club-gallery-grid figure figcaption span { position: relative; padding-left: 12px; }
+.club-gallery-grid figure figcaption span::before { position: absolute; top: 50%; left: 0; width: 6px; height: 1px; background: var(--gold-light); content: ''; }
+.gallery-more-crest { box-shadow: 0 0 0 2px rgba(224, 163, 70, .7); border-radius: 50%; }
+
+.book-banner { position: relative; border-color: rgba(224, 163, 70, .4); }
+.book-banner::before { position: absolute; top: -1px; right: 12%; left: 12%; height: 1px; background: var(--gold-line); content: ''; }
+
+footer { position: relative; }
+footer::before { position: absolute; top: 0; right: 0; left: 0; height: 1px; background: var(--gold-line); content: ''; opacity: .6; }
+.footer-social a:hover { border-color: var(--gold-amber); }
+
+.club-roster-grid article { position: relative; overflow: hidden; }
+.club-roster-grid article::before { position: absolute; top: 0; right: 0; left: 0; height: 2px; background: var(--gold-gradient); content: ''; opacity: .8; }
+.club-roster-grid h3 span { color: var(--gold-deep); font-weight: 800; }
+
 @keyframes gold-sheen { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) {
   .brand em { animation: none; }

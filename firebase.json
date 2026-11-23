@@ -2,12 +2,13 @@
   "auth": {
     "authorizedDomains": [
       "localhost",
+      "senderodelchuncho.netlify.app",
       "elsenderodelsoccer.netlify.app"
     ],
     "providers": {
       "emailPassword": true,
       "googleSignIn": {
-        "oAuthBrandDisplayName": "El Sendero del Soccer",
+        "oAuthBrandDisplayName": "El Sendero del Chuncho",
         "supportEmail": "ignaciosergiodiaz@gmail.com"
       }
     }

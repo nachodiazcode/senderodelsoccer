@@ -9,7 +9,7 @@ export async function handler(event) {
     };
   }
 
-  const payload = getNewsPayload(event.rawUrl || `https://senderoazul.cl/api/news?${event.rawQuery || ''}`);
+  const payload = getNewsPayload(event.rawUrl || `https://senderodelchuncho.netlify.app/api/news?${event.rawQuery || ''}`);
 
   return {
     statusCode: 200,

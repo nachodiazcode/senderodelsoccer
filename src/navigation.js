@@ -1,36 +1,42 @@
-const clubSections = {
-  '/actualidad': 'noticias',
-  '/memoria': 'club',
-  '/datos': 'partidos',
-  '/comunidad': 'comunidad',
-  '/soy-dt': 'soy-dt',
-  '/escuelas': 'escuelas',
-  '/abonos': 'abonos',
-  '/tienda': 'tienda',
+const legacyClubSections = {
+  noticias: '/actualidad',
+  club: '/memoria',
+  partidos: '/datos',
+  comunidad: '/comunidad',
+  'soy-dt': '/soy-dt',
+  escuelas: '/escuelas',
+  abonos: '/abonos',
+  tienda: '/tienda',
 };
 
-export function clubDestination(path, teamId) {
-  return teamId && clubSections[path] ? `/equipo/${teamId}/${clubSections[path]}` : path;
-}
+export const canonicalRoutes = new Set([
+  '/',
+  '/actualidad',
+  '/memoria',
+  '/datos',
+  '/comunidad',
+  '/soy-dt',
+  '/escuelas',
+  '/abonos',
+  '/tienda',
+  '/en-vivo',
+  '/en-vivo/pantalla',
+  '/en-vivo/claves',
+]);
 
-export function getClubRoute(route, teams) {
-  const match = route.match(/^\/equipo\/([^/]+)(?:\/([^/]+))?\/?$/);
-  if (!match) return null;
-  const team = teams.find(candidate => candidate.id === match[1]);
-  const section = match[2] ? Object.keys(clubSections).find(path => clubSections[path] === match[2]) : '/';
-  return team && section ? { team, section } : null;
-}
-
-// One recent item per club before additional coverage of the same club.
-export function selectVariedStories(items, limit = 6) {
-  const selected = [];
-  const represented = new Set();
-  for (const item of items) {
-    const club = item.perspectiveClubId || item.clubIds?.[0];
-    if (club && represented.has(club)) continue;
-    selected.push(item);
-    if (club) represented.add(club);
-    if (selected.length === limit) return selected;
+export function resolveChunchoRoute(rawRoute = '/') {
+  const clean = (rawRoute || '/').replace(/\/+$/, '') || '/';
+  if (canonicalRoutes.has(clean)) return { route: clean, articleId: null };
+  if (clean.startsWith('/articulo/')) {
+    const articleId = clean.slice('/articulo/'.length);
+    if (articleId && !articleId.includes('/')) return { route: clean, articleId };
+    return null;
   }
-  return [...selected, ...items.filter(item => !selected.includes(item))].slice(0, limit);
+  const legacyMatch = clean.match(/^\/equipo\/u-de-chile(?:\/([^/]+))?$/);
+  if (legacyMatch) {
+    if (!legacyMatch[1]) return { route: '/', articleId: null };
+    const mapped = legacyClubSections[legacyMatch[1]];
+    return mapped ? { route: mapped, articleId: null } : null;
+  }
+  return null;
 }

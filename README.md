@@ -1,23 +1,20 @@
-# El Sendero del Soccer
+# El Sendero del Chuncho
 
-Sitio editorial de fútbol chileno con personalización por club, noticias, datos de competición y el modo de juego Soy DT. Está construido con React y Vite.
+Sitio editorial dedicado exclusivamente a **Universidad de Chile**: noticias, análisis táctico, campaña 2026, historia del club, comunidad y el modo de juego Soy DT. Está construido con React y Vite.
 
-> ¿Quieres entender cómo está armado? Parte por la [Guía del proyecto](docs/GUIA_DEL_PROYECTO.md): explica el recorrido desde que abres la página hasta que aparecen los datos, las imágenes, el tema del club y el acceso de Soy DT.
+> ¿Quieres entender cómo está armado? Parte por la [Guía del proyecto](docs/GUIA_DEL_PROYECTO.md): explica el recorrido desde que abres la página hasta que aparecen los datos, las imágenes, el plantel 2026 y el acceso de Soy DT.
 >
 > Prefer English? Read the [English project guide](docs/PROJECT_GUIDE.en.md).
 
 ## Funcionalidades
 
-- Inicio general con noticias de distintos clubes, resultados, próximos partidos y tabla.
-- Directorio de 16 equipos con búsqueda y portadas propias.
-- Equipo favorito opcional: la portada general conserva su identidad al volver desde un club.
-- Radar de titulares externos alimentado por una API ligera.
-- Buscador en vivo y filtros por categoría.
-- Ticker de noticias y módulo del próximo partido.
-- Tabla de posiciones de demostración.
-- Soy DT 2.1 para todos los clubes: cartas de jugadores, banca con búsqueda y filtros, esquemas 3–4–3, 4–3–3 y 4–4–2, y once guardado por equipo.
-- Secciones de videos, historia e identidad del club, con plantel de temporada por posición.
-- Bloque visual de newsletter y recursos gráficos locales.
+- Portada dedicada a Universidad de Chile con resumen de temporada, último partido, Copa Chile y radar azul.
+- Radar de titulares verificados alimentado por una API ligera (`/api/news`).
+- Buscador en vivo, filtros por categoría y archivo de historias guardadas en el navegador.
+- Campaña de la U en Liga de Primera 2026, tabla de posiciones y llaves de la U en Copa Chile.
+- **Soy DT 2.1**: cartas del plantel azul con retratos oficiales, banca con búsqueda y filtros, esquemas `3–4–3`, `4–3–3`, `4–4–2` y `4–5–1`, y guardado del once en el navegador.
+- Sección **El Club** con galería visual, plantel 2026 por posición, línea de tiempo histórica y canales oficiales de Universidad de Chile.
+- Secciones de **Tribuna**, **Escuelas**, **Abonos** y **Tienda** enfocadas en la U.
 
 ## Desarrollo local
 
@@ -35,20 +32,20 @@ La API de noticias queda disponible durante el desarrollo en:
 ```text
 GET /api/news
 GET /api/news?limit=3
-GET /api/news?topic=Agenda
-GET /api/news?q=Libertadores
+GET /api/news?topic=Copa%20Chile
+GET /api/news?q=Guerrero
 ```
 
-En local la sirve un middleware de Vite y en producción una Netlify Function. El acceso de Soy DT usa Firebase Authentication (email/contraseña y Google); Firebase emite y renueva el ID token JWT y mantiene la sesión en el SDK. Las cuentas no dependen de la memoria de una función serverless. El once sigue guardándose en el navegador actual; todavía no se sincroniza entre dispositivos.
+En local la sirve un middleware de Vite y en producción una Netlify Function. El acceso de Soy DT usa Firebase Authentication (email/contraseña y Google); Firebase emite y renueva el ID token JWT y mantiene la sesión en el SDK. El once se guarda en el navegador actual.
 
 ### Configurar Firebase Authentication
 
 1. Copia `.env.example` a `.env.local` y completa las seis variables `VITE_FIREBASE_*` desde la configuración de tu app web en Firebase.
 2. En Firebase Console → Authentication → Proveedores, activa **Correo electrónico/contraseña** y **Google**.
-3. En Authentication → Configuración → Dominios autorizados, incluye `localhost` y `elsenderodelsoccer.netlify.app` (más el dominio propio si lo conectas).
+3. En Authentication → Configuración → Dominios autorizados, incluye `localhost` y `senderodelchuncho.netlify.app` (más el dominio propio si lo conectas).
 4. Agrega esas mismas seis variables como variables de entorno del sitio en Netlify y vuelve a desplegar.
 
-La configuración web de Firebase se incluye en el cliente y no es una clave privada. No agregues credenciales de Admin SDK ni secretos JWT propios a variables `VITE_*`. Correo/contraseña y Google están disponibles en el plan Spark sin costo, sujetos a los límites vigentes de Firebase.
+La configuración web de Firebase se incluye en el cliente y no es una clave privada. No agregues credenciales de Admin SDK ni secretos JWT propios a variables `VITE_*`.
 
 ## Compilación y vista previa
 
@@ -57,50 +54,41 @@ npm run build
 npm run preview
 ```
 
-La compilación genera el directorio `dist/`, listo para un hosting estático. `npm run preview` permite revisar esa compilación localmente.
+La compilación genera el directorio `dist/`, listo para hosting estático. Ejecuta `npm test` para validar el plantel de Universidad de Chile, la pizarra de Soy DT, las rutas del sitio y el catálogo de noticias e imágenes.
 
 ## Estructura
 
 ```text
-public/assets/   Imágenes y recursos gráficos
-src/main.jsx     Navegación, componentes y páginas de club
-src/GeneralHomePage.jsx Inicio general y directorio de equipos
-src/GeneralNewsPage.jsx Noticias de todos los clubes con filtros
-src/navigation.js Rutas de club y selección editorial de la portada
-src/general-home.css Estilos de la portada general y directorio
-src/news-feed.js Catálogo y filtros del radar informativo
-src/club-rosters.js Planteles 2026 y selección de once por formación
-src/firebase.js  Inicio de Firebase Authentication
-src/styles.css   Estilos y diseño responsive
+public/assets/             Imágenes, retratos y escudo de Universidad de Chile
+src/main.jsx               Navegación, componentes y páginas del sitio
+src/content.js             Crónicas, análisis y textos de memoria azul
+src/news-feed.js           Catálogo y filtros del radar informativo de la U
+src/club-rosters.js        Plantel 2026 de Universidad de Chile y ajuste por formación
+src/navigation.js          Rutas del sitio y compatibilidad con enlaces previos de la U
+src/firebase.js            Inicio de Firebase Authentication
+src/styles.css             Estilos, tema azul y diseño responsive
 netlify/functions/news.js  Endpoint de noticias para producción
-index.html       Documento de entrada
-vite.config.js   Configuración de Vite
+index.html                 Documento de entrada
+vite.config.js             Configuración de Vite
 ```
 
 ## Alcance
 
-Los artículos, resultados, posiciones y fixture de Copa Chile son datos editoriales versionados, con sus fuentes y fecha de corte señaladas en la interfaz. La API incluida entrega el catálogo versionado: no extrae contenido automáticamente de Google ni de los medios. Para actualizaciones automáticas se requiere conectar un proveedor autorizado o un CMS.
+Los artículos, resultados, tabla de Liga de Primera y partidos de Copa Chile son datos editoriales versionados, con sus fuentes y fecha de corte señaladas en la interfaz. La API incluida entrega el catálogo versionado: no extrae contenido automáticamente de Google ni de terceros.
 
-## Planteles de Soy DT
+## Rutas principales
 
-Los 16 catálogos de temporada de `src/club-rosters.js` se consultaron en ESPN el 8 de octubre de 2026. Incluyen juveniles y no equivalen a una convocatoria oficial. Los 15 clubes distintos de la U usan su catálogo completo en el juego de cartas; la U conserva sus cartas y alineaciones anteriores. Cada ficha de El Club muestra nombres, dorsales, posiciones y enlaces a la fuente. Las valoraciones de los nuevos catálogos son parámetros uniformes del juego, no estadísticas reales.
-
-Las alineaciones se guardan por club. Las preferencias de la pizarra anterior se recuperan cuando sus jugadores siguen en el catálogo. Los cambios de formación mantienen selecciones compatibles y completan posiciones desde la banca, sin duplicar jugadores ni mezclar clubes.
-
-Ejecuta `npm test` para validar los catálogos, la recuperación de alineaciones, las rutas de club y la conservación de las fotos en el radar general.
-
-### Recorrido de la portada
-
-- `#/` abre el inicio general sin exigir un equipo favorito.
-- `#/equipos` permite buscar y abrir cualquiera de los 16 clubes.
-- `#/equipo/deportes-concepcion` y `#/equipo/u-de-chile` abren sus portadas.
-- Las secciones de cada club conservan su contexto: `#/equipo/deportes-concepcion/noticias`, `#/equipo/deportes-concepcion/club` y `#/equipo/deportes-concepcion/soy-dt`.
-- `#/actualidad` reúne todas las noticias con un filtro opcional por equipo.
-- Elegir un favorito desde el selector guarda la preferencia. Recorrer otras portadas no la reemplaza.
+- `#/` — Portada de Universidad de Chile
+- `#/memoria` — El Club: historia, galería, plantel 2026 y canales oficiales
+- `#/actualidad` — Radar de noticias y crónicas propias
+- `#/datos` — Últimos partidos de la U, tabla de Liga de Primera 2026 y Copa Chile
+- `#/soy-dt` — Pizarra interactiva de Soy DT
+- `#/comunidad` — La Tribuna
+- `#/escuelas`, `#/abonos`, `#/tienda` — Guías hacia canales oficiales de la U
 
 ## Despliegue en Netlify
 
-Sitio publicado: https://elsenderodelsoccer.netlify.app
+Sitio publicado: https://senderodelchuncho.netlify.app
 
 La configuración de compilación está en `netlify.toml`. Para publicar una actualización con la CLI de Netlify autenticada y el proyecto vinculado:
 
@@ -109,5 +97,3 @@ npm ci
 npm run build
 netlify deploy --prod --dir dist --no-build
 ```
-
-El despliegue se puede realizar desde la CLI; un push a GitHub sólo dispara despliegue automático si la integración del repositorio está activada en Netlify.

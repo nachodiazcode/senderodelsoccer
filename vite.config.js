@@ -4,7 +4,7 @@ import { getNewsPayload } from './src/news-feed.js';
 
 function newsApi() {
   return {
-    name: 'sendero-azul-news-api',
+    name: 'sendero-del-chuncho-news-api',
     configureServer(server) {
       server.middlewares.use('/api/news', (request, response) => {
         if (request.method !== 'GET') {

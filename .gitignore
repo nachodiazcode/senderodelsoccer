@@ -16,6 +16,7 @@ dist/
 .DS_Store
 .idea/
 .vscode/
+.claude/
 
 # Netlify local state
 .netlify/
